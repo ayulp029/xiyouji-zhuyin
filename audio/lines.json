@@ -1048,10 +1048,10 @@
   {
    "key": "到山頂了！",
    "tts_text": "到山頂了！",
-   "used_as": "爬山第 8 格（到頂）答對；尚無 mp3，目前用裝置語音（TTS）退回，之後才錄",
+   "used_as": "爬山第 8 格（到頂）答對",
    "kind": "dialogue",
    "level": 2,
-   "no_mp3": true
+   "voice": "Yui eleven_multilingual_v2 (pron-check PASS, c1, v1.4.17)"
   },
   {
    "key": "這一關，你和悟空一起過河。",
@@ -1297,6 +1297,31 @@
    "kind": "sentence",
    "level": 3,
    "voice": "Yui eleven_multilingual_v2 (pron-check PASS, c3, v1.4.16)"
+  },
+  {
+   "key": "阿姨",
+   "tts_text": "阿姨",
+   "used_as": "第2關 ㄚ 例詞（目前遊戲不會念）",
+   "kind": "word",
+   "level": 2,
+   "voice": "Yui eleven_multilingual_v2 (pron-check PASS 勉強, c3, v1.4.17；短音節建議聽)"
+  },
+  {
+   "key": "風箏",
+   "tts_text": "風箏",
+   "used_as": "第2關 ㄈ 例詞（目前遊戲不會念）",
+   "kind": "word",
+   "level": 2,
+   "voice": "Yui eleven_multilingual_v2 (pron-check PASS, c2, v1.4.17)"
+  },
+  {
+   "key": "噢",
+   "tts_text": "噢",
+   "used_as": "第2關 ㄛ 例詞（目前遊戲不會念）",
+   "kind": "word",
+   "level": 2,
+   "no_mp3": true,
+   "note": "3 候選：c1 幾乎無聲、c2 FAIL（幾乎無聲）、c3 FAIL（聽成 yi1）；未接入，待 Freddy 聽；退回瀏覽器語音（v1.4.17）"
   }
  ]
 }

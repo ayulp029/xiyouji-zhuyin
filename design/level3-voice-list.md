@@ -45,6 +45,11 @@ Yui、eleven_multilingual_v2；候選原檔 `/tmp/xiyouji-level3/raw/`，後處�
 見上方 SUSPECT／FAIL 清單。
 
 
+## v1.4.17-test 狀態
+- 新接入（PASS）：到山頂了！（c1）、阿姨（c3）、風箏（c2）。
+- 噢：3 候選皆 FAIL（c1 幾乎無聲、c2 有聲段 0.08s、c3 聽成 yi1），未接入，待 Freddy 聽。
+- 第 2 關仍 SUSPECT：哎呀，你爬好快！、我看到符咒了！。
+
 ## v1.4.16-test 狀態
 - 新接入（PASS）：鷹愁澗過關！（c3，勉強 PASS，建議聽）。
 - 第 2 關補檔：這一關，你陪唐僧去救悟空。、師父好棒！已接入；哎呀，你爬好快！、我看到符咒了！ 3 候選皆 SUSPECT（待 Freddy 聽）；到山頂了！尚未產檔。

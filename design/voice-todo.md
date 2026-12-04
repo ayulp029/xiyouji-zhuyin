@@ -1,4 +1,4 @@
-# 語音待辦（v1.4.16-test 更新：累計接入 18 句）
+# 語音待辦（v1.4.17-test 更新：累計接入 21 句）
 
 記錄時間：2026-11-27 21:23:18（台北時間 Asia/Taipei）
 
@@ -8,12 +8,18 @@ ElevenLabs 已知點數：606.0（manifest credits_used_known；v1.4.14 時只�
 flow_id：9ILKMtDcViIMwj0k3yu6
 候選原始檔：`/tmp/xiyouji-level3/raw/`（檔名 `「句子」-c1.mp3` …）；清單：`/tmp/xiyouji-level3/voice-manifest.json`。
 
+## v1.4.17-test 新增
+manifest `credits_used_known` 747.0 點；本輪未呼叫 ElevenLabs。後處理 proc4（`/tmp/xiyouji-level3/proc4/`）＋`rank_candidates`：
+- 已接入（PASS）：到山頂了！（c1；c2 也 PASS）／阿姨（c3，ASR＋F0 PASS，短音節建議聽；c1、c2 SUSPECT）／風箏（c2；c1、c3 SUSPECT）
+- **噢：無 PASS，請 Freddy 聽**：c1 幾乎無聲（−55 dB，後處理失敗）、c2 FAIL（有聲段僅 0.08 秒）、c3 FAIL（whisper 聽成 yi1）；未放檔，退回瀏覽器語音。處理檔 proc4/噢-c2、c3。
+- 阿姨、風箏目前遊戲不會念，已預載並備檔。
+
 ## v1.4.16-test 新增（本週最後一輪）
 manifest `credits_used_known` 717.0 點；本輪未呼叫 ElevenLabs。後處理同上（proc3），`rank_candidates` 結果：
 - 已接入（PASS）：師父好棒！（c1）／這一關，你陪唐僧去救悟空。（c1）／鷹愁澗過關！（c3；whisper 聽成 guan3，勉強 PASS，建議聽）
 - SUSPECT 3 候選皆是，**請 Freddy 聽**（未放檔，退回瀏覽器語音；候選在 `/tmp/xiyouji-level3/proc3/`）：哎呀，你爬好快！（爬 聽成 pa4）／我看到符咒了！（咒 聽成 zhou1／zhao1）
 - 上一輪 SUSPECT／FAIL 沒有重排，清單見下方 v1.4.15 段落。
-- 尚未產檔（等下週）：到山頂了！、阿姨、噢、風箏；第 2 關旁白已接入 1 句、爬山四句只接入 1 句（師父好棒！）。
+- （v1.4.17 已補：到山頂了！、阿姨、風箏）；第 2 關旁白已接入 1 句、爬山四句只接入 1 句（師父好棒！）。
 
 ## v1.4.15-test 處理結果
 Yui、eleven_multilingual_v2；候選原檔 `/tmp/xiyouji-level3/raw/`，後處理（trim＋loudnorm -19 LUFS＋句末約 0.2 秒靜音）後在 `/tmp/xiyouji-level3/proc2/`，經 `rank_candidates` 挑最佳 PASS 寫入 `audio/<key>.mp3`。兒歌先做「教育部單音×3（間隔 0.15 秒）＋Yui 文本」拼接，用 `--split text_only` 檢查文本段。本輪未呼叫 ElevenLabs（累計 606 點，沿用 manifest）。
