@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>語音試聽｜第 3 關（及少數第 2 關）</title>
+<style>
+body{margin:0;padding:20px 24px 60px;background:#f6f3ea;color:#222;font-family:-apple-system,"PingFang TC","Noto Sans TC",sans-serif}
+h1{margin:0 0 8px;font-size:32px}h2{margin:34px 0 8px;font-size:26px;border-left:8px solid #6b5b2e;padding-left:10px}
+.intro{font-size:19px;line-height:1.6;max-width:1000px}
+.item{background:#fff;border:2px solid #d8d0b8;border-radius:16px;padding:12px 16px;margin-bottom:16px}
+.key{font-size:28px;font-weight:700;margin-bottom:6px}
+.tag{display:inline-block;font-size:15px;font-weight:700;border-radius:8px;padding:2px 10px;margin-left:8px;vertical-align:middle;color:#fff;background:#888}
+.SUSPECT{background:#d98a00}.FAIL{background:#c0392b}.PASS{background:#1f6f43}
+.warn{background:#fff1d6;border:2px solid #e0a030;border-radius:10px;padding:6px 10px;font-size:18px;margin:6px 0 10px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+button{flex:1 1 150px;min-height:76px;font-size:24px;font-weight:700;border:3px solid #6b5b2e;border-radius:14px;background:#fff7d6;color:#222;touch-action:manipulation}
+button.best{background:#e4f5d8;border-color:#1f6f43}button.game{background:#ffe9e9;border-color:#a33}
+button.on{background:#1f6f43;border-color:#1f6f43;color:#fff}
+.note{font-size:15px;color:#555;margin-top:6px}
+</style></head><body>
+<h1>語音試聽：第 3 關（及少數第 2 關）</h1>
+<p class="intro">一次只播一個，點新的會停掉舊的，再點一次同一顆就停止。「最佳」是 pron-check 目前挑的候選（不代表一定好聽）。橘色框是 whisper／pron-check 的疑慮，只是輔助，請以耳朵為準。</p>
+<h2>待 Freddy 聽、尚未接入遊戲</h2><div id="a"></div>
+<h2>已接入、建議再聽</h2><div id="b"></div>
+<script>
+const V='review-20261205';
+const D={"unfiled": [{"key": "ㄉㄉㄉ，大象鼻子長", "status": "SUSPECT", "whisper": "預期 xiang4，聽成 zang4（音節不同）", "note": "", "cands": [{"code": "r01", "label": "c1", "best": false}, {"code": "r02", "label": "c2", "best": false}, {"code": "r03", "label": "c3", "best": true}]}, {"key": "ㄋㄋㄋ，牛奶白又白", "status": "SUSPECT", "whisper": "預期 you4，聽成 you1（聲調不同）", "note": "", "cands": [{"code": "r04", "label": "c1", "best": true}, {"code": "r05", "label": "c2", "best": false}, {"code": "r06", "label": "c3", "best": false}]}, {"key": "ㄌㄌㄌ，老虎吼吼吼", "status": "SUSPECT", "whisper": "預期 hou3，聽成 hou4（聲調不同）", "note": "", "cands": [{"code": "r07", "label": "c1", "best": false}, {"code": "r08", "label": "c2", "best": true}, {"code": "r09", "label": "c3", "best": false}]}, {"key": "到小島了！", "status": "SUSPECT", "whisper": "預期 島 dao3，聽成 dao4（聲調不同）", "note": "", "cands": [{"code": "r10", "label": "c1", "best": true}, {"code": "r11", "label": "c2", "best": false}, {"code": "r12", "label": "c3", "best": false}]}, {"key": "快到小島了！", "status": "SUSPECT", "whisper": "預期 島 dao3，聽成 dao4（聲調不同）", "note": "", "cands": [{"code": "r13", "label": "c1", "best": false}, {"code": "r14", "label": "c2", "best": true}, {"code": "r15", "label": "c3", "best": false}]}, {"key": "踩荷葉，跳過去！", "status": "SUSPECT", "whisper": "預期 葉 ye4，聽成 xian2（音節不同）", "note": "", "cands": [{"code": "r16", "label": "c1", "best": false}, {"code": "r17", "label": "c2", "best": false}, {"code": "r18", "label": "c3", "best": true}]}, {"key": "嘻嘻，我是鷹愁澗的水水！想過河？先陪我玩注音遊戲！", "status": "SUSPECT", "whisper": "預期 河 he2，聽成 he1（聲調不同）", "note": "", "cands": [{"code": "r19", "label": "c1", "best": true}, {"code": "r20", "label": "c2", "best": false}, {"code": "r21", "label": "c3", "best": false}]}, {"key": "嘻，我的水花好玩吧！", "status": "SUSPECT", "whisper": "預期 嘻 xi1，聽成 shi2（音節不同）", "note": "", "cands": [{"code": "r22", "label": "c1", "best": false}, {"code": "r23", "label": "c2", "best": true}, {"code": "r24", "label": "c3", "best": false}]}, {"key": "大", "status": "SUSPECT", "whisper": "breeze 預期 da4，沒聽到", "note": "", "cands": [{"code": "r25", "label": "c1", "best": false}, {"code": "r26", "label": "c2", "best": true}, {"code": "r27", "label": "c3", "best": false}]}, {"key": "兔", "status": "FAIL", "whisper": "預期 tu4，沒聽到（c2 聽成 zhu4）", "note": "", "cands": [{"code": "r28", "label": "c1", "best": true}, {"code": "r29", "label": "c2", "best": false}, {"code": "r30", "label": "c3", "best": false}]}, {"key": "梨", "status": "SUSPECT", "whisper": "breeze 預期 li2，沒聽到；F0 像平調", "note": "", "cands": [{"code": "r31", "label": "c1", "best": false}, {"code": "r32", "label": "c2", "best": false}, {"code": "r33", "label": "c3", "best": true}]}, {"key": "拿", "status": "SUSPECT", "whisper": "預期 na2，聽成 na4（聲調不同）", "note": "", "cands": [{"code": "r34", "label": "c1", "best": true}, {"code": "r35", "label": "c2", "best": false}, {"code": "r36", "label": "c3", "best": false}]}, {"key": "泥", "status": "SUSPECT", "whisper": "預期 ni2，聽成 ni3（聲調不同）", "note": "", "cands": [{"code": "r37", "label": "c1", "best": true}, {"code": "r38", "label": "c2", "best": false}, {"code": "r39", "label": "c3", "best": false}]}, {"key": "哎呀，你爬好快！", "status": "SUSPECT", "whisper": "預期 爬 pa2，聽成 pa4（三個候選皆如此）", "note": "", "cands": [{"code": "r40", "label": "c1", "best": true}, {"code": "r41", "label": "c2", "best": false}, {"code": "r42", "label": "c3", "best": false}]}, {"key": "我看到符咒了！", "status": "SUSPECT", "whisper": "預期 咒 zhou4，聽成 zhou1（c1/c3 聽成 zhao1）", "note": "", "cands": [{"code": "r43", "label": "c1", "best": false}, {"code": "r44", "label": "c2", "best": true}, {"code": "r45", "label": "c3", "best": false}]}, {"key": "噢", "status": "FAIL", "whisper": "c1 幾乎無聲未處理；c2 幾乎無聲（0.08s）；c3 聽成 yi1", "note": "c1 後處理失敗，沒有 proc 檔；raw 有 噢-c1.mp3 但幾乎無聲，不必放試聽", "cands": [{"code": "r46", "label": "c2", "best": false}, {"code": "r47", "label": "c3", "best": true}]}], "wired": [{"key": "鷹愁澗過關！", "status": "PASS 勉強", "whisper": "預期 關 guan1，聽成 guan3", "note": "已在遊戲裡，請再聽", "game": "audio/鷹愁澗過關！.mp3", "cand": "r48", "exists": true}, {"key": "哇，好多個悟空！水花都停了！好啦好啦，我認輸了！", "status": "PASS 勉強", "whisper": "Whisper 沒聽到「水花」", "note": "已在遊戲裡，請再聽", "game": "audio/哇，好多個悟空！水花都停了！好啦好啦，我認輸了！.mp3", "cand": "r49", "exists": true}, {"key": "找一找，大象在哪裡？", "status": "PASS", "whisper": "預期 zhao3，聽成 zhao4（3-3-3 變調可能誤判）", "note": "已在遊戲裡，可再聽", "game": "audio/找一找，大象在哪裡？.mp3", "cand": "r50", "exists": true}, {"key": "阿姨", "status": "PASS", "whisper": "短音節，ASR 不太穩", "note": "已預載；目前關卡流程不會主動唸", "game": "audio/阿姨.mp3", "cand": "r51", "exists": true}]};
+const url=p=>p.split('/').map(encodeURIComponent).join('/')+'?v='+V;
+let audio=null,on=null;
+function stop(){if(audio){audio.pause();audio=null}if(on){on.classList.remove('on');on.textContent=on.dataset.l;on=null}}
+function play(b,p){const s=on===b;stop();if(s)return;const a=new Audio(url(p));audio=a;on=b;b.classList.add('on');b.textContent='播放中…（再點停止）';
+const d=()=>{if(audio===a)stop()};a.onended=d;a.onerror=d;a.play().catch(d)}
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function btn(label,path,c){const b=el('button',c,label);b.dataset.l=label;b.onclick=()=>play(b,path);return b}
+function head(it){const h=el('div','key',it.key);const s=el('span','tag '+it.status.split(' ')[0],it.status);h.appendChild(s);return h}
+function warn(it,r){r.appendChild(el('div','warn','疑慮：'+it.whisper))}
+const A=document.getElementById('a'),B=document.getElementById('b');
+D.unfiled.forEach(it=>{const r=el('div','item');r.appendChild(head(it));warn(it,r);
+const w=el('div','btns');it.cands.forEach(c=>w.appendChild(btn((c.best?'★最佳 ':'')+'候選 '+c.label,'review/'+c.code+'.mp3',c.best?'best':'')));r.appendChild(w);
+if(it.note)r.appendChild(el('div','note',it.note));A.appendChild(r)});
+D.wired.forEach(it=>{const r=el('div','item');r.appendChild(head(it));warn(it,r);
+const w=el('div','btns');w.appendChild(btn('目前遊戲用的音',it.game,'game'));if(it.cand)w.appendChild(btn('候選來源檔','review/'+it.cand+'.mp3',''));r.appendChild(w);
+r.appendChild(el('div','note',it.note));B.appendChild(r)});
+</script></body></html>
