@@ -2297,6 +2297,326 @@
       "level": 6,
       "no_mp3": true,
       "note": "v1.4.28：c1 未達明確 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "這一關，你和悟空一起認出變變。",
+      "tts_text": "這一關，你和悟空一起認出變變。",
+      "used_as": "第7關（見 design/level7-voice-list.md）",
+      "kind": "sentence",
+      "level": 7,
+      "note": "v1.4.30：Yui c1，pron-check 兩家 ASR 乾淨 PASS"
+    },
+    {
+      "key": "白虎嶺",
+      "tts_text": "白虎嶺",
+      "used_as": "第7關（見 design/level7-voice-list.md）",
+      "kind": "sentence",
+      "level": 7,
+      "no_mp3": true,
+      "note": "v1.4.30：c1 判 SUSPECT，未達雙 ASR 乾淨 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "點一點發亮的白虎嶺",
+      "tts_text": "點一點發亮的白虎嶺",
+      "used_as": "第7關（見 design/level7-voice-list.md）",
+      "kind": "sentence",
+      "level": 7,
+      "no_mp3": true,
+      "note": "v1.4.30：c1 判 SUSPECT，未達雙 ASR 乾淨 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "你看，變變在做什麼呀？",
+      "tts_text": "你看，變變在做什麼呀？",
+      "used_as": "第7關（見 design/level7-voice-list.md）",
+      "kind": "sentence",
+      "level": 7,
+      "no_mp3": true,
+      "note": "v1.4.30：c1 判 SUSPECT，未達雙 ASR 乾淨 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "變變愛變裝，雨傘和椰子來看。",
+      "tts_text": "變變愛變裝，雨傘和椰子來看。",
+      "used_as": "第7關（見 design/level7-voice-list.md）",
+      "kind": "sentence",
+      "level": 7,
+      "no_mp3": true,
+      "note": "v1.4.30：c1 判 SUSPECT，未達雙 ASR 乾淨 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "變變",
+      "tts_text": "變變",
+      "used_as": "第7關（見 design/level7-voice-list.md）",
+      "kind": "word",
+      "level": 7,
+      "no_mp3": true,
+      "note": "v1.4.30：c1 判 SUSPECT，未達雙 ASR 乾淨 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "找一找，雨傘在哪裡？",
+      "tts_text": "找一找，雨傘在哪裡？",
+      "used_as": "第7關（見 design/level7-voice-list.md）",
+      "kind": "sentence",
+      "level": 7,
+      "no_mp3": true,
+      "note": "v1.4.30：c1 判 PASS，未達雙 ASR 乾淨 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "椰子在哪裡？",
+      "tts_text": "椰子在哪裡？",
+      "used_as": "第7關（見 design/level7-voice-list.md）",
+      "kind": "sentence",
+      "level": 7,
+      "no_mp3": true,
+      "note": "v1.4.30：c1 判 SUSPECT，未達雙 ASR 乾淨 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "雨傘的雨",
+      "tts_text": "雨傘的雨",
+      "used_as": "第7關（見 design/level7-voice-list.md）",
+      "kind": "sentence",
+      "level": 7,
+      "no_mp3": true,
+      "note": "v1.4.30：c1 判 SUSPECT，未達雙 ASR 乾淨 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "椰子的椰",
+      "tts_text": "椰子的椰",
+      "used_as": "第7關（見 design/level7-voice-list.md）",
+      "kind": "sentence",
+      "level": 7,
+      "no_mp3": true,
+      "note": "v1.4.30：c1 判 SUSPECT，未達雙 ASR 乾淨 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "哪一個是鵝的",
+      "tts_text": "哪一個是鵝的",
+      "used_as": "第7關（見 design/level7-voice-list.md）",
+      "kind": "sentence",
+      "level": 7,
+      "no_mp3": true,
+      "note": "v1.4.30：c1 判 PASS，未達雙 ASR 乾淨 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "哪一個是雨傘的",
+      "tts_text": "哪一個是雨傘的",
+      "used_as": "第7關（見 design/level7-voice-list.md）",
+      "kind": "sentence",
+      "level": 7,
+      "no_mp3": true,
+      "note": "v1.4.30：c1 判 SUSPECT，未達雙 ASR 乾淨 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "嘻嘻，你認得出我嗎？我是白虎嶺的變變！",
+      "tts_text": "嘻嘻，你認得出我嗎？我是白虎嶺的變變！",
+      "used_as": "第7關（見 design/level7-voice-list.md）",
+      "kind": "sentence",
+      "level": 7,
+      "no_mp3": true,
+      "note": "v1.4.30：c1 判 SUSPECT，未達雙 ASR 乾淨 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "我能認出你！",
+      "tts_text": "我能認出你！",
+      "used_as": "第7關（見 design/level7-voice-list.md）",
+      "kind": "sentence",
+      "level": 7,
+      "note": "v1.4.30：Yui c1，pron-check 兩家 ASR 乾淨 PASS"
+    },
+    {
+      "key": "我認得你！",
+      "tts_text": "我認得你！",
+      "used_as": "第7關（見 design/level7-voice-list.md）",
+      "kind": "sentence",
+      "level": 7,
+      "no_mp3": true,
+      "note": "v1.4.30：c1 判 SUSPECT，未達雙 ASR 乾淨 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "再一件！",
+      "tts_text": "再一件！",
+      "used_as": "第7關（見 design/level7-voice-list.md）",
+      "kind": "sentence",
+      "level": 7,
+      "note": "v1.4.30：Yui c1，pron-check 兩家 ASR 乾淨 PASS"
+    },
+    {
+      "key": "快認出來了！",
+      "tts_text": "快認出來了！",
+      "used_as": "第7關（見 design/level7-voice-list.md）",
+      "kind": "sentence",
+      "level": 7,
+      "no_mp3": true,
+      "note": "v1.4.30：c1 判 SUSPECT，未達雙 ASR 乾淨 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "哎呀，被看穿了！",
+      "tts_text": "哎呀，被看穿了！",
+      "used_as": "第7關（見 design/level7-voice-list.md）",
+      "kind": "sentence",
+      "level": 7,
+      "note": "v1.4.30：Yui c1，pron-check 兩家 ASR 乾淨 PASS"
+    },
+    {
+      "key": "嘻，你認不出來！",
+      "tts_text": "嘻，你認不出來！",
+      "used_as": "第7關（見 design/level7-voice-list.md）",
+      "kind": "sentence",
+      "level": 7,
+      "no_mp3": true,
+      "note": "v1.4.30：c1 判 SUSPECT，未達雙 ASR 乾淨 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "哇，好多個悟空！我被看穿了啦！好啦，我不騙人了。",
+      "tts_text": "哇，好多個悟空！我被看穿了啦！好啦，我不騙人了。",
+      "used_as": "第7關（見 design/level7-voice-list.md）",
+      "kind": "sentence",
+      "level": 7,
+      "no_mp3": true,
+      "note": "v1.4.30：c1 判 PASS，未達雙 ASR 乾淨 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "謝謝你們陪我玩，我想去水簾洞玩變裝！",
+      "tts_text": "謝謝你們陪我玩，我想去水簾洞玩變裝！",
+      "used_as": "第7關（見 design/level7-voice-list.md）",
+      "kind": "sentence",
+      "level": 7,
+      "no_mp3": true,
+      "note": "v1.4.30：c1 判 PASS，未達雙 ASR 乾淨 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "白虎嶺過關！",
+      "tts_text": "白虎嶺過關！",
+      "used_as": "第7關（見 design/level7-voice-list.md）",
+      "kind": "sentence",
+      "level": 7,
+      "no_mp3": true,
+      "note": "v1.4.30：c1 判 SUSPECT，未達雙 ASR 乾淨 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "ㄙㄙㄙ，小傘轉圈圈",
+      "tts_text": "ㄙㄙㄙ，小傘轉圈圈",
+      "used_as": "第7關（見 design/level7-voice-list.md）",
+      "kind": "sentence",
+      "level": 7,
+      "no_mp3": true,
+      "note": "v1.4.30：c1 判 SUSPECT，未達雙 ASR 乾淨 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "ㄩㄩㄩ，小魚游游游",
+      "tts_text": "ㄩㄩㄩ，小魚游游游",
+      "used_as": "第7關（見 design/level7-voice-list.md）",
+      "kind": "sentence",
+      "level": 7,
+      "no_mp3": true,
+      "note": "v1.4.30：c1 判 SUSPECT，未達雙 ASR 乾淨 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "ㄜㄜㄜ，白鵝游過來",
+      "tts_text": "ㄜㄜㄜ，白鵝游過來",
+      "used_as": "第7關（見 design/level7-voice-list.md）",
+      "kind": "sentence",
+      "level": 7,
+      "no_mp3": true,
+      "note": "v1.4.30：c1 判 SUSPECT，未達雙 ASR 乾淨 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "ㄝㄝㄝ，椰子圓又圓",
+      "tts_text": "ㄝㄝㄝ，椰子圓又圓",
+      "used_as": "第7關（見 design/level7-voice-list.md）",
+      "kind": "sentence",
+      "level": 7,
+      "no_mp3": true,
+      "note": "v1.4.30：c1 判 SUSPECT，未達雙 ASR 乾淨 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "絲瓜",
+      "tts_text": "絲瓜",
+      "used_as": "第7關（見 design/level7-voice-list.md）",
+      "kind": "word",
+      "level": 7,
+      "no_mp3": true,
+      "note": "v1.4.30：c1 判 FAIL，未達雙 ASR 乾淨 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "魚",
+      "tts_text": "魚",
+      "used_as": "第7關（見 design/level7-voice-list.md）",
+      "kind": "word",
+      "level": 7,
+      "no_mp3": true,
+      "note": "v1.4.30：c1 判 FAIL，未達雙 ASR 乾淨 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "蛾",
+      "tts_text": "蛾",
+      "used_as": "第7關（見 design/level7-voice-list.md）",
+      "kind": "word",
+      "level": 7,
+      "no_mp3": true,
+      "note": "v1.4.30：c1 判 FAIL，未達雙 ASR 乾淨 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "葉子",
+      "tts_text": "葉子",
+      "used_as": "第7關（見 design/level7-voice-list.md）",
+      "kind": "word",
+      "level": 7,
+      "no_mp3": true,
+      "note": "v1.4.30：c1 判 SUSPECT，未達雙 ASR 乾淨 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "蘇",
+      "tts_text": "蘇",
+      "used_as": "第7關（見 design/level7-voice-list.md）",
+      "kind": "word",
+      "level": 7,
+      "no_mp3": true,
+      "note": "v1.4.30：c1 判 SUSPECT，未達雙 ASR 乾淨 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "撒",
+      "tts_text": "撒",
+      "used_as": "第7關（見 design/level7-voice-list.md）",
+      "kind": "word",
+      "level": 7,
+      "no_mp3": true,
+      "note": "v1.4.30：c1 判 FAIL，未達雙 ASR 乾淨 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "哥",
+      "tts_text": "哥",
+      "used_as": "第7關（見 design/level7-voice-list.md）",
+      "kind": "word",
+      "level": 7,
+      "no_mp3": true,
+      "note": "v1.4.30：c1 判 FAIL，未達雙 ASR 乾淨 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "河",
+      "tts_text": "河",
+      "used_as": "第7關（見 design/level7-voice-list.md）",
+      "kind": "word",
+      "level": 7,
+      "no_mp3": true,
+      "note": "v1.4.30：c1 判 SUSPECT，未達雙 ASR 乾淨 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "女",
+      "tts_text": "女",
+      "used_as": "第7關（見 design/level7-voice-list.md）",
+      "kind": "word",
+      "level": 7,
+      "no_mp3": true,
+      "note": "v1.4.30：c1 判 FAIL，未達雙 ASR 乾淨 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "樂",
+      "tts_text": "樂",
+      "used_as": "第7關（見 design/level7-voice-list.md）",
+      "kind": "word",
+      "level": 7,
+      "no_mp3": true,
+      "note": "v1.4.30：c1 判 SUSPECT，未達雙 ASR 乾淨 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
     }
   ]
 }
