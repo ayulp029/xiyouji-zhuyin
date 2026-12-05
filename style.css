@@ -443,3 +443,35 @@ body.bridge-bg{background-color:#e9d29a}
 .sd-wk{position:absolute;right:2%;bottom:0;line-height:0}
 .party .pm.wujing{height:10%}
 @media (prefers-reduced-motion:reduce){ .br-plank.on,.br-mound,.sd-sasa,.sd-wj{transition:none;animation:none}.bridge .rv-spray.br-whisper.on{animation:none;opacity:1} }
+
+/* ===== 第 6 關：接果（.climb.river.catch；樹、果子、籃子、地毯全用 CSS 畫；座標 % 相對 .climb）===== */
+body.catch-bg{background-color:#b9dc8a}
+.catch .ct-tree{position:absolute;left:50%;top:0;width:78%;height:46%;transform:translateX(-50%);pointer-events:none;transform-origin:50% 100%}
+.ct-trunk{position:absolute;left:50%;bottom:0;width:15%;height:62%;transform:translateX(-50%);background:#a8763e;border:4px solid #3b2a1d;border-radius:10px 10px 0 0}
+.ct-leaves{position:absolute;left:0;top:0;width:100%;height:68%;border-radius:50%;background:radial-gradient(circle at 30% 30%,#7fcb62 0 22%,#5fb04a 23% 100%);border:4px solid #3b2a1d}
+.ct-tree.shake{animation:ctShake .7s}
+@keyframes ctShake{20%{transform:translateX(-50%) rotate(-2.5deg)}50%{transform:translateX(-50%) rotate(2.5deg)}80%{transform:translateX(-50%) rotate(-1deg)}}
+.catch .rv-mon.ct-mon{left:50%;top:16%;transform:translate(-50%,-50%) scale(.62);z-index:2;transition:none}
+.catch .mon{--mon-h:clamp(92px,17vh,135px)}
+.cf-fruit{position:absolute;left:var(--hx);top:var(--hy);width:7%;aspect-ratio:3/4;transform:translate(-50%,-50%);border-radius:50% 50% 46% 46%;background:#f7e08a;border:3px solid #3b2a1d;z-index:3;pointer-events:none;
+ transition:left .65s cubic-bezier(.4,0,.6,1),top .65s cubic-bezier(.5,0,1,.8)}
+.cf-fruit b{position:absolute;left:50%;top:-22%;width:30%;height:28%;transform:translateX(-50%);background:#5fb04a;border:2px solid #3b2a1d;border-radius:50%}
+.cf-fruit::before,.cf-fruit::after{content:"";position:absolute;top:44%;width:8%;aspect-ratio:1;border-radius:50%;background:#3b2a1d}
+.cf-fruit::before{left:28%}.cf-fruit::after{right:28%}
+.cf-fruit.on{left:calc(50% + var(--bx));top:var(--by);z-index:5}
+.cf-fruit.wob{animation:cfFall 1s ease-in-out}
+@keyframes cfFall{0%{top:var(--hy)}35%{top:76%}50%{top:68%}65%{top:76%}100%{top:var(--hy)}}
+.cf-fruit.big{position:absolute;left:12%;top:60%;width:56px;transform:none;transition:none}
+.cf-throw{position:absolute;left:50%;top:18%;width:4.5%;aspect-ratio:1;border-radius:50%;background:#f7e08a;border:3px solid #3b2a1d;transform:translate(-50%,-50%);opacity:0;z-index:6;pointer-events:none}
+.cf-throw.on{animation:cfThrow 1.2s ease-in}
+@keyframes cfThrow{0%{opacity:1;left:50%;top:18%}45%{opacity:1;left:22%;top:66%}60%{opacity:1;left:22%;top:66%}100%{opacity:0;left:92%;top:30%}}
+.ct-carpet{position:absolute;left:50%;bottom:2%;width:92%;height:24%;transform:translateX(-50%);background:repeating-linear-gradient(90deg,#c0392b 0 12%,#a93226 12% 14%);border:4px solid #3b2a1d;border-radius:12px;display:flex;align-items:flex-end;justify-content:center}
+.ct-team{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:0;width:78%;height:230%;margin-bottom:6%}
+.ct-who{height:78%;line-height:0}.ct-who img{height:100%;width:auto;display:block}
+.ct-basket{position:relative;width:34%;height:42%;margin:0 -2% 4%;border:4px solid #3b2a1d;border-top-width:0;border-radius:0 0 40% 40%;background:repeating-linear-gradient(0deg,#d9a35f 0 18%,#b97f3a 18% 22%)}
+.ct-basket::before{content:"";position:absolute;left:-8%;right:-8%;top:-10%;height:16%;border:4px solid #3b2a1d;border-radius:50%;background:#e8b873}
+.catch .rv-wk.ct-wk{left:14%;top:70%;transition:none}
+.ct-say.br-whisper{left:50%;top:-30%;font-size:1rem;font-weight:900;white-space:nowrap;background:#fffbe6;border:3px solid #3b2a1d;border-radius:14px;padding:2px 10px;z-index:7;color:#3b2a1d;transform:translateX(-50%)}
+.rv-mon .ct-say.br-whisper{top:-6%}
+.ct-say.on{animation:brWhisper 1.9s ease-out}
+@media (prefers-reduced-motion:reduce){ .cf-fruit,.cf-fruit.wob,.ct-tree.shake{transition:none;animation:none}.cf-throw.on{animation:none;opacity:1}.ct-say.on{animation:none;opacity:1} }

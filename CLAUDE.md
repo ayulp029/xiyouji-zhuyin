@@ -1,6 +1,6 @@
 # 西遊記注音大冒險
 
-給 5 歲、沒學過注音的孩子在 iPad Safari 用手指玩的注音遊戲。目前有第 1 關（花果山，ㄧㄨㄅㄇ）、第 2 關（五指山，ㄚㄛㄆㄈ，複習ㄅㄇㄨ，妖怪岩岩）、第 3 關（鷹愁澗，ㄉㄊㄋㄌ，妖怪水水）第 4 關（高老莊，ㄍㄎㄏㄐ，妖怪呼嚕嚕＝八戒）與第 5 關（流沙河，ㄑㄒㄓㄔ，妖怪沙沙→沙悟淨）。孩子不太會讀字，重要的話一定要唸出來。企劃：/workspace/zhuyin-game/design/plan-v3.md
+給 5 歲、沒學過注音的孩子在 iPad Safari 用手指玩的注音遊戲。目前有第 1 關（花果山，ㄧㄨㄅㄇ）、第 2 關（五指山，ㄚㄛㄆㄈ，複習ㄅㄇㄨ，妖怪岩岩）、第 3 關（鷹愁澗，ㄉㄊㄋㄌ，妖怪水水）第 4 關（高老莊，ㄍㄎㄏㄐ，妖怪呼嚕嚕＝八戒）與第 5 關（流沙河，ㄑㄒㄓㄔ，妖怪沙沙→沙悟淨）與第 6 關（五莊觀，ㄕㄖㄗㄘ，妖怪參參→水簾洞）。孩子不太會讀字，重要的話一定要唸出來。企劃：/workspace/zhuyin-game/design/plan-v3.md
 
 ## 檔案地圖
 - `index.html`：進入點，`data-version`、`app-version`、所有 `?v=` 要一起改（避免 iPad 快取）；音檔 URL 也要帶同樣的 `?v=`（由 `audio.js` 的 `audioUrl` 自動讀 `data-version` 加上）
@@ -88,3 +88,10 @@
 - 以下為 v1.4.25 原狀（其中語音／美術敘述以上一條為準）：語音暫全為瀏覽器語音；`audio.js` 的 `TTS_ALT` 只改 TTS 念法（「挑」前加逗號），清單 `design/level5-voice-list.md`。
 - **角色圖與其餘仍是占位**（`tools-l5/make_placeholders.py` 產生，同名覆蓋即可），缺圖見 `design/level5-art-todo.md`。**`img/incoming/level5/style-samples/` 只是風格樣張，未接入**。
 - 測試：`SHOT_DIR=… node tests/e2e-level5.mjs`（`level5-flow.png` 搭橋中）。
+
+## 第 6 關：五莊觀（v1.4.27-test，已在測試站可玩）
+- `LEVEL6`（data.js）：句子「參參愛玩躲貓貓，獅子和草莓來看。」；例詞 ㄕ獅子/手套 ㄖ熱狗/肉圓 ㄗ嘴巴/棕熊 ㄘ草莓/刺蝟；比一比 ㄗ vs ㄘ（只用聽）；拼音 書沙乳擦醋雜（教學前 3 個）；開場旁白「這一關，你和悟空一起接果子。」。企劃 `design/level6-plan.md`。
+- 接果：`L.river.kind==='catch'`（`catchHTML`/`catchDrop`/`catchBlock`）。樹上 8 顆 CSS 果子（`.cf-fruit`），答對一顆落進八戒＋沙悟淨抬的籃子（`.cf-fruit.on`）；答錯當顆 `.wob` 掉在地毯彈一下、悟空說「撿起來，再接一次。」不算掉；後 2 題參參扔小果子（`#cthrow`）悟空擋，再念經。`#rwk[data-pos]`＝已接果數（9＝接完）。
+- 結局 `ginsengEnding()`（phase `ginseng`）：「好吧，請你們吃。」→ 印章＋「人參果」貼紙；參參進水簾洞（`MON_IN_CAVE.ginseng`），地圖隊伍不新增人。「參」念 ㄕㄣ，`audio.js` 的 `TTS_FIX` 只在 TTS 把「參參」換成「深深」。
+- 語音全是瀏覽器語音（`design/level6-voice-list.md`）；美術全是占位（`tools-l6/make_placeholders.py`），缺圖見 `design/level6-art-todo.md`；**角色正式圖未定，style-samples 未接入**。人參果徽章貼紙未做。
+- 測試：`SHOT_DIR=… node tests/e2e-level6.mjs`；`e2e-level5.mjs` 末段改為第 6 站解鎖。

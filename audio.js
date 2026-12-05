@@ -77,6 +77,8 @@ function pickVoice(){
 if('speechSynthesis' in window){ pickVoice(); try{ speechSynthesis.addEventListener('voiceschanged', pickVoice); }catch(e){ speechSynthesis.onvoiceschanged = pickVoice; } }
 // 只給瀏覽器語音用的念法修正（顯示文字不變；有 mp3 時不受影響）：「挑」要念 ㄊㄧㄠ，前面加逗號停頓
 const TTS_ALT = { '師父，我來幫忙挑東西。': '師父，我來幫忙，挑東西。' };
+// 第 6 關：「參參」念 ㄕㄣ ㄕㄣ（人參果），瀏覽器語音會念成 ㄘㄢ，所以只在 TTS 時換成「深深」
+const TTS_FIX = t=>t.replace(/參參/g,'深深');
 let lastCancel = 0, curUtt = null; // curUtt 保留參照：避免 utterance 被回收導致 onend 不觸發
 function ssCancel(){ if('speechSynthesis' in window){ try{ speechSynthesis.cancel(); }catch(e){} lastCancel = Date.now(); } }
 async function tts(t, tk){
@@ -129,7 +131,7 @@ async function speakOne(p, tk){
     if(!missing[p] && elCache[p]) try{ await playEl(elCache[p]); return; }catch(e){}
   }
   if(tk !== sayToken) return;
-  return tts(TTS_ALT[p] || p, tk);
+  return tts(TTS_FIX(TTS_ALT[p] || p), tk);
 }
 
 // 停掉正在講的（錄音、<audio>、TTS），播新語音前一定先呼叫

@@ -199,7 +199,7 @@ check((await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).stickers, SAVE
 await page.click('#map'); await phase(page, 'map');
 check(await page.$$eval('.pm.wujing', n=>n.length) === 1, '第5關過關後地圖隊伍有沙悟淨（.pm.wujing）');
 check(await page.$$eval('.party .pm', n=>n.length) === 4, '隊伍 4 張精靈（悟空、唐僧馬、八戒、沙悟淨）');
-check(await page.$$eval('.station.open', n=>n.length) === 5, '第 6 站（五莊觀）還沒有資料，仍鎖住');
+check(await page.$$eval('.station.open', n=>n.length) === 6, '過第5關後第 6 站（五莊觀）開啟');
 await shot(page, 'l5-map-after.png');
 // 6) 水簾洞：沙悟淨小圖出現，點一下出 ㄑㄒㄓㄔ 小複習
 await page.click('#cavego'); await phase(page, 'cave');
