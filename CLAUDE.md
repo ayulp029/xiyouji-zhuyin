@@ -58,7 +58,7 @@
 - 這只是輔助，用來挑出「該請 Freddy 聽」的音；校正集很小，不能取代人聽。
 - 檢查流程只讀 `audio/`，不要在裡面改遊戲音檔，也不要呼叫 ElevenLabs。
 
-## 第 3 關：鷹愁澗（v1.4.19-test）
+## 第 3 關：鷹愁澗（v1.4.20-test）
 - `LEVEL3`（data.js）：句子「小龍愛玩水，大象和老虎來看。」；例詞 ㄉ大象/蛋糕 ㄊ兔子/太陽 ㄋ牛奶/小鳥 ㄌ老虎/蘿蔔；比一比 ㄊ vs ㄉ（只用聽、不描述字形）；拼音 大兔梨拿泥路（教學前 3 個）；開場旁白「這一關，你和悟空一起過河。」（回到「跟悟空一起」視角）。
 - 流程：教學 8 步 → 過河 8 題（`L.river`；`riverHTML`/`riverHop`；每答對一片荷葉浮上來、悟空跳一格；答錯腳下荷葉晃、水水噴水，悟空絕不掉水）→ 第 8 題後跳上小島（pos 9）→ 小島 2 題打水水 → 唐僧念經（第 11 題）→ `victory()` 的分身圈＋水水認輸 → `baimaEnding()`：水水變白龍馬、唐僧騎上去「白龍馬，謝謝你。」→ 印章＋貼紙。`PATHSC()` 讓第 2 關爬山與第 3 關過河共用 nextQ/pick/monkChallenge。
 - 測試鉤子：`#rwk[data-pos]`＝悟空所在格（0 岸、1–8 荷葉、9 小島）、`.rv-leaf.on` 數量；phase 多了 `baima`。
@@ -68,3 +68,5 @@
 - **語音（v1.4.15-test）**：第 3 關用 Yui＋eleven_multilingual_v2（第 1、2 關是 eleven_v3），ElevenLabs 累計 606 點。已接入 15 句（pron-check PASS）：這一關，你和悟空一起過河。／你看，小龍在做什麼呀？／小龍愛玩水，大象和老虎來看。／小龍／找一找，大象在哪裡？／老虎在哪裡？／大象的大／老虎的老／哪一個是大象的／哪一個是老虎的／路／ㄊㄊㄊ，兔子跳跳跳／對不起，我來載你們。／白龍馬，謝謝你。／哇，好多個悟空！水花都停了！好啦好啦，我認輸了！（後者勉強 PASS，建議聽）。**兒歌＝教育部單音×3（間隔 0.15 秒）＋Yui 文本拼接**（ㄉㄊㄋㄌ 單音檔不動，pron-check 用 `--split text_only`）。有 3 候選但 SUSPECT／FAIL、未放檔（退回瀏覽器語音，待 Freddy 聽；候選在 /tmp/xiyouji-level3/proc2，清單見 `design/level3-voice-list.md`）：ㄉ／ㄋ／ㄌ 三首兒歌、到小島了！、快到小島了！、踩荷葉，跳過去！、嘻嘻開場、嘻，我的水花好玩吧！、大 兔 梨 拿 泥。鷹愁澗過關！已於 v1.4.16 接入（c3，勉強 PASS，建議聽）。第 2 關：v1.4.16 已接入 Yui mp3「這一關，你陪唐僧去救悟空。」「師父好棒！」；「哎呀，你爬好快！」「我看到符咒了！」有 3 候選但皆 SUSPECT（待 Freddy 聽，候選在 /tmp/xiyouji-level3/proc3）；v1.4.17 已接入 Yui mp3「到山頂了！」「阿姨」「風箏」（pron-check PASS；阿姨短音節建議聽；ElevenLabs 累計 747 點）；「噢」3 候選皆 FAIL（候選在 /tmp/xiyouji-level3/proc4），未放檔，仍退回瀏覽器語音，待 Freddy 聽。補錄規則在 `design/voice-todo.md`。
 - **v1.4.18 語音**：新接入 ㄉㄉㄉ，大象鼻子長（c5）、ㄋㄋㄋ，牛奶白又白（c5）（皆教育部單音×3＋Yui 文本）、哎呀，你爬好快！（c4）、我看到符咒了！（c5）；後兩句與兒歌ㄉ為勉強 PASS，建議聽。仍缺／SUSPECT（退回瀏覽器語音）：ㄌ 兒歌、到小島了！、快到小島了！、踩荷葉，跳過去！、嘻嘻開場、嘻，我的水花好玩吧！、大 兔 梨 拿 泥、噢。**試聽頁 https://ayulp029.github.io/xiyouji-zhuyin-test/review.html** 可點播所有候選（`review/rNN.mp3`），Freddy 聽過再決定接入。ElevenLabs 累計 1056 點（含丟棄 typo 10 點）。
 - 測試：`SHOT_DIR=… node tests/e2e-level3.mjs`（只測第 3 關；`level3-flow.png` 是過河中截圖）。
+
+- **v1.4.20 第二批官方美術已接入**（來源 level3-v2）：`stamp-level3.png`、`sticker-level3.png`、`map/station-3.png`（512×512，`.st-ico` 固定 56px＋object-fit:contain，不需改 CSS）、記憶圖 `memory-{d,t,n,l}.png`、例詞 8 張（大象蛋糕兔子太陽牛奶小鳥老虎蘿蔔）、拼音 6 張（大兔梨拿泥路），皆已覆蓋占位。目前只剩隊伍精靈與 `map-10.svg` 仍是占位。
