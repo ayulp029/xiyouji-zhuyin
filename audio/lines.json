@@ -1030,20 +1030,18 @@
   {
    "key": "哎呀，你爬好快！",
    "tts_text": "哎呀，你爬好快！",
-   "used_as": "爬山第 4 格答對；尚無 mp3，目前用裝置語音（TTS）退回，之後才錄",
+   "used_as": "爬山第 4 格答對",
    "kind": "dialogue",
    "level": 2,
-   "no_mp3": true,
-   "note": "有 3 個候選，皆 SUSPECT（爬 聲調），未接入，待 Freddy 親耳聽；候選在 /tmp/xiyouji-level3/proc3/；暫退回瀏覽器語音（v1.4.16）"
+   "voice": "Yui eleven_multilingual_v2 c4（pron-check PASS 勉強：爬 聽成 pa4，建議聽，v1.4.18）"
   },
   {
    "key": "我看到符咒了！",
    "tts_text": "我看到符咒了！",
-   "used_as": "爬山第 6 格答對；尚無 mp3，目前用裝置語音（TTS）退回，之後才錄",
+   "used_as": "爬山第 6 格答對",
    "kind": "dialogue",
    "level": 2,
-   "no_mp3": true,
-   "note": "有 3 個候選，皆 SUSPECT（爬 聲調），未接入，待 Freddy 親耳聽；候選在 /tmp/xiyouji-level3/proc3/；暫退回瀏覽器語音（v1.4.16）"
+   "voice": "Yui eleven_multilingual_v2 c5（pron-check PASS 勉強：咒 聽成 zhou1，建議聽，v1.4.18）"
   },
   {
    "key": "到山頂了！",
@@ -1140,7 +1138,7 @@
    "kind": "sentence",
    "level": 3,
    "no_mp3": true,
-   "note": "有 3 個候選，最佳 SUSPECT，未接入，待 Freddy 親耳聽；暫退回瀏覽器語音（v1.4.15）"
+   "note": "v1.4.18 已有 6 個以上候選仍 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
   },
   {
    "key": "兔",
@@ -1149,7 +1147,7 @@
    "kind": "sentence",
    "level": 3,
    "no_mp3": true,
-   "note": "有 3 個候選，最佳 FAIL，未接入，待 Freddy 親耳聽；暫退回瀏覽器語音（v1.4.15）"
+   "note": "v1.4.18 已有 6 個以上候選仍 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
   },
   {
    "key": "梨",
@@ -1158,7 +1156,7 @@
    "kind": "sentence",
    "level": 3,
    "no_mp3": true,
-   "note": "有 3 個候選，最佳 SUSPECT，未接入，待 Freddy 親耳聽；暫退回瀏覽器語音（v1.4.15）"
+   "note": "v1.4.18 已有 6 個以上候選仍 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
   },
   {
    "key": "拿",
@@ -1167,7 +1165,7 @@
    "kind": "sentence",
    "level": 3,
    "no_mp3": true,
-   "note": "有 3 個候選，最佳 SUSPECT，未接入，待 Freddy 親耳聽；暫退回瀏覽器語音（v1.4.15）"
+   "note": "v1.4.18 已有 6 個以上候選仍 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
   },
   {
    "key": "泥",
@@ -1176,7 +1174,7 @@
    "kind": "sentence",
    "level": 3,
    "no_mp3": true,
-   "note": "有 3 個候選，最佳 SUSPECT，未接入，待 Freddy 親耳聽；暫退回瀏覽器語音（v1.4.15）"
+   "note": "v1.4.18 已有 6 個以上候選仍 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
   },
   {
    "key": "路",
@@ -1192,8 +1190,7 @@
    "used_as": "第3關：兒歌",
    "kind": "sentence",
    "level": 3,
-   "no_mp3": true,
-   "note": "有 3 個候選，最佳 SUSPECT，未接入，待 Freddy 親耳聽；暫退回瀏覽器語音（v1.4.15）"
+   "voice": "Yui eleven_multilingual_v2 文本 c5 ＋ 教育部ㄉ×3 拼接（pron-check PASS 勉強，建議聽，v1.4.18）"
   },
   {
    "key": "ㄊㄊㄊ，兔子跳跳跳",
@@ -1209,8 +1206,7 @@
    "used_as": "第3關：兒歌",
    "kind": "sentence",
    "level": 3,
-   "no_mp3": true,
-   "note": "有 3 個候選，最佳 SUSPECT，未接入，待 Freddy 親耳聽；暫退回瀏覽器語音（v1.4.15）"
+   "voice": "Yui eleven_multilingual_v2 文本 c5 ＋ 教育部ㄋ×3 拼接（pron-check PASS，v1.4.18）"
   },
   {
    "key": "ㄌㄌㄌ，老虎吼吼吼",
@@ -1219,7 +1215,7 @@
    "kind": "sentence",
    "level": 3,
    "no_mp3": true,
-   "note": "有 3 個候選，最佳 SUSPECT，未接入，待 Freddy 親耳聽；暫退回瀏覽器語音（v1.4.15）"
+   "note": "v1.4.18 已有 6 個以上候選仍 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
   },
   {
    "key": "嘻嘻，我是鷹愁澗的水水！想過河？先陪我玩注音遊戲！",
@@ -1228,7 +1224,7 @@
    "kind": "sentence",
    "level": 3,
    "no_mp3": true,
-   "note": "有 3 個候選，最佳 SUSPECT，未接入，待 Freddy 親耳聽；暫退回瀏覽器語音（v1.4.15）"
+   "note": "v1.4.18 已有 6 個以上候選仍 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
   },
   {
    "key": "踩荷葉，跳過去！",
@@ -1237,7 +1233,7 @@
    "kind": "sentence",
    "level": 3,
    "no_mp3": true,
-   "note": "有 3 個候選，最佳 SUSPECT，未接入，待 Freddy 親耳聽；暫退回瀏覽器語音（v1.4.15）"
+   "note": "v1.4.18 已有 6 個以上候選仍 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
   },
   {
    "key": "嘻，我的水花好玩吧！",
@@ -1246,7 +1242,7 @@
    "kind": "sentence",
    "level": 3,
    "no_mp3": true,
-   "note": "有 3 個候選，最佳 SUSPECT，未接入，待 Freddy 親耳聽；暫退回瀏覽器語音（v1.4.15）"
+   "note": "v1.4.18 已有 6 個以上候選仍 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
   },
   {
    "key": "快到小島了！",
@@ -1255,7 +1251,7 @@
    "kind": "sentence",
    "level": 3,
    "no_mp3": true,
-   "note": "有 3 個候選，最佳 SUSPECT，未接入，待 Freddy 親耳聽；暫退回瀏覽器語音（v1.4.15）"
+   "note": "v1.4.18 已有 6 個以上候選仍 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
   },
   {
    "key": "到小島了！",
@@ -1264,7 +1260,7 @@
    "kind": "sentence",
    "level": 3,
    "no_mp3": true,
-   "note": "有 3 個候選，最佳 SUSPECT，未接入，待 Freddy 親耳聽；暫退回瀏覽器語音（v1.4.15）"
+   "note": "v1.4.18 已有 6 個以上候選仍 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
   },
   {
    "key": "哇，好多個悟空！水花都停了！好啦好啦，我認輸了！",
@@ -1321,7 +1317,7 @@
    "kind": "word",
    "level": 2,
    "no_mp3": true,
-   "note": "3 候選：c1 幾乎無聲、c2 FAIL（幾乎無聲）、c3 FAIL（聽成 yi1）；未接入，待 Freddy 聽；退回瀏覽器語音（v1.4.17）"
+   "note": "v1.4.18 已有 6 個以上候選仍 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
   }
  ]
 }

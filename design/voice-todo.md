@@ -1,4 +1,4 @@
-# 語音待辦（v1.4.17-test 更新：累計接入 21 句）
+# 語音待辦（v1.4.18-test 更新：累計接入 25 句）
 
 記錄時間：2026-11-27 21:23:18（台北時間 Asia/Taipei）
 
@@ -7,6 +7,12 @@
 ElevenLabs 已知點數：606.0（manifest credits_used_known；v1.4.14 時只記 187）（剩餘百分比未知，未再查 account 用量以免觸發授權）。
 flow_id：9ILKMtDcViIMwj0k3yu6
 候選原始檔：`/tmp/xiyouji-level3/raw/`（檔名 `「句子」-c1.mp3` …）；清單：`/tmp/xiyouji-level3/voice-manifest.json`。
+
+## v1.4.18-test（本輪 r5；累計接入 25 句）
+manifest `credits_used_known` 1056.0 點（含一筆已丟棄的 typo「嚕，我的水花好玩吧！」10 點；本輪未呼叫 ElevenLabs）。新候選 c4 起後處理在 `/tmp/xiyouji-level3/proc5/`，與舊 c1–c3 一起 `rank_candidates`。
+- 已接入（新）：ㄉㄉㄉ，大象鼻子長（c5，教育部ㄉ×3＋Yui 文本；勉強 PASS，建議聽）／ㄋㄋㄋ，牛奶白又白（c5，PASS）／哎呀，你爬好快！（c4，勉強 PASS，爬 聽成 pa4 但所有候選都如此，建議聽）／我看到符咒了！（c5，勉強 PASS，咒 聽成 zhou1，建議聽）。
+- 仍 SUSPECT／FAIL，**請 Freddy 到試聽頁聽**（未放檔，退回瀏覽器語音）：ㄌㄌㄌ，老虎吼吼吼（6 候選皆 hou 聲調疑慮）／到小島了！／快到小島了！／踩荷葉，跳過去！（葉 聽成 xian）／嘻嘻，我是鷹愁澗的水水！…（開場）／嘻，我的水花好玩吧！／單字 大 兔 梨 拿 泥（短音節 ASR 不可靠；兔 全 FAIL）／噢（c3–c6 全 FAIL；c1、c2 幾乎無聲）。
+- 試聽頁：https://ayulp029.github.io/xiyouji-zhuyin-test/review.html（候選在 `review/rNN.mp3`，r52 起為本輪新檔）。
 
 ## v1.4.17-test 新增
 manifest `credits_used_known` 747.0 點；本輪未呼叫 ElevenLabs。後處理 proc4（`/tmp/xiyouji-level3/proc4/`）＋`rank_candidates`：

@@ -1,6 +1,12 @@
 # 第 3 關語音清單（v1.4.15-test）
 
-## 狀態（v1.4.15-test）：已接入 15 句 Yui 語音（含兒歌 1 首）
+## v1.4.18-test（本輪 r5；累計接入 25 句）
+manifest `credits_used_known` 1056.0 點（含一筆已丟棄的 typo「嚕，我的水花好玩吧！」10 點；本輪未呼叫 ElevenLabs）。新候選 c4 起後處理在 `/tmp/xiyouji-level3/proc5/`，與舊 c1–c3 一起 `rank_candidates`。
+- 已接入（新）：ㄉㄉㄉ，大象鼻子長（c5，教育部ㄉ×3＋Yui 文本；勉強 PASS，建議聽）／ㄋㄋㄋ，牛奶白又白（c5，PASS）／哎呀，你爬好快！（c4，勉強 PASS，爬 聽成 pa4 但所有候選都如此，建議聽）／我看到符咒了！（c5，勉強 PASS，咒 聽成 zhou1，建議聽）。
+- 仍 SUSPECT／FAIL，**請 Freddy 到試聽頁聽**（未放檔，退回瀏覽器語音）：ㄌㄌㄌ，老虎吼吼吼（6 候選皆 hou 聲調疑慮）／到小島了！／快到小島了！／踩荷葉，跳過去！（葉 聽成 xian）／嘻嘻，我是鷹愁澗的水水！…（開場）／嘻，我的水花好玩吧！／單字 大 兔 梨 拿 泥（短音節 ASR 不可靠；兔 全 FAIL）／噢（c3–c6 全 FAIL；c1、c2 幾乎無聲）。
+- 試聽頁：https://ayulp029.github.io/xiyouji-zhuyin-test/review.html（候選在 `review/rNN.mp3`，r52 起為本輪新檔）。
+
+## 狀態（v1.4.15-test，舊紀錄；以上方 v1.4.18 為準）：已接入 15 句 Yui 語音（含兒歌 1 首）
 Yui、eleven_multilingual_v2；候選原檔 `/tmp/xiyouji-level3/raw/`，後處理（trim＋loudnorm -19 LUFS＋句末約 0.2 秒靜音）後在 `/tmp/xiyouji-level3/proc2/`，經 `rank_candidates` 挑最佳 PASS 寫入 `audio/<key>.mp3`。兒歌先做「教育部單音×3（間隔 0.15 秒）＋Yui 文本」拼接，用 `--split text_only` 檢查文本段。本輪未呼叫 ElevenLabs（累計 606 點，沿用 manifest）。
 
 ### 已接入（PASS）
