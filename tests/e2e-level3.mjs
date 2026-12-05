@@ -188,7 +188,7 @@ check((await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).stickers, SAVE
 // 6) 回地圖：白龍馬加入隊伍（唐僧騎白龍馬）
 await page.click('#map'); await phase(page, 'map');
 check(await page.$$eval('.pm.tang.horse', n=>n.length) === 1, '第3關過關後地圖上唐僧騎白龍馬（.pm.tang.horse）');
-check(await page.$$eval('.station.open', n=>n.length) === 3, '第 4 站（高老莊）還沒有資料，仍鎖住');
+check(await page.$$eval('.station.open', n=>n.length) === 4, '第 3 關過關後第 4 站（高老莊）解鎖');
 await shot(page, 'l3-map-after.png');
 // 7) 水簾洞：水水出現（存檔裡第 1、2、3 關都過關 → 石頭頭、岩岩、水水）
 await page.click('#cavego'); await phase(page, 'cave');

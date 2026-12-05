@@ -1,6 +1,6 @@
 # 西遊記注音大冒險
 
-給 5 歲、沒學過注音的孩子在 iPad Safari 用手指玩的注音遊戲。目前有第 1 關（花果山，ㄧㄨㄅㄇ）、第 2 關（五指山，ㄚㄛㄆㄈ，複習ㄅㄇㄨ，妖怪岩岩）與第 3 關（鷹愁澗，ㄉㄊㄋㄌ，妖怪水水）。孩子不太會讀字，重要的話一定要唸出來。企劃：/workspace/zhuyin-game/design/plan-v3.md
+給 5 歲、沒學過注音的孩子在 iPad Safari 用手指玩的注音遊戲。目前有第 1 關（花果山，ㄧㄨㄅㄇ）、第 2 關（五指山，ㄚㄛㄆㄈ，複習ㄅㄇㄨ，妖怪岩岩）、第 3 關（鷹愁澗，ㄉㄊㄋㄌ，妖怪水水）與第 4 關（高老莊，ㄍㄎㄏㄐ，妖怪呼嚕嚕＝八戒）。孩子不太會讀字，重要的話一定要唸出來。企劃：/workspace/zhuyin-game/design/plan-v3.md
 
 ## 檔案地圖
 - `index.html`：進入點，`data-version`、`app-version`、所有 `?v=` 要一起改（避免 iPad 快取）；音檔 URL 也要帶同樣的 `?v=`（由 `audio.js` 的 `audioUrl` 自動讀 `data-version` 加上）
@@ -70,3 +70,10 @@
 - 測試：`SHOT_DIR=… node tests/e2e-level3.mjs`（只測第 3 關；`level3-flow.png` 是過河中截圖）。
 
 - **v1.4.20 第二批官方美術已接入**（來源 level3-v2）：`stamp-level3.png`、`sticker-level3.png`、`map/station-3.png`（512×512，`.st-ico` 固定 56px＋object-fit:contain，不需改 CSS）、記憶圖 `memory-{d,t,n,l}.png`、例詞 8 張（大象蛋糕兔子太陽牛奶小鳥老虎蘿蔔）、拼音 6 張（大兔梨拿泥路），皆已覆蓋占位。目前只剩隊伍精靈與 `map-10.svg` 仍是占位。
+
+## 第 4 關：高老莊（v1.4.21-test，已在測試站可玩）
+- `LEVEL4`（data.js）：句子「呼嚕嚕愛睡覺，狗狗叫他快來看。」；例詞 ㄍ狗狗/鴿子 ㄎ恐龍/褲子 ㄏ蝴蝶/火車 ㄐ雞蛋/橘子；比一比 ㄍ vs ㄎ（只用聽）；拼音 呼鼓雞卡哈哭（教學前 3 個）；開場旁白「這一關，你和悟空一起追呼嚕嚕。」。企劃見 `design/level4-plan.md`。
+- 追妖怪：`L.chase`；`gardenHTML`/`gardenRun`（`.climb.garden`，菜排 `.gd-row` 全用 CSS 畫）；答對悟空跳過一排、呼嚕嚕變大（`#gpig[data-k]`）；答錯 `#carrot.on` 絆蘿蔔、悟空站穩、呼嚕嚕換 pig-hide（吃包子）等你；追上後 pig-hide（大包子擋臉）。呼嚕嚕四表情對照：normal＝pig-normal、laugh＝pig-hide、cheeky＝pig-sleepy、tame＝pig-tame。`PATHSC()` 含 `L.chase`。
+- 結局 `bajieEnding()`（phase `bajie`）：認輸「好啦，有包子我就去。」→ 八戒（bajie.png）走進來「我是八戒，包子要給我喔。」→ 印章＋貼紙「菜園小蘿蔔」。地圖隊伍過關後多 `.pm.bajie`；水簾洞以八戒小圖代替（`MON_IN_CAVE.pig`），不另搬呼嚕嚕。
+- **語音暫為瀏覽器語音**（本關沒有新 mp3，清單 `design/level4-voice-list.md`）。**缺圖**（例詞 8、拼音 6 為占位，`tools-l4/make_placeholders.py` 產生）見 `design/level4-art-todo.md`。官方圖（八戒、呼嚕嚕 4 表情、背景、記憶圖、印章貼紙、地圖站圖、蘿蔔、大包子）已接入 img/。
+- 測試：`SHOT_DIR=… node tests/e2e-level4.mjs`（`level4-flow.png` 是追趕中截圖）。`e2e-level3.mjs` 末段改為第 4 站解鎖。

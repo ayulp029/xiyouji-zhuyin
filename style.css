@@ -382,3 +382,28 @@ body.river-bg{background-color:#7fd0f0}
 .rd-wk{position:absolute;right:2%;bottom:0;line-height:0}
 .pm.tang.horse{height:17%;aspect-ratio:1/1}
 @media (prefers-reduced-motion:reduce){ .rv-wk,.rv-leaf,.rv-mon,.rd-ts{transition:none}.rv-ring,.rv-p.wob,.rv-spray.on,.rd-horse{animation:none}.rv-spray.on{opacity:1} }
+
+/* ===== 第 4 關：追呼嚕嚕（.climb.garden 沿用爬山版型；座標 % 相對 .climb；菜排全用 CSS 畫）===== */
+body.garden-bg{background-color:#a9c858}
+.gd-row{position:absolute;left:50%;width:34%;height:3.4%;transform:translate(-50%,-50%);display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none;transition:opacity .6s,transform .6s}
+.gd-row b{display:block;height:100%;aspect-ratio:1;border-radius:50% 50% 45% 45%;border:2px solid #3b2a1d;
+ background:radial-gradient(circle at 35% 30%,#d6f08a 0 22%,#8fcf4a 23% 62%,#5fae3a 63%);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.gd-row.done{opacity:.3;transform:translate(-50%,-50%) scaleY(.6)}
+.gd-pig{position:absolute;left:50%;top:53%;line-height:0;transform-origin:50% 100%;transform:translate(-50%,-100%) scale(calc(.5 + .5*var(--k)));transition:transform .8s ease}
+.garden .mon{--mon-h:clamp(100px,19vh,150px)}
+.gd-wk{position:absolute;transform:translate(-50%,-88%);transition:left .7s ease-in-out,top .7s ease-in-out;z-index:3;line-height:0}
+.gd-wk .wk{--wk-h:clamp(56px,10vh,84px)}
+.gd-wk .staff-mini{display:none}
+.gd-carrot{position:absolute;left:55%;width:7%;height:auto;transform:translate(-50%,-70%) rotate(-30deg);opacity:0;pointer-events:none;z-index:4}
+.gd-carrot.on{animation:gdCarrot 1.6s ease-out}
+@keyframes gdCarrot{0%{opacity:0;transform:translate(-50%,-160%) rotate(-30deg) scale(.6)}20%{opacity:1;transform:translate(-50%,-70%) rotate(-30deg)}35%{transform:translate(-50%,-70%) rotate(-10deg)}50%{transform:translate(-50%,-70%) rotate(-40deg)}85%{opacity:1}100%{opacity:0}}
+.bj-scene{position:relative;width:min(92vw,560px);height:clamp(220px,40vh,340px);display:flex;align-items:flex-end;justify-content:center}
+.bj-pig{position:absolute;left:-30%;bottom:0;height:100%;opacity:0;transition:left 1.3s ease-out,opacity .5s;line-height:0}
+.bj-pig.in{left:22%;opacity:1}
+.bj-pig img{height:100%;width:auto;display:block}
+.bj-wk{position:absolute;right:2%;bottom:0;line-height:0}
+.bj-bun{position:absolute;right:30%;bottom:0;height:30%;line-height:0}
+.bj-bun img{height:100%;width:auto;display:block;animation:bunBob 1.6s ease-in-out infinite}
+@keyframes bunBob{50%{transform:translateY(-8px)}}
+.pm.bajie{height:15%}
+@media (prefers-reduced-motion:reduce){ .gd-wk,.gd-pig,.gd-row,.bj-pig{transition:none}.gd-carrot.on,.bj-bun img{animation:none}.gd-carrot.on{opacity:1} }
