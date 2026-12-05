@@ -200,7 +200,7 @@ check((await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).stickers, SAVE
 // 5) 回地圖：八戒加入隊伍
 await page.click('#map'); await phase(page, 'map');
 check(await page.$$eval('.pm.bajie', n=>n.length) === 1, '第4關過關後地圖隊伍有八戒（.pm.bajie）');
-check(await page.$$eval('.station.open', n=>n.length) === 4, '第 5 站（流沙河）還沒有資料，仍鎖住');
+check(await page.$$eval('.station.open', n=>n.length) === 5, '第 4 關過關後第 5 站（流沙河）解鎖');
 await shot(page, 'l4-map-after.png');
 // 6) 水簾洞：八戒小圖出現，點一下出 ㄍㄎㄏㄐ 小複習
 await page.click('#cavego'); await phase(page, 'cave');

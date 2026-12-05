@@ -408,3 +408,38 @@ body.garden-bg{background-color:#a9c858}
 @keyframes bunBob{50%{transform:translateY(-8px)}}
 .pm.bajie{height:15%}
 @media (prefers-reduced-motion:reduce){ .gd-wk,.gd-pig,.gd-row,.bj-pig{transition:none}.gd-carrot.on,.bj-bun img{animation:none}.gd-carrot.on{opacity:1} }
+
+/* ===== 第 5 關：搭橋（.climb.river.bridge；木板、沙堆、沙堡全用 CSS 畫；座標 % 相對 .climb）===== */
+body.bridge-bg{background-color:#e9d29a}
+.bridge .rv-bank{background:#ecd08a;border-color:#3b2a1d}
+.br-far{position:absolute;width:62%;aspect-ratio:4/1;border-radius:50%;background:#ecd08a;border:4px solid #3b2a1d;transform:translate(-50%,-50%);pointer-events:none}
+.br-plank{position:absolute;width:34%;height:5%;transform:translate(-50%,-50%);border:3px dashed rgba(255,255,255,.75);border-radius:8px;background:rgba(255,255,255,.12);pointer-events:none;box-sizing:border-box}
+.br-plank b{display:none}
+.br-plank.on{border:3px solid #3b2a1d;background:repeating-linear-gradient(90deg,#c58b4e 0 14%,#b57a40 14% 16%,#d29a5c 16% 34%);animation:brDrop .5s ease-out}
+.br-plank.on b{display:block;position:absolute;top:50%;width:7px;height:7px;border-radius:50%;background:#3b2a1d;transform:translateY(-50%)}
+.br-plank.on b:first-child{left:6%}.br-plank.on b:last-child{right:6%}
+.br-plank.on.wob{animation:rvWob .6s}
+@keyframes brDrop{from{transform:translate(-50%,-260%) rotate(-14deg);opacity:0}70%{transform:translate(-50%,-45%) rotate(3deg);opacity:1}}
+.bridge .rv-mon{left:68%;top:27%}
+.br-mound{position:absolute;left:50%;bottom:-6%;width:118%;height:calc(62% * var(--cov,1));transform:translateX(-50%);border:4px solid #3b2a1d;border-bottom-width:0;
+ border-radius:50% 50% 10% 10% / 90% 90% 10% 10%;background:radial-gradient(circle at 30% 25%,#f6e6b4 0 18%,#ecd08a 19% 70%,#d9b86a 71%);z-index:2;transition:height .7s ease;pointer-events:none}
+.br-mound[data-cover="0"]{border-width:0;opacity:0}
+.bridge .rv-spray.br-whisper{left:62%;top:-14%;font-size:1rem;font-weight:900;line-height:1.3;white-space:nowrap;background:#fffbe6;border:3px solid #3b2a1d;border-radius:14px;padding:2px 10px;z-index:5;color:#3b2a1d}
+.bridge .rv-spray.br-whisper.on{animation:brWhisper 1.9s ease-out}
+@keyframes brWhisper{0%{opacity:0;transform:translateY(8px)}15%,75%{opacity:1;transform:none}100%{opacity:0}}
+.br-castle{position:absolute;left:4%;top:12%;width:22%;height:12%;pointer-events:none}
+.br-castle i{position:absolute;bottom:0;background:#e3c47a;border:3px solid #3b2a1d;border-radius:4px 4px 0 0}
+.br-castle i:nth-child(1){left:0;width:34%;height:70%}.br-castle i:nth-child(2){left:30%;width:40%;height:100%}.br-castle i:nth-child(3){left:66%;width:34%;height:60%}
+.br-party{display:flex;align-items:flex-end;gap:2px}
+.br-party .br-horse{height:clamp(64px,12vh,100px);width:auto}
+.br-party .br-horse img,.br-party img.br-horse{height:clamp(64px,12vh,100px);width:auto}
+/* 第 5 關結局：沙堆變沙悟淨 */
+.sd-scene{position:relative;width:min(92vw,560px);height:clamp(220px,40vh,340px)}
+.sd-sasa,.sd-wj{position:absolute;left:50%;bottom:0;height:88%;transform:translateX(-50%);line-height:0;transition:opacity .5s,transform .6s}
+.sd-sasa img,.sd-wj img{height:100%;width:auto;display:block}
+.sd-wj{opacity:0;transform:translateX(-50%) scale(.3)}
+.sd-scene.morph .sd-sasa{opacity:0;transform:translateX(-50%) scale(.3)}
+.sd-scene.morph .sd-wj{opacity:1;transform:translateX(-50%) scale(1)}
+.sd-wk{position:absolute;right:2%;bottom:0;line-height:0}
+.party .pm.wujing{height:10%}
+@media (prefers-reduced-motion:reduce){ .br-plank.on,.br-mound,.sd-sasa,.sd-wj{transition:none;animation:none}.bridge .rv-spray.br-whisper.on{animation:none;opacity:1} }

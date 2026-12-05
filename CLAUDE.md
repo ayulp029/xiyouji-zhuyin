@@ -1,6 +1,6 @@
 # 西遊記注音大冒險
 
-給 5 歲、沒學過注音的孩子在 iPad Safari 用手指玩的注音遊戲。目前有第 1 關（花果山，ㄧㄨㄅㄇ）、第 2 關（五指山，ㄚㄛㄆㄈ，複習ㄅㄇㄨ，妖怪岩岩）、第 3 關（鷹愁澗，ㄉㄊㄋㄌ，妖怪水水）與第 4 關（高老莊，ㄍㄎㄏㄐ，妖怪呼嚕嚕＝八戒）。孩子不太會讀字，重要的話一定要唸出來。企劃：/workspace/zhuyin-game/design/plan-v3.md
+給 5 歲、沒學過注音的孩子在 iPad Safari 用手指玩的注音遊戲。目前有第 1 關（花果山，ㄧㄨㄅㄇ）、第 2 關（五指山，ㄚㄛㄆㄈ，複習ㄅㄇㄨ，妖怪岩岩）、第 3 關（鷹愁澗，ㄉㄊㄋㄌ，妖怪水水）第 4 關（高老莊，ㄍㄎㄏㄐ，妖怪呼嚕嚕＝八戒）與第 5 關（流沙河，ㄑㄒㄓㄔ，妖怪沙沙→沙悟淨）。孩子不太會讀字，重要的話一定要唸出來。企劃：/workspace/zhuyin-game/design/plan-v3.md
 
 ## 檔案地圖
 - `index.html`：進入點，`data-version`、`app-version`、所有 `?v=` 要一起改（避免 iPad 快取）；音檔 URL 也要帶同樣的 `?v=`（由 `audio.js` 的 `audioUrl` 自動讀 `data-version` 加上）
@@ -79,3 +79,11 @@
 - 測試：`SHOT_DIR=… node tests/e2e-level4.mjs`（`level4-flow.png` 是追趕中截圖）。`e2e-level3.mjs` 末段改為第 4 站解鎖。
 
 - **v1.4.22-test 地圖隊伍**：`cave.js mapExtras` 改成隊伍（悟空／唐僧／八戒縱向排隊）站在地圖左邊草地（left:-9%，`.party .pm` 高 10%），不再蓋住站點圖示；e2e 用 `.pm` 數量檢查不受影響。第 4 關語音清單在 `design/voice-todo.md`「第 4 關」。blend-泥／拿已確認為 17:20 新版。
+
+## 第 5 關：流沙河（v1.4.25-test，已在測試站可玩）
+- `LEVEL5`（data.js）：句子「沙沙愛堆沙堡，氣球和西瓜來看。」；例詞 ㄑ氣球/企鵝 ㄒ西瓜/香蕉 ㄓ蜘蛛/竹子 ㄔ車子/翅膀；比一比 ㄓ vs ㄔ（只用聽）；拼音 七西竹茶出（教學前 3 個）；開場旁白「這一關，你和悟空一起搭橋。」。企劃 `design/level5-plan.md`。
+- 搭橋：`L.river.kind==='bridge'`（沿用第 3 關過河骨架，`bridgeHTML`/`riverHop`/`sandShrink`）。8 塊 CSS 木板（`.br-plank`，答對 `.on`、答錯當前木板 `.wob` 不掉、沙沙泡泡「慢慢來。」`#spray`）；唐僧騎白龍馬＋悟空 `#rwk[data-pos]`（0 岸、1–8 木板、9 對岸）；對岸 2 題＋念經，`#sandmound[data-cover]` 3→1→0 縮小。
+- 結局 `sandEnding()`（phase `sand`）：認輸「好吧，我跟你們走。」→ 沙沙變沙悟淨「師父，我來幫忙挑東西。」→ 印章＋「小沙堡」貼紙；地圖隊伍多 `.pm.wujing`（五人到齊）；水簾洞 `MON_IN_CAVE.sand`。
+- **語音暫全為瀏覽器語音**（沒有 mp3）；`audio.js` 的 `TTS_ALT` 只改 TTS 念法（「挑」前加逗號），清單 `design/level5-voice-list.md`。
+- **美術全是占位**（`tools-l5/make_placeholders.py` 產生，同名覆蓋即可），缺圖見 `design/level5-art-todo.md`。**`img/incoming/level5/style-samples/` 只是風格樣張，未接入**。
+- 測試：`SHOT_DIR=… node tests/e2e-level5.mjs`（`level5-flow.png` 搭橋中）。

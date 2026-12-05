@@ -13,6 +13,7 @@ function wireImgFb(root=app){
 const hasStaff=()=>levelState(1).cleared;      // 金箍棒：第 1 關過關後
 const hasMonk=()=>levelState(2).cleared;       // 唐僧：第 2 關過關後
 const hasBajie=()=>levelState(4).cleared;      // 八戒：第 4 關過關後加入隊伍
+const hasWujing=()=>levelState(5).cleared;     // 沙悟淨：第 5 關過關後加入隊伍（五人到齊）
 const hasHorse=()=>levelState(3).cleared;      // 白龍馬：第 3 關過關後（唐僧改騎白龍馬）
 const owns=id=>caveState().owned.includes(id);
 // 悟空身上的換裝（帽子、戰袍）：有 img/shop/<id>.png 用圖，沒檔用 emoji
@@ -31,7 +32,7 @@ function mapExtras(){
     party=`<div class="party" id="party">`+
       `<div class="pm wk-m gwk" style="left:-9%;top:${by}%"><img src="${MAPIMG.wukongStaff}" data-fb="${IMG.wukong.stand}" alt="悟空拿金箍棒" draggable="false">${gearHTML()}</div>`+
       (monk?`<div class="pm tang${hasHorse()?' horse':''}" style="left:-9%;top:${by-10}%"><img src="${hasHorse()?MAPIMG.tangBaima:MAPIMG.tangFollow}" data-fb="${IMG.tangseng.rest}" alt="${hasHorse()?'唐僧騎白龍馬':'唐僧'}" draggable="false"></div>`:'')+
-      (monk&&hasBajie()?`<div class="pm bajie" style="left:-9%;top:${by-20}%"><img src="${MAPIMG.bajie}" alt="八戒" draggable="false"></div>`:'')+`</div>`;
+      (monk&&hasBajie()?`<div class="pm bajie" style="left:-9%;top:${by-20}%"><img src="${MAPIMG.bajie}" alt="八戒" draggable="false"></div>`:'')+(monk&&hasWujing()?`<div class="pm wujing" style="left:-9%;top:${by-30}%"><img src="${MAPIMG.wujing}" alt="沙悟淨" draggable="false"></div>`:'')+`</div>`;
   }
   return party;
 }
@@ -51,7 +52,8 @@ const cardImg=c=>`<img src="img/cards/${c.s}.png" data-emo="${c.e}" alt="${c.w}"
 function caveFriendHTML(i){ const [l,t]=FR_POS[i]; return `<span class="friend" data-i="${i}" style="left:${l}%;top:${t}%">🐵</span>`; }
 const MON_IN_CAVE={ stone:{name:'石頭頭', lv:1, face:()=>IMG.monster.tame, pool:()=>LEVEL1.syms}, rock:{name:'岩岩', lv:2, face:()=>IMG.rock.tame, pool:()=>LEVEL2.syms},
   water:{name:'水水', lv:3, face:()=>IMG.water.tame, pool:()=>LEVEL3.syms},
-  pig:{name:'八戒', lv:4, face:()=>IMG.bajie, pool:()=>LEVEL4.syms} }; // 呼嚕嚕＝八戒本人，洞裡用八戒小圖
+  pig:{name:'八戒', lv:4, face:()=>IMG.bajie, pool:()=>LEVEL4.syms},
+  sand:{name:'沙悟淨', lv:5, face:()=>IMG.wujing, pool:()=>LEVEL5.syms} }; // 呼嚕嚕＝八戒本人，洞裡用八戒小圖
 function caveScreen(){
   stopAll(); setBg(IMG.bg);
   const cs=caveState(), n=Object.keys(cs.heard).length, fr=friendsN(n), all=n>=CARDS.length, staff=hasStaff();
@@ -159,9 +161,9 @@ function monkChallenge(){
   const opts=shuffle([...seq,...shuffle(pool.filter(s=>!seq.includes(s))).slice(0,6-n)]); window.__seq=seq;
   let k=0, tries=0, locked=false; const total=L.battle.length+1;
   // 第 2 關：唐僧在山頂、岩岩在旁邊看（山頂第 3 / 3 題）；#cnt＝已答對題數（測試鉤子）
-  const sc=L.climb||L.river||L.chase, head=sc?`${L.chase?'🐷 追到了':L.river?'🏝️ 小島':'⛰️ 山頂'}第 ${total-sc.n} / ${total-sc.n} 題　念經挑戰　<small>已答對 <b id="cnt">${clones}</b> / ${total}</small>`:`念經挑戰　第 ${total} / ${total} 題`;
+  const sc=L.climb||L.river||L.chase, head=sc?`${L.chase?'🐷 追到了':L.river?(L.river.end||'🏝️ 小島'):'⛰️ 山頂'}第 ${total-sc.n} / ${total-sc.n} 題　念經挑戰　<small>已答對 <b id="cnt">${clones}</b> / ${total}</small>`:`念經挑戰　第 ${total} / ${total} 題`;
   el(`<div class="count">${head}</div>
-    <div class="monk">${pic(IMG.tangseng.talk,'唐僧','wukong')}<div class="bubble">🔔 阿彌陀佛～</div>${sc?`<span class="monk-fu">${L.chase?'🥟':L.river?'🪷':'📜'}</span>${monHTML('normal','mini')}`:''}</div>
+    <div class="monk">${pic(IMG.tangseng.talk,'唐僧','wukong')}<div class="bubble">🔔 阿彌陀佛～</div>${sc?`<span class="monk-fu">${L.chase?'🥟':L.river?(L.river.fruit||'🪷'):'📜'}</span>${monHTML('normal','mini')}`:''}</div>
     <div class="slots" id="slots">${seq.map(()=>'<span class="slot"></span>').join('')}</div>
     <div class="say" id="say">唐僧在念經，聽仔細，照順序點！</div>
     <div class="row prompt"><button class="btn blue" id="rep">再聽一次 🔊</button></div>
