@@ -103,3 +103,9 @@
 - 拆裝扮：`L.river.kind==='dress'`（`dressHTML`/`dressDrop`/`dressPoke`，沿用過河骨架）。變變身上 8 件裝扮（`.ds-item`，emoji＋CSS 鬍子），答對掉一件（`.off`）；答錯變變說「嘻，你認不出來！」、當前這件抖（`.wob`），已掉的不穿回。故事的「後 3 題」＝實作 8 題＋棒戳 2 題＋念經（共 11 題），與第 5／6 關相同。`#rwk[data-pos]`＝已掉件數。
 - 結局 `bianEnding()`（phase `bian`）：「好啦，我不騙人了。」→ 印章＋「小花帽」貼紙；變變進水簾洞（`MON_IN_CAVE.bian`），地圖隊伍不新增人。
 - **v1.4.30-test**：4 句 Yui c1 雙 ASR 乾淨 PASS 已接入（這一關，你和悟空一起認出變變。／我能認出你！／再一件！／哎呀，被看穿了！），其餘 32 項在 review.html（r212–r253）待 Freddy 聽，仍退回瀏覽器語音（`design/level7-voice-list.md`）。非角色官方圖 23 張＋裝扮道具 8 張（`img/prop-*.png`，`DRESS_POS`／`DRESS_W` 掛位置，`<img>` contain，掉落 `.off`、答錯 `.wob` 照舊）已接入；**變變角色圖仍是占位**（Freddy 挑風格中，style-samples／preview 未接入），見 `design/level7-art-todo.md`。測試：`SHOT_DIR=… node tests/e2e-level7.mjs`；`e2e-level6.mjs` 末段改為第 7 站解鎖。
+
+## 第 8 關：號山（v1.4.31-test，已在測試站可玩）
+- `LEVEL8`（data.js）：句子「火火愛玩小火花，杯子和桃子來看。」；例詞 ㄞ愛心/海 ㄟ杯子/黑 ㄠ桃子/貓咪 ㄡ玩偶/豆子；比一比 ㄞ vs ㄟ（只用聽）；拼音 杯桃貓豆來黑（教學前 3 個）；開場旁白「這一關，你和悟空一起熄火花。」。企劃 `design/level8-plan.md`。
+- 熄火花：`L.river.kind==='spark'`（`sparkHTML`/`sparkDrop`/`sparkPoke`，沿用拆裝扮骨架）。8 顆小火花（`.sp-spark`，閃亮亮的假火，不燙）；答對沙僧潑水熄一顆（`.out`，山路變亮）；答錯當前這顆劈啪變大（`.wob`）、悟空「再潑一次。」，已熄不重新點燃。**實作對應：8 題熄火花＋2 題仙女棒越變越小（`#sparkler[data-left]` 2→0）＋念經＝11 題**（故事的「後 3 題」）。`#rwk[data-pos]`＝已熄顆數。
+- 結局 `huoEnding()`（phase `huo`）：「好啦，我不玩火花了。」→ 火火拿小燈 → 印章＋「小火花」貼紙＋「小水桶」貼紙（紀念品，存檔 id「小水桶」）；火火進水簾洞（`MON_IN_CAVE.huo`），隊伍不新增人。
+- 語音全是瀏覽器語音（`design/level8-voice-list.md`）；美術全是占位（`tools-l8/make_placeholders.py`），缺圖見 `design/level8-art-todo.md`。測試：`SHOT_DIR=… node tests/e2e-level8.mjs`；`e2e-level7.mjs` 末段改為第 8 站解鎖。

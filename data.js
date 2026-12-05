@@ -15,9 +15,9 @@ const IMG = {
   monster:{normal:'img/stone-monkey-normal.png', laugh:'img/stone-monkey-laugh.png', cheeky:'img/stone-monkey-cheeky.png', tame:'img/stone-monkey-tame.png'},
   tangseng:{talk:'img/tangseng-talk.png', praise:'img/tangseng-praise.png', rest:'img/tangseng-rest.png', climb:'img/tangseng-climb.png'},
   stamp:'img/stamp-level1.png', sticker:'img/sticker-level1.png',
-  memo:{'ㄧ':'img/memory-yi.png','ㄨ':'img/memory-wu.png','ㄅ':'img/memory-b.png','ㄇ':'img/memory-m.png','ㄚ':'img/memory-a.png','ㄛ':'img/memory-o.png','ㄆ':'img/memory-p.png','ㄈ':'img/memory-f.png','ㄉ':'img/memory-d.png','ㄊ':'img/memory-t.png','ㄋ':'img/memory-n.png','ㄌ':'img/memory-l.png','ㄍ':'img/memory-g.png','ㄎ':'img/memory-k.png','ㄏ':'img/memory-h.png','ㄐ':'img/memory-j.png','ㄑ':'img/memory-q.png','ㄒ':'img/memory-x.png','ㄓ':'img/memory-zh.png','ㄔ':'img/memory-ch.png','ㄕ':'img/memory-sh.png','ㄖ':'img/memory-r.png','ㄗ':'img/memory-z.png','ㄘ':'img/memory-c.png','ㄙ':'img/memory-s.png','ㄩ':'img/memory-yu.png','ㄜ':'img/memory-e.png','ㄝ':'img/memory-ye.png'},
-  ex:Object.fromEntries(['衣服','椅子','烏龜','包子','爸爸','媽媽','貓咪','阿公','阿姨','摩托車','噢','螃蟹','盤子','房子','風箏','大象','蛋糕','兔子','太陽','牛奶','小鳥','老虎','蘿蔔','狗狗','鴿子','恐龍','褲子','蝴蝶','火車','雞蛋','橘子','氣球','企鵝','西瓜','香蕉','蜘蛛','竹子','車子','翅膀','獅子','手套','熱狗','肉圓','嘴巴','棕熊','草莓','刺蝟','傘','絲瓜','雨傘','魚','鵝','蛾','椰子','葉子'].map(w=>[w,'img/ex-'+w+'.png'])),
-  blend:Object.fromEntries(['米','木','鼻','布','爬','髮','佛','婆','八','媽','大','兔','梨','拿','泥','路','呼','鼓','雞','卡','哈','哭','七','西','竹','茶','出','書','沙','乳','擦','醋','雜','蘇','撒','哥','河','女','樂'].map(c=>[c,'img/blend-'+c+'.png'])),
+  memo:{'ㄧ':'img/memory-yi.png','ㄨ':'img/memory-wu.png','ㄅ':'img/memory-b.png','ㄇ':'img/memory-m.png','ㄚ':'img/memory-a.png','ㄛ':'img/memory-o.png','ㄆ':'img/memory-p.png','ㄈ':'img/memory-f.png','ㄉ':'img/memory-d.png','ㄊ':'img/memory-t.png','ㄋ':'img/memory-n.png','ㄌ':'img/memory-l.png','ㄍ':'img/memory-g.png','ㄎ':'img/memory-k.png','ㄏ':'img/memory-h.png','ㄐ':'img/memory-j.png','ㄑ':'img/memory-q.png','ㄒ':'img/memory-x.png','ㄓ':'img/memory-zh.png','ㄔ':'img/memory-ch.png','ㄕ':'img/memory-sh.png','ㄖ':'img/memory-r.png','ㄗ':'img/memory-z.png','ㄘ':'img/memory-c.png','ㄙ':'img/memory-s.png','ㄩ':'img/memory-yu.png','ㄜ':'img/memory-e.png','ㄝ':'img/memory-ye.png','ㄞ':'img/memory-ai.png','ㄟ':'img/memory-ei.png','ㄠ':'img/memory-ao.png','ㄡ':'img/memory-ou.png'},
+  ex:Object.fromEntries(['衣服','椅子','烏龜','包子','爸爸','媽媽','貓咪','阿公','阿姨','摩托車','噢','螃蟹','盤子','房子','風箏','大象','蛋糕','兔子','太陽','牛奶','小鳥','老虎','蘿蔔','狗狗','鴿子','恐龍','褲子','蝴蝶','火車','雞蛋','橘子','氣球','企鵝','西瓜','香蕉','蜘蛛','竹子','車子','翅膀','獅子','手套','熱狗','肉圓','嘴巴','棕熊','草莓','刺蝟','傘','絲瓜','雨傘','魚','鵝','蛾','椰子','葉子','愛心','杯子','桃子','玩偶','海','黑','豆子'].map(w=>[w,'img/ex-'+w+'.png'])),
+  blend:Object.fromEntries(['米','木','鼻','布','爬','髮','佛','婆','八','媽','大','兔','梨','拿','泥','路','呼','鼓','雞','卡','哈','哭','七','西','竹','茶','出','書','沙','乳','擦','醋','雜','蘇','撒','哥','河','女','樂','杯','桃','貓','豆','來','黑'].map(c=>[c,'img/blend-'+c+'.png'])),
   rock:{normal:'img/rock-normal.png', laugh:'img/rock-laugh.png', cheeky:'img/rock-cheeky.png', tame:'img/rock-tame.png'}, // 岩岩定稿第三版（灰色石頭怪、頭頂五座山峰）；四張同高不同寬，排版用高度對齊。換圖只要覆蓋這 4 個檔
   // 第 2 關（五指山）正式美術。注意：pebble.png、climb-stream.png 用的是 v2 內容（小溪兩岸已有黃花），檔名不帶 v2
   talisman:'img/talisman.png', mtnWuzhi:'img/mtn-wuzhishan.png',
@@ -28,13 +28,16 @@ const IMG = {
   // 第 4 關（高老莊）：呼嚕嚕四表情（normal 跑、laugh＝pig-hide 大包子擋臉／停下來吃一口、cheeky＝pig-sleepy 打呼、tame 開心）、八戒、蘿蔔、大包子。例詞 8 與拼音 6 是占位（design/level4-art-todo.md）
   pig:{normal:'img/pig-normal.png', laugh:'img/pig-hide.png', cheeky:'img/pig-sleepy.png', tame:'img/pig-tame.png'},
   bajie:'img/bajie.png', carrot:'img/carrot.png', baozi:'img/baozi-big.png',
-  mapStation:{1:'img/map/station-2.png', 2:'img/map/station-3.png', 3:'img/map/station-4.png', 4:'img/map/station-5.png', 5:'img/map/station-6.png', 6:'img/map/station-7.png'}, // 地圖第 i 站圖示（index，0 起）
+  mapStation:{1:'img/map/station-2.png', 2:'img/map/station-3.png', 3:'img/map/station-4.png', 4:'img/map/station-5.png', 5:'img/map/station-6.png', 6:'img/map/station-7.png', 7:'img/map/station-8.png'}, // 地圖第 i 站圖示（index，0 起）
   // 第 5 關（流沙河）：沙沙四表情、沙悟淨。全是占位（tools-l5/make_placeholders.py），見 design/level5-art-todo.md；img/incoming/level5/style-samples 未接入
   sand:{normal:'img/sand-normal.png', laugh:'img/sand-laugh.png', cheeky:'img/sand-cheeky.png', tame:'img/sand-tame.png'}, wujing:'img/wujing.png',
   // 第 6 關（五莊觀）：參參四表情全是占位（tools-l6/make_placeholders.py），見 design/level6-art-todo.md；角色正式圖未定，style-samples 未接入
   sansan:{normal:'img/sansan-normal.png', laugh:'img/sansan-laugh.png', cheeky:'img/sansan-cheeky.png', tame:'img/sansan-tame.png'},
   // 第 7 關（白虎嶺）：變變四表情（白色棉球）全是占位（tools-l7/make_placeholders.py），見 design/level7-art-todo.md
   bian:{normal:'img/bian-normal.png', laugh:'img/bian-laugh.png', cheeky:'img/bian-cheeky.png', tame:'img/bian-tame.png'},
+  // 第 8 關（號山）：火火四表情與小火花／水桶／仙女棒／小燈全是占位（tools-l8/make_placeholders.py），見 design/level8-art-todo.md
+  huo:{normal:'img/huo-normal.png', laugh:'img/huo-laugh.png', cheeky:'img/huo-cheeky.png', tame:'img/huo-tame.png'},
+  spark:'img/spark.png', bucket:'img/bucket.png', sparkler:'img/sparkler.png', lamp:'img/lamp.png', bucketSticker:'img/sticker-bucket.png',
   fx:{poof:'img/fx-poof.png', star:'img/fx-star.png'}
 };
 // 悟空眼睛位置（左, 上, 寬, 高；% 對應圖片本身），用來疊「眼皮」做眨眼。換圖時要重新量；沒列的姿勢就不眨眼
@@ -308,8 +311,46 @@ const LEVEL7 = {
     {t:'T7',blend:'河',opts:['ㄏㄜ','ㄏㄨ','ㄍㄜ']}
   ]
 };
+// 第 8 關：號山（新符號 ㄞ ㄟ ㄠ ㄡ，複習前七關）。熄火花：山路 8 顆假火花（閃亮亮、不燙），答對沙僧潑一桶水熄一顆＋後 2 題仙女棒越變越小＋念經；火火 → 搬進水簾洞。
+// 語音全是瀏覽器語音（design/level8-voice-list.md）；美術全是占位（design/level8-art-todo.md）
+const LEVEL8 = {
+  id: 8, name: '號山', syms: ['ㄞ','ㄟ','ㄠ','ㄡ'], bg: 'img/bg-haoshan.jpg', bgBattle: 'img/bg-haoshan-battle.jpg',
+  stickerName: '號山學會了', clearSticker: '小火花', sticker: 'img/sticker-level8.png', stamp: 'img/stamp-level8.png', ending: 'huo',
+  pictureAsk: '你看，火火在做什麼呀？', pictureHero: 'monster',
+  monster: { name: '火火', faces: IMG.huo, img: IMG.huo.normal,
+    intro: '看我的小火花！', intro2: '嘩，好亮！可是我要看路。',
+    oops: '再潑一次。', surrender: '哇，好多個悟空！好啦，我不玩火花了。', hello: '我搬去水簾洞，在洞口玩小燈！', catchme: '看我的小火花！' },
+  intro: '這一關，你和悟空一起熄火花。',
+  river: { kind: 'spark', n: 8, lbl: '💦 熄火花', end: '🪄 仙女棒', good: '好棒！熄掉一顆火花！', arrive: '火花都熄了！火火只剩一根仙女棒！', oops: '再潑一次。', oopsWho: '悟空',
+    say: {2:'再潑一桶！', 4:'路變亮了！', 6:'快熄完了！', 8:'火花都熄了！'} },
+  sentence: [['火','ㄏㄨㄛˇ'],['火','ㄏㄨㄛˇ'],['愛','ㄞˋ'],['玩','ㄨㄢˊ'],['小','ㄒㄧㄠˇ'],['火','ㄏㄨㄛˇ'],['花','ㄏㄨㄚ'],['，',''],
+             ['杯','ㄅㄟ'],['子','ㄗ˙'],['和','ㄏㄜˊ'],['桃','ㄊㄠˊ'],['子','ㄗ˙'],['來','ㄌㄞˊ'],['看','ㄎㄢˋ'],['。','']],
+  sentenceText: '火火愛玩小火花，杯子和桃子來看。',
+  sceneItems: [{e:'✨',w:'火火'},{e:'🥤',w:'杯子'},{e:'🍑',w:'桃子'}],
+  words: [{w:'杯子',e:'🥤',ch:'杯'},{w:'桃子',e:'🍑',ch:'桃'}],
+  memo: { 'ㄞ':{e:'❤️',w:'愛心',say:'愛心'}, 'ㄟ':{e:'🥤',w:'杯子',say:'杯子'},
+          'ㄠ':{e:'🍑',w:'桃子',say:'桃子'}, 'ㄡ':{e:'🧸',w:'玩偶',say:'玩偶'} },
+  examples: [{w:'愛心',e:'❤️',s:'ㄞ'},{w:'海',e:'🌊',s:'ㄞ'},{w:'杯子',e:'🥤',s:'ㄟ'},{w:'黑',e:'⚫',s:'ㄟ'},
+             {w:'桃子',e:'🍑',s:'ㄠ'},{w:'貓咪',e:'🐱',s:'ㄠ'},{w:'玩偶',e:'🧸',s:'ㄡ'},{w:'豆子',e:'🫘',s:'ㄡ'}],
+  symTag: '杯 = ㄅ ㄟ　桃 = ㄊ ㄠˊ', symOrder: ['ㄞ','ㄟ','ㄠ','ㄡ'],
+  // 比一比：ㄞ 和 ㄟ 聽起來很像，只用聽、不描述字形
+  contrast: { opts:['ㄟ','ㄞ'], ans:'ㄞ', hint:'ㄞ 和 ㄟ 聽起來很像，仔細聽：哪一個是愛心的 ㄞ？',
+              voice:['哪一個是愛心的','ㄞ'], retry:'差一點點！再聽一次', win:['ㄞ','愛心'] },
+  t5: { text:'哪一個是桃子的 ㄠ？', voice:['哪一個是桃子的','ㄠ'], show:'🍑' },
+  blends: [{a:'ㄅ',b:'ㄟ',ch:'杯',e:'🥤'},{a:'ㄊ',b:'ㄠ',ch:'桃',e:'🍑'},{a:'ㄇ',b:'ㄠ',ch:'貓',e:'🐱'},
+           {a:'ㄉ',b:'ㄡ',ch:'豆',e:'🫘'},{a:'ㄌ',b:'ㄞ',ch:'來',e:'👋'},{a:'ㄏ',b:'ㄟ',ch:'黑',e:'⚫'}],
+  song: [['ㄞ','ㄞㄞㄞ，愛心紅通通'],['ㄟ','ㄟㄟㄟ，杯子裝水水'],['ㄠ','ㄠㄠㄠ，桃子圓又圓'],['ㄡ','ㄡㄡㄡ，玩偶抱抱你']],
+  battle: [
+    {t:'T1',ans:'ㄞ',opts:['ㄞ','ㄟ']}, {t:'T1',ans:'ㄡ',opts:['ㄡ','ㄠ']},
+    {t:'T2',ans:'ㄠ',opts:['ㄠ','ㄡ','ㄇ']}, {t:'T2',ans:'ㄟ',opts:['ㄟ','ㄞ','ㄅ']},
+    {t:'T3',ex:'杯子'}, {t:'T3',ex:'桃子'},
+    {t:'T5',ans:'ㄠ',opts:['ㄠ','ㄞ','ㄌ']},
+    {t:'T6',blend:'杯'}, {t:'T6',blend:'桃'},
+    {t:'T7',blend:'貓',opts:['ㄇㄠ','ㄇㄨ','ㄇㄟ']}
+  ]
+};
 // 依地圖順序排（第 i 個對應 STATIONS[i]）；沒列在這裡的站仍鎖住
-const LEVELS = [LEVEL1, LEVEL2, LEVEL3, LEVEL4, LEVEL5, LEVEL6, LEVEL7];
+const LEVELS = [LEVEL1, LEVEL2, LEVEL3, LEVEL4, LEVEL5, LEVEL6, LEVEL7, LEVEL8];
 
 // ===== 水簾洞：37 音卡片（[注音, 卡片詞, 缺圖時的 emoji]；詞見 design/cards-37.md，圖 img/cards/<注音>.png，缺圖自動退回 emoji）=====
 const CARDS = [['ㄅ','爸爸','👨'],['ㄆ','葡萄','🍇'],['ㄇ','媽媽','👩'],['ㄈ','飛機','✈️'],['ㄉ','大象','🐘'],['ㄊ','兔子','🐰'],['ㄋ','牛奶','🥛'],['ㄌ','老虎','🐯'],['ㄍ','狗狗','🐶'],['ㄎ','恐龍','🦖'],['ㄏ','蝴蝶','🦋'],['ㄐ','雞蛋','🥚'],['ㄑ','氣球','🎈'],['ㄒ','西瓜','🍉'],['ㄓ','蜘蛛','🕷️'],['ㄔ','車子','🚗'],['ㄕ','獅子','🦁'],['ㄖ','熱狗','🌭'],['ㄗ','嘴巴','👄'],['ㄘ','草莓','🍓'],['ㄙ','傘','🌂'],['ㄧ','衣服','👕'],['ㄨ','烏龜','🐢'],['ㄩ','雨傘','☂️'],['ㄚ','阿公','👴'],['ㄛ','蘑菇','🍄'],['ㄜ','鵝','🦢'],['ㄝ','椰子','🥥'],['ㄞ','愛心','❤️'],['ㄟ','杯子','🥤'],['ㄠ','桃子','🍑'],['ㄡ','玩偶','🧸'],['ㄢ','安全帽','⛑️'],['ㄣ','門','🚪'],['ㄤ','糖果','🍬'],['ㄥ','燈','💡'],['ㄦ','耳朵','👂']].map(([s,w,e])=>({s,w,e}));

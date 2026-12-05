@@ -116,7 +116,7 @@ await page.reload(); await phase(page, 'start'); await page.click('#go'); await 
 check(await page.$$eval('.station.open', n=>n.length) === 6, '只過第5關：第 7 站仍鎖住');
 await setSave({ levels: done(6), stickers: [] });
 await page.reload(); await phase(page, 'start'); await page.click('#go'); await phase(page, 'map');
-check(await page.$$eval('.station.open', n=>n.length) === 7, '第 8 站（號山）仍鎖住（只有 7 站開）');
+check(await page.$$eval('.station.open', n=>n.length) === 7, '只過第6關：第 8 站仍鎖住（7 站開）');
 check((await page.textContent('.station.target')).includes('白虎嶺'), '發亮的是白虎嶺');
 check((await page.$eval('.station.target .st-ico', n=>n.getAttribute('src'))).includes('station-7.png'), '地圖第 6 站用 station-7.png');
 await page.click('.station.target'); await phase(page, 'menu');
@@ -195,7 +195,7 @@ check((await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).levels[7].clea
 check((await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).stickers, SAVE)).includes('小花帽'), '貼紙「小花帽」存檔');
 // 5) 回地圖：第 8 站（號山）尚無資料仍鎖住；隊伍不新增人（變變進水簾洞）
 await page.click('#map'); await phase(page, 'map');
-check(await page.$$eval('.station.open', n=>n.length) === 7, '第 8 站（號山）仍鎖住（只有 7 站開）');
+check(await page.$$eval('.station.open', n=>n.length) === 8, '第 8 站（號山）已解鎖（8 站開）');
 check(await page.$$eval('.party .pm', n=>n.length) === 4, '隊伍維持 4 張精靈（變變不加入隊伍）');
 // 6) 水簾洞：變變小圖出現，點一下出 ㄙㄩㄜㄝ 小複習
 await page.click('#cavego'); await phase(page, 'cave');
