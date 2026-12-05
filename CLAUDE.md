@@ -95,3 +95,5 @@
 - 結局 `ginsengEnding()`（phase `ginseng`）：「好吧，請你們吃。」→ 印章＋「人參果」貼紙；參參進水簾洞（`MON_IN_CAVE.ginseng`），地圖隊伍不新增人。「參」念 ㄕㄣ，`audio.js` 的 `TTS_FIX` 只在 TTS 把「參參」換成「深深」。
 - 語音全是瀏覽器語音（`design/level6-voice-list.md`）；美術全是占位（`tools-l6/make_placeholders.py`），缺圖見 `design/level6-art-todo.md`；**角色正式圖未定，style-samples 未接入**。人參果徽章貼紙未做。
 - 測試：`SHOT_DIR=… node tests/e2e-level6.mjs`；`e2e-level5.mjs` 末段改為第 6 站解鎖。
+
+- **v1.4.28-test**：第 6 關 6 句 Yui c1 雙 ASR PASS 已接入（五莊觀、點一點發亮的五莊觀、草莓在哪裡？、哪一個是嘴巴的、穩穩的，接到了！、來抓我呀！），其餘 32 句在 review.html（r170 起）待 Freddy 聽。非角色官方圖 23 張已接入（角色圖仍占位）；`.climb.catch` 以 `background-position:50% 52.5%` 對齊官方對戰背景（樹在草地、地毯在石板）；拼音「雜」emoji 改 📦。

@@ -446,6 +446,8 @@ body.bridge-bg{background-color:#e9d29a}
 
 /* ===== 第 6 關：接果（.climb.river.catch；樹、果子、籃子、地毯全用 CSS 畫；座標 % 相對 .climb）===== */
 body.catch-bg{background-color:#b9dc8a}
+/* 官方 bg-wuzhuang-battle.jpg（1080×1920）石板從 54% 開始；.climb 只露出 55% 高，改成從約 24% 處開始露，視窗上 55% 是草地、下 45% 是石板（樹在草地、地毯在石板） */
+.climb.catch{background-position:50% 52.5%}
 .catch .ct-tree{position:absolute;left:50%;top:0;width:78%;height:46%;transform:translateX(-50%);pointer-events:none;transform-origin:50% 100%}
 .ct-trunk{position:absolute;left:50%;bottom:0;width:15%;height:62%;transform:translateX(-50%);background:#a8763e;border:4px solid #3b2a1d;border-radius:10px 10px 0 0}
 .ct-leaves{position:absolute;left:0;top:0;width:100%;height:68%;border-radius:50%;background:radial-gradient(circle at 30% 30%,#7fcb62 0 22%,#5fb04a 23% 100%);border:4px solid #3b2a1d}
