@@ -1,1647 +1,1644 @@
 {
- "notes": "每個 key 對應 audio/<key>.mp3；ElevenLabs 用 tts_text 生成，遊戲播檔時用 key。去重後 52 句，tts_text 共 357 字。注音符號 tts_text 為「符號，讀音提示」，兒歌/說明裡的注音符號已改寫成同音字（玻摸衣屋）送 TTS。遊戲沒有的檔會自動退回裝置語音。audio/ 內舊檔 爸爸、貓咪 目前第 1 關未使用，先保留。 「癢」送 TTS 時改寫成「養」；兒歌單獨注音用標準同音字（ㄨ用屋並加停頓），記憶圖詞「一」tts_text 用「衣」。單音 ㄧㄨㄅㄇ 的 mp3 仍是教育部錄音，不覆蓋。 第2關（五指山，v1.3.0-test）新增句子 level:2；單音 ㄚㄛㄆㄈ 同樣用教育部錄音。 水簾洞（v1.4.0-test）：37 個卡片詞與 29 個新單音（level:'cave'）。單音為教育部錄音；卡片詞為 Yui，喔喔叫 tts_text＝喔。喔。叫，鵝的詞檔改為只唸「鵝」（不要白鵝），水簾洞播放為教育部 ㄜ×3＋詞（v1.4.3-test）。新 UI 句子（水簾洞好熱鬧！、念經挑戰提示等）沒有 mp3，走瀏覽器 TTS。",
- "lines": [
-  {
-   "key": "ㄧ",
-   "tts_text": "ㄧ，衣",
-   "used_as": "say('ㄧ')：認符號/對戰題幹/拼讀/誇獎前",
-   "kind": "symbol"
-  },
-  {
-   "key": "ㄨ",
-   "tts_text": "ㄨ，屋",
-   "used_as": "say('ㄨ')：認符號/對戰題幹/拼讀/誇獎前",
-   "kind": "symbol"
-  },
-  {
-   "key": "ㄅ",
-   "tts_text": "ㄅ，玻",
-   "used_as": "say('ㄅ')：認符號/對戰題幹/拼讀/誇獎前",
-   "kind": "symbol"
-  },
-  {
-   "key": "ㄇ",
-   "tts_text": "ㄇ，摸",
-   "used_as": "say('ㄇ')：認符號/對戰題幹/拼讀/誇獎前",
-   "kind": "symbol"
-  },
-  {
-   "key": "花果山",
-   "tts_text": "花果山",
-   "used_as": "地圖點花果山 say('花果山')",
-   "kind": "word"
-  },
-  {
-   "key": "點一點發亮的花果山",
-   "tts_text": "點一點發亮的花果山",
-   "used_as": "地圖進入 0.5 秒後",
-   "kind": "instruction"
-  },
-  {
-   "key": "點一點，我們一起來學注音",
-   "tts_text": "點一點，我們一起來學注音",
-   "used_as": "關卡選單（尚未學過）",
-   "kind": "instruction"
-  },
-  {
-   "key": "想再學一次，還是去打妖怪？",
-   "tts_text": "想再學一次，還是去打妖怪？",
-   "used_as": "關卡選單（學過）",
-   "kind": "instruction"
-  },
-  {
-   "key": "你看，小石猴在做什麼呀？",
-   "tts_text": "你看，小石猴在做什麼呀？",
-   "used_as": "教學1 看圖說話",
-   "kind": "dialogue"
-  },
-  {
-   "key": "小石猴拿木頭，鼻子好癢。",
-   "tts_text": "小石猴拿木頭，鼻子好養。",
-   "used_as": "教學1 / 教學2 整句",
-   "kind": "dialogue"
-  },
-  {
-   "key": "小石猴",
-   "tts_text": "小石猴",
-   "used_as": "教學 點卡片 say('小石猴')",
-   "kind": "word"
-  },
-  {
-   "key": "木頭",
-   "tts_text": "木頭",
-   "used_as": "教學 點卡片 say('木頭')",
-   "kind": "word"
-  },
-  {
-   "key": "鼻子",
-   "tts_text": "鼻子",
-   "used_as": "教學 點卡片 say('鼻子')",
-   "kind": "word"
-  },
-  {
-   "key": "找一找，木頭在哪裡？",
-   "tts_text": "找一找，木頭在哪裡？",
-   "used_as": "教學3 找詞（不先講答案）",
-   "kind": "instruction"
-  },
-  {
-   "key": "鼻子在哪裡？",
-   "tts_text": "鼻子在哪裡？",
-   "used_as": "教學3 找詞",
-   "kind": "instruction"
-  },
-  {
-   "key": "木頭的木",
-   "tts_text": "木頭的木",
-   "used_as": "教學4 找字 / 點卡片",
-   "kind": "word"
-  },
-  {
-   "key": "鼻子的鼻",
-   "tts_text": "鼻子的鼻",
-   "used_as": "教學4 找字 / 點卡片",
-   "kind": "word"
-  },
-  {
-   "key": "點一點每個符號，聽它的聲音",
-   "tts_text": "點一點每個符號，聽它的聲音",
-   "used_as": "教學5 認符號開場",
-   "kind": "instruction"
-  },
-  {
-   "key": "一",
-   "tts_text": "衣",
-   "used_as": "教學5 記憶圖詞（ㄧ一根筷子/ㄨ烏鴉/ㄅ包包/ㄇ門）；ㄇ門 也用於教學6",
-   "kind": "word"
-  },
-  {
-   "key": "烏鴉",
-   "tts_text": "烏鴉",
-   "used_as": "教學5 記憶圖詞（ㄧ一根筷子/ㄨ烏鴉/ㄅ包包/ㄇ門）；ㄇ門 也用於教學6",
-   "kind": "word"
-  },
-  {
-   "key": "包包",
-   "tts_text": "包包",
-   "used_as": "教學5 記憶圖詞（ㄧ一根筷子/ㄨ烏鴉/ㄅ包包/ㄇ門）；ㄇ門 也用於教學6",
-   "kind": "word"
-  },
-  {
-   "key": "門",
-   "tts_text": "門",
-   "used_as": "教學5 記憶圖詞（ㄧ一根筷子/ㄨ烏鴉/ㄅ包包/ㄇ門）；ㄇ門 也用於教學6",
-   "kind": "word"
-  },
-  {
-   "key": "ㄅ有一個小勾勾，ㄇ是一扇門。",
-   "tts_text": "玻有一個小勾勾，摸是一扇門。",
-   "used_as": "教學6 比一比",
-   "kind": "instruction"
-  },
-  {
-   "key": "哪個是門？",
-   "tts_text": "哪個是門？",
-   "used_as": "教學6 比一比",
-   "kind": "instruction"
-  },
-  {
-   "key": "再看看，門有兩根柱子喔",
-   "tts_text": "再看看，門有兩根柱子喔",
-   "used_as": "教學6 選錯",
-   "kind": "oops"
-  },
-  {
-   "key": "把兩張卡拖在一起，或是先點左邊，再點右邊",
-   "tts_text": "把兩張卡拖在一起，或是先點左邊，再點右邊",
-   "used_as": "教學7 拼一拼開場",
-   "kind": "instruction"
-  },
-  {
-   "key": "再點右邊這一張",
-   "tts_text": "再點右邊這一張",
-   "used_as": "教學7 先點左邊卡之後",
-   "kind": "instruction"
-  },
-  {
-   "key": "木",
-   "tts_text": "木",
-   "used_as": "教學7 拼出 / 對戰 T6、T7 題幹與答對後（木）",
-   "kind": "blend"
-  },
-  {
-   "key": "鼻",
-   "tts_text": "鼻",
-   "used_as": "教學7 拼出 / 對戰 T6、T7 題幹與答對後（鼻）",
-   "kind": "blend"
-  },
-  {
-   "key": "米",
-   "tts_text": "米",
-   "used_as": "教學7 拼出 / 對戰 T6、T7 題幹與答對後（米）",
-   "kind": "blend"
-  },
-  {
-   "key": "ㄅㄅㄅ，鼻子癢",
-   "tts_text": "玻、玻、玻，鼻子養",
-   "used_as": "教學8 兒歌（勝利畫面前兩句也用）",
-   "kind": "song"
-  },
-  {
-   "key": "ㄇㄇㄇ，米飯香",
-   "tts_text": "摸。摸。摸，米飯香",
-   "used_as": "教學8 兒歌（勝利畫面前兩句也用）",
-   "kind": "song"
-  },
-  {
-   "key": "ㄧㄧㄧ，一二三",
-   "tts_text": "衣、衣、衣，一二三",
-   "used_as": "教學8 兒歌（勝利畫面前兩句也用）",
-   "kind": "song"
-  },
-  {
-   "key": "ㄨㄨㄨ，烏鴉唱",
-   "tts_text": "屋。屋。屋，烏鴉在唱",
-   "used_as": "教學8 兒歌（勝利畫面前兩句也用）",
-   "kind": "song"
-  },
-  {
-   "key": "教學完成了，你好棒！",
-   "tts_text": "教學完成了，你好棒！",
-   "used_as": "休息點",
-   "kind": "praise"
-  },
-  {
-   "key": "要繼續去打妖怪，還是下次再來？",
-   "tts_text": "要繼續去打妖怪，還是下次再來？",
-   "used_as": "休息點",
-   "kind": "instruction"
-  },
-  {
-   "key": "嘿嘿！想離開花果山？先陪我玩注音遊戲！",
-   "tts_text": "嘿嘿！想離開花果山？先陪我玩注音遊戲！",
-   "used_as": "對戰開場（石頭頭）",
-   "kind": "dialogue"
-  },
-  {
-   "key": "哪一個是",
-   "tts_text": "哪一個是",
-   "used_as": "對戰 T1/T2 題幹（+注音符號）",
-   "kind": "instruction"
-  },
-  {
-   "key": "差一點點！再聽一次",
-   "tts_text": "差一點點！再聽一次",
-   "used_as": "對戰答錯第一次（+題幹重念）",
-   "kind": "oops"
-  },
-  {
-   "key": "烏龜",
-   "tts_text": "烏龜",
-   "used_as": "對戰 T3 題幹",
-   "kind": "word"
-  },
-  {
-   "key": "媽媽",
-   "tts_text": "媽媽",
-   "used_as": "對戰 T3 題幹",
-   "kind": "word"
-  },
-  {
-   "key": "是什麼開頭的音？",
-   "tts_text": "是什麼開頭的音？",
-   "used_as": "對戰 T3 題幹",
-   "kind": "instruction"
-  },
-  {
-   "key": "哪一個是門的",
-   "tts_text": "哪一個是門的",
-   "used_as": "對戰 T5 題幹（+ㄇ）",
-   "kind": "instruction"
-  },
-  {
-   "key": "拼起來是什麼？",
-   "tts_text": "拼起來是什麼？",
-   "used_as": "對戰 T6 題幹（+兩個符號）",
-   "kind": "instruction"
-  },
-  {
-   "key": "要怎麼拼？",
-   "tts_text": "要怎麼拼？",
-   "used_as": "對戰 T7 題幹（+字）",
-   "kind": "instruction"
-  },
-  {
-   "key": "好棒！",
-   "tts_text": "好棒！",
-   "used_as": "對戰答對隨機誇獎",
-   "kind": "praise"
-  },
-  {
-   "key": "答對了！",
-   "tts_text": "答對了！",
-   "used_as": "對戰答對隨機誇獎",
-   "kind": "praise"
-  },
-  {
-   "key": "你好厲害！",
-   "tts_text": "你好厲害！",
-   "used_as": "對戰答對隨機誇獎",
-   "kind": "praise"
-  },
-  {
-   "key": "分身們，出來吧！",
-   "tts_text": "分身們，出來吧！",
-   "used_as": "過關 拔毫毛",
-   "kind": "dialogue"
-  },
-  {
-   "key": "哇，好多個悟空！我被包圍了啦，哈哈，我也要當乖猴子！",
-   "tts_text": "哇，好多個悟空！我被包圍了啦，哈哈，我也要當乖猴子！",
-   "used_as": "過關 妖怪投降",
-   "kind": "dialogue"
-  },
-  {
-   "key": "看我的金箍棒！",
-   "tts_text": "看我的金箍棒！",
-   "used_as": "過關 最後一棒",
-   "kind": "dialogue"
-  },
-  {
-   "key": "花果山過關！",
-   "tts_text": "花果山過關！",
-   "used_as": "過關畫面",
-   "kind": "praise"
-  },
-  {
-   "key": "五指山",
-   "tts_text": "五指山",
-   "kind": "map",
-   "level": 2
-  },
-  {
-   "key": "點一點發亮的五指山",
-   "tts_text": "點一點發亮的五指山",
-   "kind": "map",
-   "level": 2
-  },
-  {
-   "key": "你看，悟空怎麼了呀？",
-   "tts_text": "你看，悟空怎麼了呀？",
-   "kind": "instruction",
-   "level": 2
-  },
-  {
-   "key": "佛祖壓住悟空，悟空想吃葡萄。",
-   "tts_text": "佛祖壓住悟空，悟空想吃葡萄。",
-   "kind": "dialogue",
-   "level": 2
-  },
-  {
-   "key": "悟空",
-   "tts_text": "悟空",
-   "kind": "word",
-   "level": 2
-  },
-  {
-   "key": "大山",
-   "tts_text": "大山",
-   "kind": "word",
-   "level": 2
-  },
-  {
-   "key": "葡萄",
-   "tts_text": "葡萄",
-   "kind": "word",
-   "level": 2
-  },
-  {
-   "key": "找一找，佛祖在哪裡？",
-   "tts_text": "找一找，佛祖在哪裡？",
-   "kind": "instruction",
-   "level": 2
-  },
-  {
-   "key": "葡萄在哪裡？",
-   "tts_text": "葡萄在哪裡？",
-   "kind": "instruction",
-   "level": 2
-  },
-  {
-   "key": "佛祖",
-   "tts_text": "佛祖",
-   "kind": "word",
-   "level": 2
-  },
-  {
-   "key": "佛祖的佛",
-   "tts_text": "佛祖的佛",
-   "kind": "instruction",
-   "level": 2
-  },
-  {
-   "key": "葡萄的葡",
-   "tts_text": "葡萄的葡",
-   "kind": "instruction",
-   "level": 2
-  },
-  {
-   "key": "阿公",
-   "tts_text": "阿公",
-   "kind": "word",
-   "level": 2
-  },
-  {
-   "key": "摩托車",
-   "tts_text": "摩托車",
-   "used_as": "第 2 關記憶圖／例詞，點 ㄛ 後播此檔",
-   "kind": "word",
-   "level": 2
-  },
-  {
-   "key": "喔喔",
-   "tts_text": "喔。喔",
-   "note": "1.4.11 起第 2 關 ㄛ 記憶圖改摩托車，此 key 不再用於第 2 關",
-   "kind": "word",
-   "level": 2
-  },
-  {
-   "key": "盤子",
-   "tts_text": "盤子",
-   "kind": "word",
-   "level": 2
-  },
-  {
-   "key": "飛機",
-   "tts_text": "飛機",
-   "kind": "word",
-   "level": 2,
-   "used_as": "第2關例詞／兒歌／T5 仍 say('飛機') 播詞檔；水簾洞點詞卡 say(['ㄈ','ㄈ','ㄈ','飛機'])，不把注音三次做進飛機.mp3"
-  },
-  {
-   "key": "ㄅ只有一個小勾勾，ㄆ下面有兩隻交叉的腳。",
-   "tts_text": "玻只有一個小勾勾，坡下面有兩隻交叉的腳。",
-   "kind": "instruction",
-   "level": 2
-  },
-  {
-   "key": "哪個是爬的ㄆ？",
-   "tts_text": "哪個是爬的坡？",
-   "kind": "instruction",
-   "level": 2
-  },
-  {
-   "key": "再看看，ㄆ有交叉的腳喔",
-   "tts_text": "再看看，坡有交叉的腳喔",
-   "kind": "instruction",
-   "level": 2
-  },
-  {
-   "key": "爬",
-   "tts_text": "爬",
-   "kind": "word",
-   "level": 2
-  },
-  {
-   "key": "ㄚㄚㄚ，阿公笑哈哈",
-   "tts_text": "啊。啊。啊，阿公笑哈哈",
-   "kind": "song",
-   "level": 2
-  },
-  {
-   "key": "ㄛㄛㄛ，公雞喔喔叫",
-   "tts_text": "喔。喔。喔，公雞喔喔叫",
-   "kind": "song",
-   "level": 2
-  },
-  {
-   "key": "ㄆㄆㄆ，葡萄一串串",
-   "tts_text": "坡。坡。坡，葡萄一串串",
-   "kind": "song",
-   "level": 2
-  },
-  {
-   "key": "ㄈㄈㄈ，飛機飛高高",
-   "tts_text": "佛。佛。佛，飛機飛高高",
-   "kind": "song",
-   "level": 2
-  },
-  {
-   "key": "髮",
-   "tts_text": "頭髮的髮",
-   "kind": "word",
-   "level": 2
-  },
-  {
-   "key": "佛",
-   "tts_text": "佛",
-   "kind": "word",
-   "level": 2
-  },
-  {
-   "key": "婆",
-   "tts_text": "婆",
-   "kind": "word",
-   "level": 2
-  },
-  {
-   "key": "八",
-   "tts_text": "八",
-   "kind": "word",
-   "level": 2
-  },
-  {
-   "key": "媽",
-   "tts_text": "媽",
-   "kind": "word",
-   "level": 2
-  },
-  {
-   "key": "螃蟹",
-   "tts_text": "螃蟹",
-   "kind": "word",
-   "level": 2
-  },
-  {
-   "key": "房子",
-   "tts_text": "房子",
-   "kind": "word",
-   "level": 2
-  },
-  {
-   "key": "哪一個是飛機的",
-   "tts_text": "哪一個是飛機的",
-   "kind": "instruction",
-   "level": 2
-  },
-  {
-   "key": "我是五指山的岩岩！悟空想出來？先陪我玩注音遊戲！",
-   "tts_text": "我是五指山的岩岩！悟空想出來？先陪我玩注音遊戲！",
-   "kind": "dialogue",
-   "level": 2
-  },
-  {
-   "key": "哇，好多個悟空！山都搖起來了！好啦好啦，我認輸了！",
-   "tts_text": "哇，好多個悟空！山都搖起來了！好啦好啦，我認輸了！",
-   "kind": "dialogue",
-   "level": 2
-  },
-  {
-   "key": "悟空，師父來救你了。",
-   "tts_text": "悟空，師父來救你了。",
-   "kind": "dialogue",
-   "level": 2
-  },
-  {
-   "key": "我把山上的符咒揭開。",
-   "tts_text": "我把山上的符咒揭開。",
-   "kind": "dialogue",
-   "level": 2
-  },
-  {
-   "key": "師父！我出來了！",
-   "tts_text": "師父！我出來了！",
-   "kind": "dialogue",
-   "level": 2
-  },
-  {
-   "key": "五指山過關！",
-   "tts_text": "五指山過關！",
-   "kind": "dialogue",
-   "level": 2
-  },
-  {
-   "key": "看！發光的那個就是答案喔",
-   "tts_text": "看！發光的那個就是答案喔",
-   "kind": "oops",
-   "level": 2
-  },
-  {
-   "key": "ㄚ",
-   "tts_text": "ㄚ，啊",
-   "used_as": "第2關單音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
-   "kind": "symbol",
-   "level": 2
-  },
-  {
-   "key": "ㄛ",
-   "tts_text": "ㄛ，喔",
-   "used_as": "第2關單音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
-   "kind": "symbol",
-   "level": 2
-  },
-  {
-   "key": "ㄆ",
-   "tts_text": "ㄆ，坡",
-   "used_as": "第2關單音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
-   "kind": "symbol",
-   "level": 2
-  },
-  {
-   "key": "ㄈ",
-   "tts_text": "ㄈ，佛",
-   "used_as": "第2關單音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
-   "kind": "symbol",
-   "level": 2
-  },
-  {
-   "key": "爸爸",
-   "tts_text": "爸爸",
-   "used_as": "水簾洞點詞卡：say([符號×3, '爸爸'])，詞檔仍是本 key",
-   "kind": "cave-card",
-   "level": "cave"
-  },
-  {
-   "key": "大象",
-   "tts_text": "大象",
-   "used_as": "水簾洞點詞卡：say([符號×3, '大象'])，詞檔仍是本 key",
-   "kind": "cave-card",
-   "level": "cave"
-  },
-  {
-   "key": "兔子",
-   "tts_text": "兔子",
-   "used_as": "水簾洞點詞卡：say([符號×3, '兔子'])，詞檔仍是本 key",
-   "kind": "cave-card",
-   "level": "cave"
-  },
-  {
-   "key": "牛奶",
-   "tts_text": "牛奶",
-   "used_as": "水簾洞點詞卡：say([符號×3, '牛奶'])，詞檔仍是本 key",
-   "kind": "cave-card",
-   "level": "cave"
-  },
-  {
-   "key": "老虎",
-   "tts_text": "老虎",
-   "used_as": "水簾洞點詞卡：say([符號×3, '老虎'])，詞檔仍是本 key",
-   "kind": "cave-card",
-   "level": "cave"
-  },
-  {
-   "key": "狗狗",
-   "tts_text": "狗狗",
-   "used_as": "水簾洞點詞卡：say([符號×3, '狗狗'])，詞檔仍是本 key",
-   "kind": "cave-card",
-   "level": "cave"
-  },
-  {
-   "key": "恐龍",
-   "tts_text": "恐龍",
-   "used_as": "水簾洞點詞卡：say([符號×3, '恐龍'])，詞檔仍是本 key",
-   "kind": "cave-card",
-   "level": "cave"
-  },
-  {
-   "key": "蝴蝶",
-   "tts_text": "蝴蝶",
-   "used_as": "水簾洞點詞卡：say([符號×3, '蝴蝶'])，詞檔仍是本 key",
-   "kind": "cave-card",
-   "level": "cave"
-  },
-  {
-   "key": "雞蛋",
-   "tts_text": "雞蛋",
-   "used_as": "水簾洞點詞卡：say([符號×3, '雞蛋'])，詞檔仍是本 key",
-   "kind": "cave-card",
-   "level": "cave"
-  },
-  {
-   "key": "氣球",
-   "tts_text": "氣球",
-   "used_as": "水簾洞點詞卡：say([符號×3, '氣球'])，詞檔仍是本 key",
-   "kind": "cave-card",
-   "level": "cave"
-  },
-  {
-   "key": "西瓜",
-   "tts_text": "西瓜",
-   "used_as": "水簾洞點詞卡：say([符號×3, '西瓜'])，詞檔仍是本 key",
-   "kind": "cave-card",
-   "level": "cave"
-  },
-  {
-   "key": "蜘蛛",
-   "tts_text": "蜘蛛",
-   "used_as": "水簾洞點詞卡：say([符號×3, '蜘蛛'])，詞檔仍是本 key",
-   "kind": "cave-card",
-   "level": "cave"
-  },
-  {
-   "key": "車子",
-   "tts_text": "車子",
-   "used_as": "水簾洞點詞卡：say([符號×3, '車子'])，詞檔仍是本 key",
-   "kind": "cave-card",
-   "level": "cave"
-  },
-  {
-   "key": "獅子",
-   "tts_text": "獅子",
-   "used_as": "水簾洞點詞卡：say([符號×3, '獅子'])，詞檔仍是本 key",
-   "kind": "cave-card",
-   "level": "cave"
-  },
-  {
-   "key": "熱狗",
-   "tts_text": "熱狗",
-   "used_as": "水簾洞點詞卡：say([符號×3, '熱狗'])，詞檔仍是本 key",
-   "kind": "cave-card",
-   "level": "cave"
-  },
-  {
-   "key": "嘴巴",
-   "tts_text": "嘴巴",
-   "used_as": "水簾洞點詞卡：say([符號×3, '嘴巴'])，詞檔仍是本 key",
-   "kind": "cave-card",
-   "level": "cave"
-  },
-  {
-   "key": "草莓",
-   "tts_text": "草莓",
-   "used_as": "水簾洞點詞卡：say([符號×3, '草莓'])，詞檔仍是本 key",
-   "kind": "cave-card",
-   "level": "cave"
-  },
-  {
-   "key": "傘",
-   "tts_text": "傘",
-   "used_as": "水簾洞點詞卡：say([符號×3, '傘'])，詞檔仍是本 key",
-   "kind": "cave-card",
-   "level": "cave"
-  },
-  {
-   "key": "衣服",
-   "tts_text": "衣服",
-   "used_as": "水簾洞點詞卡：say([符號×3, '衣服'])，詞檔仍是本 key",
-   "kind": "cave-card",
-   "level": "cave"
-  },
-  {
-   "key": "雨傘",
-   "tts_text": "雨傘",
-   "used_as": "水簾洞點詞卡：say([符號×3, '雨傘'])，詞檔仍是本 key",
-   "kind": "cave-card",
-   "level": "cave"
-  },
-  {
-   "key": "喔喔叫",
-   "tts_text": "喔。喔。叫",
-   "used_as": "水簾洞點詞卡：say([符號×3, '喔喔叫'])，詞檔仍是本 key",
-   "kind": "cave-card",
-   "level": "cave"
-  },
-  {
-   "key": "鵝",
-   "tts_text": "鵝",
-   "used_as": "水簾洞點詞卡：say([符號×3, '鵝'])，詞檔仍是本 key",
-   "kind": "cave-card",
-   "level": "cave"
-  },
-  {
-   "key": "椰子",
-   "tts_text": "椰子",
-   "used_as": "水簾洞點詞卡：say([符號×3, '椰子'])，詞檔仍是本 key",
-   "kind": "cave-card",
-   "level": "cave"
-  },
-  {
-   "key": "愛心",
-   "tts_text": "愛心",
-   "used_as": "水簾洞點詞卡：say([符號×3, '愛心'])，詞檔仍是本 key",
-   "kind": "cave-card",
-   "level": "cave"
-  },
-  {
-   "key": "杯子",
-   "tts_text": "杯子",
-   "used_as": "水簾洞點詞卡：say([符號×3, '杯子'])，詞檔仍是本 key",
-   "kind": "cave-card",
-   "level": "cave"
-  },
-  {
-   "key": "桃子",
-   "tts_text": "桃子",
-   "used_as": "水簾洞點詞卡：say([符號×3, '桃子'])，詞檔仍是本 key",
-   "kind": "cave-card",
-   "level": "cave"
-  },
-  {
-   "key": "玩偶",
-   "tts_text": "玩偶",
-   "used_as": "水簾洞點詞卡：say([符號×3, '玩偶'])，詞檔仍是本 key",
-   "kind": "cave-card",
-   "level": "cave"
-  },
-  {
-   "key": "安全帽",
-   "tts_text": "安全帽",
-   "used_as": "水簾洞點詞卡：say([符號×3, '安全帽'])，詞檔仍是本 key",
-   "kind": "cave-card",
-   "level": "cave"
-  },
-  {
-   "key": "糖果",
-   "tts_text": "糖果",
-   "used_as": "水簾洞點詞卡：say([符號×3, '糖果'])，詞檔仍是本 key",
-   "kind": "cave-card",
-   "level": "cave"
-  },
-  {
-   "key": "燈",
-   "tts_text": "燈",
-   "used_as": "水簾洞點詞卡：say([符號×3, '燈'])，詞檔仍是本 key",
-   "kind": "cave-card",
-   "level": "cave"
-  },
-  {
-   "key": "耳朵",
-   "tts_text": "耳朵",
-   "used_as": "水簾洞點詞卡：say([符號×3, '耳朵'])，詞檔仍是本 key",
-   "kind": "cave-card",
-   "level": "cave"
-  },
-  {
-   "key": "ㄉ",
-   "tts_text": "ㄉ",
-   "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
-   "kind": "symbol",
-   "level": "cave"
-  },
-  {
-   "key": "ㄊ",
-   "tts_text": "ㄊ",
-   "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
-   "kind": "symbol",
-   "level": "cave"
-  },
-  {
-   "key": "ㄋ",
-   "tts_text": "ㄋ",
-   "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
-   "kind": "symbol",
-   "level": "cave"
-  },
-  {
-   "key": "ㄌ",
-   "tts_text": "ㄌ",
-   "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
-   "kind": "symbol",
-   "level": "cave"
-  },
-  {
-   "key": "ㄍ",
-   "tts_text": "ㄍ",
-   "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
-   "kind": "symbol",
-   "level": "cave"
-  },
-  {
-   "key": "ㄎ",
-   "tts_text": "ㄎ",
-   "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
-   "kind": "symbol",
-   "level": "cave"
-  },
-  {
-   "key": "ㄏ",
-   "tts_text": "ㄏ",
-   "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
-   "kind": "symbol",
-   "level": "cave"
-  },
-  {
-   "key": "ㄐ",
-   "tts_text": "ㄐ",
-   "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
-   "kind": "symbol",
-   "level": "cave"
-  },
-  {
-   "key": "ㄑ",
-   "tts_text": "ㄑ",
-   "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
-   "kind": "symbol",
-   "level": "cave"
-  },
-  {
-   "key": "ㄒ",
-   "tts_text": "ㄒ",
-   "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
-   "kind": "symbol",
-   "level": "cave"
-  },
-  {
-   "key": "ㄓ",
-   "tts_text": "ㄓ",
-   "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
-   "kind": "symbol",
-   "level": "cave"
-  },
-  {
-   "key": "ㄔ",
-   "tts_text": "ㄔ",
-   "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
-   "kind": "symbol",
-   "level": "cave"
-  },
-  {
-   "key": "ㄕ",
-   "tts_text": "ㄕ",
-   "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
-   "kind": "symbol",
-   "level": "cave"
-  },
-  {
-   "key": "ㄖ",
-   "tts_text": "ㄖ",
-   "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
-   "kind": "symbol",
-   "level": "cave"
-  },
-  {
-   "key": "ㄗ",
-   "tts_text": "ㄗ",
-   "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
-   "kind": "symbol",
-   "level": "cave"
-  },
-  {
-   "key": "ㄘ",
-   "tts_text": "ㄘ",
-   "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
-   "kind": "symbol",
-   "level": "cave"
-  },
-  {
-   "key": "ㄙ",
-   "tts_text": "ㄙ",
-   "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
-   "kind": "symbol",
-   "level": "cave"
-  },
-  {
-   "key": "ㄩ",
-   "tts_text": "ㄩ",
-   "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
-   "kind": "symbol",
-   "level": "cave"
-  },
-  {
-   "key": "ㄜ",
-   "tts_text": "ㄜ",
-   "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
-   "kind": "symbol",
-   "level": "cave"
-  },
-  {
-   "key": "ㄝ",
-   "tts_text": "ㄝ",
-   "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
-   "kind": "symbol",
-   "level": "cave"
-  },
-  {
-   "key": "ㄞ",
-   "tts_text": "ㄞ",
-   "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
-   "kind": "symbol",
-   "level": "cave"
-  },
-  {
-   "key": "ㄟ",
-   "tts_text": "ㄟ",
-   "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
-   "kind": "symbol",
-   "level": "cave"
-  },
-  {
-   "key": "ㄠ",
-   "tts_text": "ㄠ",
-   "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
-   "kind": "symbol",
-   "level": "cave"
-  },
-  {
-   "key": "ㄡ",
-   "tts_text": "ㄡ",
-   "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
-   "kind": "symbol",
-   "level": "cave"
-  },
-  {
-   "key": "ㄢ",
-   "tts_text": "ㄢ",
-   "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
-   "kind": "symbol",
-   "level": "cave"
-  },
-  {
-   "key": "ㄣ",
-   "tts_text": "ㄣ",
-   "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
-   "kind": "symbol",
-   "level": "cave"
-  },
-  {
-   "key": "ㄤ",
-   "tts_text": "ㄤ",
-   "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
-   "kind": "symbol",
-   "level": "cave"
-  },
-  {
-   "key": "ㄥ",
-   "tts_text": "ㄥ",
-   "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
-   "kind": "symbol",
-   "level": "cave"
-  },
-  {
-   "key": "ㄦ",
-   "tts_text": "ㄦ",
-   "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
-   "kind": "symbol",
-   "level": "cave"
-  },
-  {
-   "key": "蘑菇",
-   "tts_text": "蘑菇",
-   "used_as": "水簾洞點詞卡：say([符號×3, '蘑菇'])，詞檔仍是本 key",
-   "kind": "cave-card",
-   "level": "cave"
-  },
-  {
-   "key": "這一關，你陪唐僧去救悟空。",
-   "tts_text": "這一關，你陪唐僧去救悟空。",
-   "used_as": "開場旁白：點進第 2 關、關卡選單出現時先念（排在選單台詞前）",
-   "kind": "dialogue",
-   "level": 2,
-   "voice": "Yui eleven_multilingual_v2 (pron-check PASS, c1, v1.4.16)"
-  },
-  {
-   "key": "師父好棒！",
-   "tts_text": "師父好棒！",
-   "used_as": "爬山第 2 格答對",
-   "kind": "dialogue",
-   "level": 2,
-   "voice": "Yui eleven_multilingual_v2 (pron-check PASS, c1, v1.4.16)"
-  },
-  {
-   "key": "哎呀，你爬好快！",
-   "tts_text": "哎呀，你爬好快！",
-   "used_as": "爬山第 4 格答對",
-   "kind": "dialogue",
-   "level": 2,
-   "voice": "Yui eleven_multilingual_v2 c4（pron-check PASS 勉強：爬 聽成 pa4，建議聽，v1.4.18）"
-  },
-  {
-   "key": "我看到符咒了！",
-   "tts_text": "我看到符咒了！",
-   "used_as": "爬山第 6 格答對",
-   "kind": "dialogue",
-   "level": 2,
-   "voice": "Yui eleven_multilingual_v2 c5（pron-check PASS 勉強：咒 聽成 zhou1，建議聽，v1.4.18）"
-  },
-  {
-   "key": "到山頂了！",
-   "tts_text": "到山頂了！",
-   "used_as": "爬山第 8 格（到頂）答對",
-   "kind": "dialogue",
-   "level": 2,
-   "voice": "Yui eleven_multilingual_v2 (pron-check PASS, c1, v1.4.17)"
-  },
-  {
-   "key": "這一關，你和悟空一起過河。",
-   "tts_text": "這一關，你和悟空一起過河。",
-   "used_as": "第3關：開場旁白",
-   "kind": "sentence",
-   "level": 3,
-   "voice": "Yui eleven_multilingual_v2 (pron-check PASS, v1.4.14)"
-  },
-  {
-   "key": "你看，小龍在做什麼呀？",
-   "tts_text": "你看，小龍在做什麼呀？",
-   "used_as": "第3關：教學1",
-   "kind": "sentence",
-   "level": 3,
-   "voice": "Yui eleven_multilingual_v2 (pron-check PASS, v1.4.14)"
-  },
-  {
-   "key": "小龍愛玩水，大象和老虎來看。",
-   "tts_text": "小龍愛玩水，大象和老虎來看。",
-   "used_as": "第3關：教學1/2 句子",
-   "kind": "sentence",
-   "level": 3,
-   "voice": "Yui eleven_multilingual_v2 (pron-check PASS, v1.4.14)"
-  },
-  {
-   "key": "小龍",
-   "tts_text": "小龍",
-   "used_as": "第3關：教學1點圖卡",
-   "kind": "sentence",
-   "level": 3,
-   "voice": "Yui eleven_multilingual_v2 (pron-check PASS, v1.4.14)"
-  },
-  {
-   "key": "找一找，大象在哪裡？",
-   "tts_text": "找一找，大象在哪裡？",
-   "used_as": "第3關：教學3",
-   "kind": "sentence",
-   "level": 3,
-   "voice": "Yui eleven_multilingual_v2 (pron-check PASS, v1.4.15)"
-  },
-  {
-   "key": "老虎在哪裡？",
-   "tts_text": "老虎在哪裡？",
-   "used_as": "第3關：教學3",
-   "kind": "sentence",
-   "level": 3,
-   "voice": "Yui eleven_multilingual_v2 (pron-check PASS, v1.4.15)"
-  },
-  {
-   "key": "大象的大",
-   "tts_text": "大象的大",
-   "used_as": "第3關：教學4",
-   "kind": "sentence",
-   "level": 3,
-   "voice": "Yui eleven_multilingual_v2 (pron-check PASS, v1.4.15)"
-  },
-  {
-   "key": "老虎的老",
-   "tts_text": "老虎的老",
-   "used_as": "第3關：教學4",
-   "kind": "sentence",
-   "level": 3,
-   "voice": "Yui eleven_multilingual_v2 (pron-check PASS, v1.4.15)"
-  },
-  {
-   "key": "哪一個是大象的",
-   "tts_text": "哪一個是大象的",
-   "used_as": "第3關：教學6/對戰；後接 ㄉ",
-   "kind": "sentence",
-   "level": 3,
-   "voice": "Yui eleven_multilingual_v2 (pron-check PASS, v1.4.15)"
-  },
-  {
-   "key": "哪一個是老虎的",
-   "tts_text": "哪一個是老虎的",
-   "used_as": "第3關：對戰 T5；後接 ㄌ",
-   "kind": "sentence",
-   "level": 3,
-   "voice": "Yui eleven_multilingual_v2 (pron-check PASS, v1.4.15)"
-  },
-  {
-   "key": "大",
-   "tts_text": "大",
-   "used_as": "第3關：拼音 ㄉㄚ",
-   "kind": "sentence",
-   "level": 3,
-   "no_mp3": true,
-   "note": "v1.4.18 已有 6 個以上候選仍 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
-  },
-  {
-   "key": "兔",
-   "tts_text": "兔",
-   "used_as": "第3關：拼音 ㄊㄨ",
-   "kind": "sentence",
-   "level": 3,
-   "no_mp3": true,
-   "note": "v1.4.18 已有 6 個以上候選仍 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
-  },
-  {
-   "key": "梨",
-   "tts_text": "梨",
-   "used_as": "第3關：拼音 ㄌㄧ",
-   "kind": "sentence",
-   "level": 3,
-   "no_mp3": true,
-   "note": "v1.4.18 已有 6 個以上候選仍 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
-  },
-  {
-   "key": "拿",
-   "tts_text": "拿",
-   "used_as": "第3關：拼音 ㄋㄚ",
-   "kind": "sentence",
-   "level": 3,
-   "no_mp3": true,
-   "note": "v1.4.18 已有 6 個以上候選仍 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
-  },
-  {
-   "key": "泥",
-   "tts_text": "泥",
-   "used_as": "第3關：拼音 ㄋㄧ",
-   "kind": "sentence",
-   "level": 3,
-   "no_mp3": true,
-   "note": "v1.4.18 已有 6 個以上候選仍 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
-  },
-  {
-   "key": "路",
-   "tts_text": "路",
-   "used_as": "第3關：拼音 ㄌㄨ",
-   "kind": "sentence",
-   "level": 3,
-   "voice": "Yui eleven_multilingual_v2 (pron-check PASS, v1.4.15)"
-  },
-  {
-   "key": "ㄉㄉㄉ，大象鼻子長",
-   "tts_text": "ㄉㄉㄉ，大象鼻子長",
-   "used_as": "第3關：兒歌",
-   "kind": "sentence",
-   "level": 3,
-   "voice": "Yui eleven_multilingual_v2 文本 c5 ＋ 教育部ㄉ×3 拼接（pron-check PASS 勉強，建議聽，v1.4.18）"
-  },
-  {
-   "key": "ㄊㄊㄊ，兔子跳跳跳",
-   "tts_text": "ㄊㄊㄊ，兔子跳跳跳",
-   "used_as": "第3關：兒歌",
-   "kind": "sentence",
-   "level": 3,
-   "voice": "Yui eleven_multilingual_v2 (pron-check PASS, v1.4.15)；教育部單音×3＋Yui 文本拼接"
-  },
-  {
-   "key": "ㄋㄋㄋ，牛奶白又白",
-   "tts_text": "ㄋㄋㄋ，牛奶白又白",
-   "used_as": "第3關：兒歌",
-   "kind": "sentence",
-   "level": 3,
-   "voice": "Yui eleven_multilingual_v2 文本 c5 ＋ 教育部ㄋ×3 拼接（pron-check PASS，v1.4.18）"
-  },
-  {
-   "key": "ㄌㄌㄌ，老虎吼吼吼",
-   "tts_text": "ㄌㄌㄌ，老虎吼吼吼",
-   "used_as": "第3關：兒歌",
-   "kind": "sentence",
-   "level": 3,
-   "no_mp3": true,
-   "note": "v1.4.18 已有 6 個以上候選仍 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
-  },
-  {
-   "key": "嘻嘻，我是鷹愁澗的水水！想過河？先陪我玩注音遊戲！",
-   "tts_text": "嘻嘻，我是鷹愁澗的水水！想過河？先陪我玩注音遊戲！",
-   "used_as": "第3關：對戰開場",
-   "kind": "sentence",
-   "level": 3,
-   "no_mp3": true,
-   "note": "v1.4.18 已有 6 個以上候選仍 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
-  },
-  {
-   "key": "踩荷葉，跳過去！",
-   "tts_text": "踩荷葉，跳過去！",
-   "used_as": "第3關：過河第2格",
-   "kind": "sentence",
-   "level": 3,
-   "no_mp3": true,
-   "note": "v1.4.18 已有 6 個以上候選仍 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
-  },
-  {
-   "key": "嘻，我的水花好玩吧！",
-   "tts_text": "嘻，我的水花好玩吧！",
-   "used_as": "第3關：過河第4格",
-   "kind": "sentence",
-   "level": 3,
-   "no_mp3": true,
-   "note": "v1.4.18 已有 6 個以上候選仍 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
-  },
-  {
-   "key": "快到小島了！",
-   "tts_text": "快到小島了！",
-   "used_as": "第3關：過河第6格",
-   "kind": "sentence",
-   "level": 3,
-   "no_mp3": true,
-   "note": "v1.4.18 已有 6 個以上候選仍 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
-  },
-  {
-   "key": "到小島了！",
-   "tts_text": "到小島了！",
-   "used_as": "第3關：過河第8格",
-   "kind": "sentence",
-   "level": 3,
-   "no_mp3": true,
-   "note": "v1.4.18 已有 6 個以上候選仍 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
-  },
-  {
-   "key": "哇，好多個悟空！水花都停了！好啦好啦，我認輸了！",
-   "tts_text": "哇，好多個悟空！水花都停了！好啦好啦，我認輸了！",
-   "used_as": "第3關：結局",
-   "kind": "sentence",
-   "level": 3,
-   "voice": "Yui eleven_multilingual_v2 (pron-check PASS, v1.4.15)"
-  },
-  {
-   "key": "對不起，我來載你們。",
-   "tts_text": "對不起，我來載你們。",
-   "used_as": "第3關：結局",
-   "kind": "sentence",
-   "level": 3,
-   "voice": "Yui eleven_multilingual_v2 (pron-check PASS, v1.4.15)"
-  },
-  {
-   "key": "白龍馬，謝謝你。",
-   "tts_text": "白龍馬，謝謝你。",
-   "used_as": "第3關：結局",
-   "kind": "sentence",
-   "level": 3,
-   "voice": "Yui eleven_multilingual_v2 (pron-check PASS, v1.4.15)"
-  },
-  {
-   "key": "鷹愁澗過關！",
-   "tts_text": "鷹愁澗過關！",
-   "used_as": "第3關：過關",
-   "kind": "sentence",
-   "level": 3,
-   "voice": "Yui eleven_multilingual_v2 (pron-check PASS, c3, v1.4.16)"
-  },
-  {
-   "key": "阿姨",
-   "tts_text": "阿姨",
-   "used_as": "第2關 ㄚ 例詞（目前遊戲不會念）",
-   "kind": "word",
-   "level": 2,
-   "voice": "Yui eleven_multilingual_v2 (pron-check PASS 勉強, c3, v1.4.17；短音節建議聽)"
-  },
-  {
-   "key": "風箏",
-   "tts_text": "風箏",
-   "used_as": "第2關 ㄈ 例詞（目前遊戲不會念）",
-   "kind": "word",
-   "level": 2,
-   "voice": "Yui eleven_multilingual_v2 (pron-check PASS, c2, v1.4.17)"
-  },
-  {
-   "key": "噢",
-   "tts_text": "噢",
-   "used_as": "第2關 ㄛ 例詞（目前遊戲不會念）",
-   "kind": "word",
-   "level": 2,
-   "no_mp3": true,
-   "note": "v1.4.18 已有 6 個以上候選仍 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
-  },
-  {
-   "key": "ㄍㄍㄍ，狗狗汪汪汪",
-   "tts_text": "狗狗汪汪汪",
-   "used_as": "第4關（見 design/level4-voice-list.md）",
-   "kind": "song",
-   "level": 4,
-   "no_mp3": true,
-   "note": "v1.4.23：c1 為 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
-  },
-  {
-   "key": "ㄎㄎㄎ，恐龍大聲吼",
-   "tts_text": "恐龍大聲吼",
-   "used_as": "第4關（見 design/level4-voice-list.md）",
-   "kind": "song",
-   "level": 4,
-   "no_mp3": true,
-   "note": "v1.4.23：c1 為 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
-  },
-  {
-   "key": "ㄏㄏㄏ，蝴蝶飛呀飛",
-   "tts_text": "蝴蝶飛呀飛",
-   "used_as": "第4關（見 design/level4-voice-list.md）",
-   "kind": "song",
-   "level": 4,
-   "note": "v1.4.23 接入 c1（pron-check PASS）"
-  },
-  {
-   "key": "ㄐㄐㄐ，雞蛋圓又圓",
-   "tts_text": "雞蛋圓又圓",
-   "used_as": "第4關（見 design/level4-voice-list.md）",
-   "kind": "song",
-   "level": 4,
-   "no_mp3": true,
-   "note": "v1.4.23：c1 為 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
-  },
-  {
-   "key": "你看，呼嚕嚕在做什麼呀？",
-   "tts_text": "你看，呼嚕嚕在做什麼呀？",
-   "used_as": "第4關（見 design/level4-voice-list.md）",
-   "kind": "sentence",
-   "level": 4,
-   "note": "v1.4.23 接入 c1（pron-check PASS）"
-  },
-  {
-   "key": "別跑！",
-   "tts_text": "別跑！",
-   "used_as": "第4關（見 design/level4-voice-list.md）",
-   "kind": "sentence",
-   "level": 4,
-   "no_mp3": true,
-   "note": "v1.4.23：c1 為 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
-  },
-  {
-   "key": "別跑，我們玩注音！",
-   "tts_text": "別跑，我們玩注音！",
-   "used_as": "第4關（見 design/level4-voice-list.md）",
-   "kind": "sentence",
-   "level": 4,
-   "no_mp3": true,
-   "note": "v1.4.23：c1 為 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
-  },
-  {
-   "key": "卡",
-   "tts_text": "卡片的卡",
-   "used_as": "第4關（見 design/level4-voice-list.md）",
-   "kind": "sentence",
-   "level": 4,
-   "note": "v1.4.23 接入 c1（pron-check PASS）"
-  },
-  {
-   "key": "呼",
-   "tts_text": "呼",
-   "used_as": "第4關（見 design/level4-voice-list.md）",
-   "kind": "sentence",
-   "level": 4,
-   "no_mp3": true,
-   "note": "v1.4.23：c1 為 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
-  },
-  {
-   "key": "呼——別吵我睡覺！",
-   "tts_text": "呼～～別吵我睡覺！",
-   "used_as": "第4關（見 design/level4-voice-list.md）",
-   "kind": "sentence",
-   "level": 4,
-   "no_mp3": true,
-   "note": "v1.4.23：c1 為 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
-  },
-  {
-   "key": "呼嚕嚕",
-   "tts_text": "呼嚕嚕",
-   "used_as": "第4關（見 design/level4-voice-list.md）",
-   "kind": "sentence",
-   "level": 4,
-   "no_mp3": true,
-   "note": "v1.4.23：c1 為 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
-  },
-  {
-   "key": "呼嚕嚕在哪裡？",
-   "tts_text": "呼嚕嚕在哪裡？",
-   "used_as": "第4關（見 design/level4-voice-list.md）",
-   "kind": "sentence",
-   "level": 4,
-   "note": "v1.4.23 接入 c1（pron-check PASS）"
-  },
-  {
-   "key": "呼嚕嚕愛睡覺，狗狗叫他快來看。",
-   "tts_text": "呼嚕嚕愛睡覺，狗狗叫他快來看。",
-   "used_as": "第4關（見 design/level4-voice-list.md）",
-   "kind": "sentence",
-   "level": 4,
-   "note": "v1.4.23 接入 c1（pron-check PASS）"
-  },
-  {
-   "key": "呼嚕嚕的呼",
-   "tts_text": "呼嚕嚕的呼",
-   "used_as": "第4關（見 design/level4-voice-list.md）",
-   "kind": "sentence",
-   "level": 4,
-   "no_mp3": true,
-   "note": "v1.4.23：c1 為 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
-  },
-  {
-   "key": "呼嚕嚕跑不動了！好啦，有包子我就去。",
-   "tts_text": "呼嚕嚕跑不動了！好啦，有包子我就去。",
-   "used_as": "第4關（見 design/level4-voice-list.md）",
-   "kind": "sentence",
-   "level": 4,
-   "note": "v1.4.23 接入 c1（pron-check PASS）"
-  },
-  {
-   "key": "呼嚕嚕，等一下！",
-   "tts_text": "呼嚕嚕，等一下！",
-   "used_as": "第4關（見 design/level4-voice-list.md）",
-   "kind": "sentence",
-   "level": 4,
-   "note": "v1.4.23 接入 c1（pron-check PASS）"
-  },
-  {
-   "key": "哈",
-   "tts_text": "哈",
-   "used_as": "第4關（見 design/level4-voice-list.md）",
-   "kind": "sentence",
-   "level": 4,
-   "no_mp3": true,
-   "note": "v1.4.23：c1 為 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
-  },
-  {
-   "key": "哪一個是狗狗的",
-   "tts_text": "哪一個是狗狗的",
-   "used_as": "第4關（見 design/level4-voice-list.md）",
-   "kind": "sentence",
-   "level": 4,
-   "note": "v1.4.23 接入 c1（pron-check PASS）"
-  },
-  {
-   "key": "哪一個是蝴蝶的",
-   "tts_text": "哪一個是蝴蝶的",
-   "used_as": "第4關（見 design/level4-voice-list.md）",
-   "kind": "sentence",
-   "level": 4,
-   "no_mp3": true,
-   "note": "v1.4.23：c1 為 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
-  },
-  {
-   "key": "哭",
-   "tts_text": "哭",
-   "used_as": "第4關（見 design/level4-voice-list.md）",
-   "kind": "sentence",
-   "level": 4,
-   "no_mp3": true,
-   "note": "v1.4.23：c1 為 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
-  },
-  {
-   "key": "差一點點！再聽一次，你可以的～",
-   "tts_text": "差一點點！再聽一次，你可以的～",
-   "used_as": "第4關（見 design/level4-voice-list.md）",
-   "kind": "sentence",
-   "level": 4,
-   "note": "v1.4.23 接入 c1（pron-check PASS）"
-  },
-  {
-   "key": "快追上了！",
-   "tts_text": "快追上了！",
-   "used_as": "第4關（見 design/level4-voice-list.md）",
-   "kind": "sentence",
-   "level": 4,
-   "note": "v1.4.23 接入 c1（pron-check PASS）"
-  },
-  {
-   "key": "我是八戒，包子要給我喔。",
-   "tts_text": "我是八戒。包子要給我喔。",
-   "used_as": "第4關（見 design/level4-voice-list.md）",
-   "kind": "sentence",
-   "level": 4,
-   "no_mp3": true,
-   "note": "v1.4.23：c1 為 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
-  },
-  {
-   "key": "我看到他的尾巴了！",
-   "tts_text": "我看到他的尾巴了！",
-   "used_as": "第4關（見 design/level4-voice-list.md）",
-   "kind": "sentence",
-   "level": 4,
-   "note": "v1.4.23 接入 c1（pron-check PASS）"
-  },
-  {
-   "key": "找一找，狗狗在哪裡？",
-   "tts_text": "找一找，狗狗在哪裡？",
-   "used_as": "第4關（見 design/level4-voice-list.md）",
-   "kind": "sentence",
-   "level": 4,
-   "no_mp3": true,
-   "note": "v1.4.23：c1 為 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
-  },
-  {
-   "key": "橘子",
-   "tts_text": "橘子",
-   "used_as": "第4關（見 design/level4-voice-list.md）",
-   "kind": "sentence",
-   "level": 4,
-   "no_mp3": true,
-   "note": "v1.4.23：c1 為 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
-  },
-  {
-   "key": "火車",
-   "tts_text": "火車",
-   "used_as": "第4關（見 design/level4-voice-list.md）",
-   "kind": "sentence",
-   "level": 4,
-   "note": "v1.4.23 接入 c1（pron-check PASS）"
-  },
-  {
-   "key": "狗狗的狗",
-   "tts_text": "狗狗的狗",
-   "used_as": "第4關（見 design/level4-voice-list.md）",
-   "kind": "sentence",
-   "level": 4,
-   "note": "v1.4.23 接入 c1（pron-check PASS）"
-  },
-  {
-   "key": "菜園",
-   "tts_text": "菜園",
-   "used_as": "第4關（見 design/level4-voice-list.md）",
-   "kind": "sentence",
-   "level": 4,
-   "no_mp3": true,
-   "note": "v1.4.23：c1 為 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
-  },
-  {
-   "key": "褲子",
-   "tts_text": "褲子",
-   "used_as": "第4關（見 design/level4-voice-list.md）",
-   "kind": "sentence",
-   "level": 4,
-   "note": "v1.4.23 接入 c1（pron-check PASS）"
-  },
-  {
-   "key": "追到了！",
-   "tts_text": "追到了！",
-   "used_as": "第4關（見 design/level4-voice-list.md）",
-   "kind": "sentence",
-   "level": 4,
-   "note": "v1.4.23 接入 c1（pron-check PASS）"
-  },
-  {
-   "key": "這一關，你和悟空一起追呼嚕嚕。",
-   "tts_text": "這一關，你和悟空一起追呼嚕嚕。",
-   "used_as": "第4關（見 design/level4-voice-list.md）",
-   "kind": "sentence",
-   "level": 4,
-   "note": "v1.4.23 接入 c1（pron-check PASS）"
-  },
-  {
-   "key": "雞",
-   "tts_text": "雞",
-   "used_as": "第4關（見 design/level4-voice-list.md）",
-   "kind": "sentence",
-   "level": 4,
-   "no_mp3": true,
-   "note": "v1.4.23：c1 為 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
-  },
-  {
-   "key": "高老莊",
-   "tts_text": "高老莊",
-   "used_as": "第4關（見 design/level4-voice-list.md）",
-   "kind": "sentence",
-   "level": 4,
-   "no_mp3": true,
-   "note": "v1.4.23：c1 為 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
-  },
-  {
-   "key": "高老莊過關！",
-   "tts_text": "高老莊過關！",
-   "used_as": "第4關（見 design/level4-voice-list.md）",
-   "kind": "sentence",
-   "level": 4,
-   "note": "v1.4.23 接入 c1（pron-check PASS）"
-  },
-  {
-   "key": "鴿子",
-   "tts_text": "鴿子",
-   "used_as": "第4關（見 design/level4-voice-list.md）",
-   "kind": "sentence",
-   "level": 4,
-   "no_mp3": true,
-   "note": "v1.4.23：c1 為 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
-  },
-  {
-   "key": "點一點發亮的高老莊",
-   "tts_text": "點一點發亮的高老莊",
-   "used_as": "第4關（見 design/level4-voice-list.md）",
-   "kind": "sentence",
-   "level": 4,
-   "note": "v1.4.23 接入 c1（pron-check PASS）"
-  },
-  {
-   "key": "鼓",
-   "tts_text": "鼓",
-   "used_as": "第4關（見 design/level4-voice-list.md）",
-   "kind": "sentence",
-   "level": 4,
-   "no_mp3": true,
-   "note": "v1.4.23：c1 為 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
-  }
- ]
+  "notes": "每個 key 對應 audio/<key>.mp3；ElevenLabs 用 tts_text 生成，遊戲播檔時用 key。去重後 52 句，tts_text 共 357 字。注音符號 tts_text 為「符號，讀音提示」，兒歌/說明裡的注音符號已改寫成同音字（玻摸衣屋）送 TTS。遊戲沒有的檔會自動退回裝置語音。audio/ 內舊檔 爸爸、貓咪 目前第 1 關未使用，先保留。 「癢」送 TTS 時改寫成「養」；兒歌單獨注音用標準同音字（ㄨ用屋並加停頓），記憶圖詞「一」tts_text 用「衣」。單音 ㄧㄨㄅㄇ 的 mp3 仍是教育部錄音，不覆蓋。 第2關（五指山，v1.3.0-test）新增句子 level:2；單音 ㄚㄛㄆㄈ 同樣用教育部錄音。 水簾洞（v1.4.0-test）：37 個卡片詞與 29 個新單音（level:'cave'）。單音為教育部錄音；卡片詞為 Yui，喔喔叫 tts_text＝喔。喔。叫，鵝的詞檔改為只唸「鵝」（不要白鵝），水簾洞播放為教育部 ㄜ×3＋詞（v1.4.3-test）。新 UI 句子（水簾洞好熱鬧！、念經挑戰提示等）沒有 mp3，走瀏覽器 TTS。",
+  "lines": [
+    {
+      "key": "ㄧ",
+      "tts_text": "ㄧ，衣",
+      "used_as": "say('ㄧ')：認符號/對戰題幹/拼讀/誇獎前",
+      "kind": "symbol"
+    },
+    {
+      "key": "ㄨ",
+      "tts_text": "ㄨ，屋",
+      "used_as": "say('ㄨ')：認符號/對戰題幹/拼讀/誇獎前",
+      "kind": "symbol"
+    },
+    {
+      "key": "ㄅ",
+      "tts_text": "ㄅ，玻",
+      "used_as": "say('ㄅ')：認符號/對戰題幹/拼讀/誇獎前",
+      "kind": "symbol"
+    },
+    {
+      "key": "ㄇ",
+      "tts_text": "ㄇ，摸",
+      "used_as": "say('ㄇ')：認符號/對戰題幹/拼讀/誇獎前",
+      "kind": "symbol"
+    },
+    {
+      "key": "花果山",
+      "tts_text": "花果山",
+      "used_as": "地圖點花果山 say('花果山')",
+      "kind": "word"
+    },
+    {
+      "key": "點一點發亮的花果山",
+      "tts_text": "點一點發亮的花果山",
+      "used_as": "地圖進入 0.5 秒後",
+      "kind": "instruction"
+    },
+    {
+      "key": "點一點，我們一起來學注音",
+      "tts_text": "點一點，我們一起來學注音",
+      "used_as": "關卡選單（尚未學過）",
+      "kind": "instruction"
+    },
+    {
+      "key": "想再學一次，還是去打妖怪？",
+      "tts_text": "想再學一次，還是去打妖怪？",
+      "used_as": "關卡選單（學過）",
+      "kind": "instruction"
+    },
+    {
+      "key": "你看，小石猴在做什麼呀？",
+      "tts_text": "你看，小石猴在做什麼呀？",
+      "used_as": "教學1 看圖說話",
+      "kind": "dialogue"
+    },
+    {
+      "key": "小石猴拿木頭，鼻子好癢。",
+      "tts_text": "小石猴拿木頭，鼻子好養。",
+      "used_as": "教學1 / 教學2 整句",
+      "kind": "dialogue"
+    },
+    {
+      "key": "小石猴",
+      "tts_text": "小石猴",
+      "used_as": "教學 點卡片 say('小石猴')",
+      "kind": "word"
+    },
+    {
+      "key": "木頭",
+      "tts_text": "木頭",
+      "used_as": "教學 點卡片 say('木頭')",
+      "kind": "word"
+    },
+    {
+      "key": "鼻子",
+      "tts_text": "鼻子",
+      "used_as": "教學 點卡片 say('鼻子')",
+      "kind": "word"
+    },
+    {
+      "key": "找一找，木頭在哪裡？",
+      "tts_text": "找一找，木頭在哪裡？",
+      "used_as": "教學3 找詞（不先講答案）",
+      "kind": "instruction"
+    },
+    {
+      "key": "鼻子在哪裡？",
+      "tts_text": "鼻子在哪裡？",
+      "used_as": "教學3 找詞",
+      "kind": "instruction"
+    },
+    {
+      "key": "木頭的木",
+      "tts_text": "木頭的木",
+      "used_as": "教學4 找字 / 點卡片",
+      "kind": "word"
+    },
+    {
+      "key": "鼻子的鼻",
+      "tts_text": "鼻子的鼻",
+      "used_as": "教學4 找字 / 點卡片",
+      "kind": "word"
+    },
+    {
+      "key": "點一點每個符號，聽它的聲音",
+      "tts_text": "點一點每個符號，聽它的聲音",
+      "used_as": "教學5 認符號開場",
+      "kind": "instruction"
+    },
+    {
+      "key": "一",
+      "tts_text": "衣",
+      "used_as": "教學5 記憶圖詞（ㄧ一根筷子/ㄨ烏鴉/ㄅ包包/ㄇ門）；ㄇ門 也用於教學6",
+      "kind": "word"
+    },
+    {
+      "key": "烏鴉",
+      "tts_text": "烏鴉",
+      "used_as": "教學5 記憶圖詞（ㄧ一根筷子/ㄨ烏鴉/ㄅ包包/ㄇ門）；ㄇ門 也用於教學6",
+      "kind": "word"
+    },
+    {
+      "key": "包包",
+      "tts_text": "包包",
+      "used_as": "教學5 記憶圖詞（ㄧ一根筷子/ㄨ烏鴉/ㄅ包包/ㄇ門）；ㄇ門 也用於教學6",
+      "kind": "word"
+    },
+    {
+      "key": "門",
+      "tts_text": "門",
+      "used_as": "教學5 記憶圖詞（ㄧ一根筷子/ㄨ烏鴉/ㄅ包包/ㄇ門）；ㄇ門 也用於教學6",
+      "kind": "word"
+    },
+    {
+      "key": "ㄅ有一個小勾勾，ㄇ是一扇門。",
+      "tts_text": "玻有一個小勾勾，摸是一扇門。",
+      "used_as": "教學6 比一比",
+      "kind": "instruction"
+    },
+    {
+      "key": "哪個是門？",
+      "tts_text": "哪個是門？",
+      "used_as": "教學6 比一比",
+      "kind": "instruction"
+    },
+    {
+      "key": "再看看，門有兩根柱子喔",
+      "tts_text": "再看看，門有兩根柱子喔",
+      "used_as": "教學6 選錯",
+      "kind": "oops"
+    },
+    {
+      "key": "把兩張卡拖在一起，或是先點左邊，再點右邊",
+      "tts_text": "把兩張卡拖在一起，或是先點左邊，再點右邊",
+      "used_as": "教學7 拼一拼開場",
+      "kind": "instruction"
+    },
+    {
+      "key": "再點右邊這一張",
+      "tts_text": "再點右邊這一張",
+      "used_as": "教學7 先點左邊卡之後",
+      "kind": "instruction"
+    },
+    {
+      "key": "木",
+      "tts_text": "木",
+      "used_as": "教學7 拼出 / 對戰 T6、T7 題幹與答對後（木）",
+      "kind": "blend"
+    },
+    {
+      "key": "鼻",
+      "tts_text": "鼻",
+      "used_as": "教學7 拼出 / 對戰 T6、T7 題幹與答對後（鼻）",
+      "kind": "blend"
+    },
+    {
+      "key": "米",
+      "tts_text": "米",
+      "used_as": "教學7 拼出 / 對戰 T6、T7 題幹與答對後（米）",
+      "kind": "blend"
+    },
+    {
+      "key": "ㄅㄅㄅ，鼻子癢",
+      "tts_text": "玻、玻、玻，鼻子養",
+      "used_as": "教學8 兒歌（勝利畫面前兩句也用）",
+      "kind": "song"
+    },
+    {
+      "key": "ㄇㄇㄇ，米飯香",
+      "tts_text": "摸。摸。摸，米飯香",
+      "used_as": "教學8 兒歌（勝利畫面前兩句也用）",
+      "kind": "song"
+    },
+    {
+      "key": "ㄧㄧㄧ，一二三",
+      "tts_text": "衣、衣、衣，一二三",
+      "used_as": "教學8 兒歌（勝利畫面前兩句也用）",
+      "kind": "song"
+    },
+    {
+      "key": "ㄨㄨㄨ，烏鴉唱",
+      "tts_text": "屋。屋。屋，烏鴉在唱",
+      "used_as": "教學8 兒歌（勝利畫面前兩句也用）",
+      "kind": "song"
+    },
+    {
+      "key": "教學完成了，你好棒！",
+      "tts_text": "教學完成了，你好棒！",
+      "used_as": "休息點",
+      "kind": "praise"
+    },
+    {
+      "key": "要繼續去打妖怪，還是下次再來？",
+      "tts_text": "要繼續去打妖怪，還是下次再來？",
+      "used_as": "休息點",
+      "kind": "instruction"
+    },
+    {
+      "key": "嘿嘿！想離開花果山？先陪我玩注音遊戲！",
+      "tts_text": "嘿嘿！想離開花果山？先陪我玩注音遊戲！",
+      "used_as": "對戰開場（石頭頭）",
+      "kind": "dialogue"
+    },
+    {
+      "key": "哪一個是",
+      "tts_text": "哪一個是",
+      "used_as": "對戰 T1/T2 題幹（+注音符號）",
+      "kind": "instruction"
+    },
+    {
+      "key": "差一點點！再聽一次",
+      "tts_text": "差一點點！再聽一次",
+      "used_as": "對戰答錯第一次（+題幹重念）",
+      "kind": "oops"
+    },
+    {
+      "key": "烏龜",
+      "tts_text": "烏龜",
+      "used_as": "對戰 T3 題幹",
+      "kind": "word"
+    },
+    {
+      "key": "媽媽",
+      "tts_text": "媽媽",
+      "used_as": "對戰 T3 題幹",
+      "kind": "word"
+    },
+    {
+      "key": "是什麼開頭的音？",
+      "tts_text": "是什麼開頭的音？",
+      "used_as": "對戰 T3 題幹",
+      "kind": "instruction"
+    },
+    {
+      "key": "哪一個是門的",
+      "tts_text": "哪一個是門的",
+      "used_as": "對戰 T5 題幹（+ㄇ）",
+      "kind": "instruction"
+    },
+    {
+      "key": "拼起來是什麼？",
+      "tts_text": "拼起來是什麼？",
+      "used_as": "對戰 T6 題幹（+兩個符號）",
+      "kind": "instruction"
+    },
+    {
+      "key": "要怎麼拼？",
+      "tts_text": "要怎麼拼？",
+      "used_as": "對戰 T7 題幹（+字）",
+      "kind": "instruction"
+    },
+    {
+      "key": "好棒！",
+      "tts_text": "好棒！",
+      "used_as": "對戰答對隨機誇獎",
+      "kind": "praise"
+    },
+    {
+      "key": "答對了！",
+      "tts_text": "答對了！",
+      "used_as": "對戰答對隨機誇獎",
+      "kind": "praise"
+    },
+    {
+      "key": "你好厲害！",
+      "tts_text": "你好厲害！",
+      "used_as": "對戰答對隨機誇獎",
+      "kind": "praise"
+    },
+    {
+      "key": "分身們，出來吧！",
+      "tts_text": "分身們，出來吧！",
+      "used_as": "過關 拔毫毛",
+      "kind": "dialogue"
+    },
+    {
+      "key": "哇，好多個悟空！我被包圍了啦，哈哈，我也要當乖猴子！",
+      "tts_text": "哇，好多個悟空！我被包圍了啦，哈哈，我也要當乖猴子！",
+      "used_as": "過關 妖怪投降",
+      "kind": "dialogue"
+    },
+    {
+      "key": "看我的金箍棒！",
+      "tts_text": "看我的金箍棒！",
+      "used_as": "過關 最後一棒",
+      "kind": "dialogue"
+    },
+    {
+      "key": "花果山過關！",
+      "tts_text": "花果山過關！",
+      "used_as": "過關畫面",
+      "kind": "praise"
+    },
+    {
+      "key": "五指山",
+      "tts_text": "五指山",
+      "kind": "map",
+      "level": 2
+    },
+    {
+      "key": "點一點發亮的五指山",
+      "tts_text": "點一點發亮的五指山",
+      "kind": "map",
+      "level": 2
+    },
+    {
+      "key": "你看，悟空怎麼了呀？",
+      "tts_text": "你看，悟空怎麼了呀？",
+      "kind": "instruction",
+      "level": 2
+    },
+    {
+      "key": "佛祖壓住悟空，悟空想吃葡萄。",
+      "tts_text": "佛祖壓住悟空，悟空想吃葡萄。",
+      "kind": "dialogue",
+      "level": 2
+    },
+    {
+      "key": "悟空",
+      "tts_text": "悟空",
+      "kind": "word",
+      "level": 2
+    },
+    {
+      "key": "大山",
+      "tts_text": "大山",
+      "kind": "word",
+      "level": 2
+    },
+    {
+      "key": "葡萄",
+      "tts_text": "葡萄",
+      "kind": "word",
+      "level": 2
+    },
+    {
+      "key": "找一找，佛祖在哪裡？",
+      "tts_text": "找一找，佛祖在哪裡？",
+      "kind": "instruction",
+      "level": 2
+    },
+    {
+      "key": "葡萄在哪裡？",
+      "tts_text": "葡萄在哪裡？",
+      "kind": "instruction",
+      "level": 2
+    },
+    {
+      "key": "佛祖",
+      "tts_text": "佛祖",
+      "kind": "word",
+      "level": 2
+    },
+    {
+      "key": "佛祖的佛",
+      "tts_text": "佛祖的佛",
+      "kind": "instruction",
+      "level": 2
+    },
+    {
+      "key": "葡萄的葡",
+      "tts_text": "葡萄的葡",
+      "kind": "instruction",
+      "level": 2
+    },
+    {
+      "key": "阿公",
+      "tts_text": "阿公",
+      "kind": "word",
+      "level": 2
+    },
+    {
+      "key": "摩托車",
+      "tts_text": "摩托車",
+      "used_as": "第 2 關記憶圖／例詞，點 ㄛ 後播此檔",
+      "kind": "word",
+      "level": 2
+    },
+    {
+      "key": "喔喔",
+      "tts_text": "喔。喔",
+      "note": "1.4.11 起第 2 關 ㄛ 記憶圖改摩托車，此 key 不再用於第 2 關",
+      "kind": "word",
+      "level": 2
+    },
+    {
+      "key": "盤子",
+      "tts_text": "盤子",
+      "kind": "word",
+      "level": 2
+    },
+    {
+      "key": "飛機",
+      "tts_text": "飛機",
+      "kind": "word",
+      "level": 2,
+      "used_as": "第2關例詞／兒歌／T5 仍 say('飛機') 播詞檔；水簾洞點詞卡 say(['ㄈ','ㄈ','ㄈ','飛機'])，不把注音三次做進飛機.mp3"
+    },
+    {
+      "key": "ㄅ只有一個小勾勾，ㄆ下面有兩隻交叉的腳。",
+      "tts_text": "玻只有一個小勾勾，坡下面有兩隻交叉的腳。",
+      "kind": "instruction",
+      "level": 2
+    },
+    {
+      "key": "哪個是爬的ㄆ？",
+      "tts_text": "哪個是爬的坡？",
+      "kind": "instruction",
+      "level": 2
+    },
+    {
+      "key": "再看看，ㄆ有交叉的腳喔",
+      "tts_text": "再看看，坡有交叉的腳喔",
+      "kind": "instruction",
+      "level": 2
+    },
+    {
+      "key": "爬",
+      "tts_text": "爬",
+      "kind": "word",
+      "level": 2
+    },
+    {
+      "key": "ㄚㄚㄚ，阿公笑哈哈",
+      "tts_text": "啊。啊。啊，阿公笑哈哈",
+      "kind": "song",
+      "level": 2
+    },
+    {
+      "key": "ㄛㄛㄛ，公雞喔喔叫",
+      "tts_text": "喔。喔。喔，公雞喔喔叫",
+      "kind": "song",
+      "level": 2
+    },
+    {
+      "key": "ㄆㄆㄆ，葡萄一串串",
+      "tts_text": "坡。坡。坡，葡萄一串串",
+      "kind": "song",
+      "level": 2
+    },
+    {
+      "key": "ㄈㄈㄈ，飛機飛高高",
+      "tts_text": "佛。佛。佛，飛機飛高高",
+      "kind": "song",
+      "level": 2
+    },
+    {
+      "key": "髮",
+      "tts_text": "頭髮的髮",
+      "kind": "word",
+      "level": 2
+    },
+    {
+      "key": "佛",
+      "tts_text": "佛",
+      "kind": "word",
+      "level": 2
+    },
+    {
+      "key": "婆",
+      "tts_text": "婆",
+      "kind": "word",
+      "level": 2
+    },
+    {
+      "key": "八",
+      "tts_text": "八",
+      "kind": "word",
+      "level": 2
+    },
+    {
+      "key": "媽",
+      "tts_text": "媽",
+      "kind": "word",
+      "level": 2
+    },
+    {
+      "key": "螃蟹",
+      "tts_text": "螃蟹",
+      "kind": "word",
+      "level": 2
+    },
+    {
+      "key": "房子",
+      "tts_text": "房子",
+      "kind": "word",
+      "level": 2
+    },
+    {
+      "key": "哪一個是飛機的",
+      "tts_text": "哪一個是飛機的",
+      "kind": "instruction",
+      "level": 2
+    },
+    {
+      "key": "我是五指山的岩岩！悟空想出來？先陪我玩注音遊戲！",
+      "tts_text": "我是五指山的岩岩！悟空想出來？先陪我玩注音遊戲！",
+      "kind": "dialogue",
+      "level": 2
+    },
+    {
+      "key": "哇，好多個悟空！山都搖起來了！好啦好啦，我認輸了！",
+      "tts_text": "哇，好多個悟空！山都搖起來了！好啦好啦，我認輸了！",
+      "kind": "dialogue",
+      "level": 2
+    },
+    {
+      "key": "悟空，師父來救你了。",
+      "tts_text": "悟空，師父來救你了。",
+      "kind": "dialogue",
+      "level": 2
+    },
+    {
+      "key": "我把山上的符咒揭開。",
+      "tts_text": "我把山上的符咒揭開。",
+      "kind": "dialogue",
+      "level": 2
+    },
+    {
+      "key": "師父！我出來了！",
+      "tts_text": "師父！我出來了！",
+      "kind": "dialogue",
+      "level": 2
+    },
+    {
+      "key": "五指山過關！",
+      "tts_text": "五指山過關！",
+      "kind": "dialogue",
+      "level": 2
+    },
+    {
+      "key": "看！發光的那個就是答案喔",
+      "tts_text": "看！發光的那個就是答案喔",
+      "kind": "oops",
+      "level": 2
+    },
+    {
+      "key": "ㄚ",
+      "tts_text": "ㄚ，啊",
+      "used_as": "第2關單音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
+      "kind": "symbol",
+      "level": 2
+    },
+    {
+      "key": "ㄛ",
+      "tts_text": "ㄛ，喔",
+      "used_as": "第2關單音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
+      "kind": "symbol",
+      "level": 2
+    },
+    {
+      "key": "ㄆ",
+      "tts_text": "ㄆ，坡",
+      "used_as": "第2關單音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
+      "kind": "symbol",
+      "level": 2
+    },
+    {
+      "key": "ㄈ",
+      "tts_text": "ㄈ，佛",
+      "used_as": "第2關單音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
+      "kind": "symbol",
+      "level": 2
+    },
+    {
+      "key": "爸爸",
+      "tts_text": "爸爸",
+      "used_as": "水簾洞點詞卡：say([符號×3, '爸爸'])，詞檔仍是本 key",
+      "kind": "cave-card",
+      "level": "cave"
+    },
+    {
+      "key": "大象",
+      "tts_text": "大象",
+      "used_as": "水簾洞點詞卡：say([符號×3, '大象'])，詞檔仍是本 key",
+      "kind": "cave-card",
+      "level": "cave"
+    },
+    {
+      "key": "兔子",
+      "tts_text": "兔子",
+      "used_as": "水簾洞點詞卡：say([符號×3, '兔子'])，詞檔仍是本 key",
+      "kind": "cave-card",
+      "level": "cave"
+    },
+    {
+      "key": "牛奶",
+      "tts_text": "牛奶",
+      "used_as": "水簾洞點詞卡：say([符號×3, '牛奶'])，詞檔仍是本 key",
+      "kind": "cave-card",
+      "level": "cave"
+    },
+    {
+      "key": "老虎",
+      "tts_text": "老虎",
+      "used_as": "水簾洞點詞卡：say([符號×3, '老虎'])，詞檔仍是本 key",
+      "kind": "cave-card",
+      "level": "cave"
+    },
+    {
+      "key": "狗狗",
+      "tts_text": "狗狗",
+      "used_as": "水簾洞點詞卡：say([符號×3, '狗狗'])，詞檔仍是本 key",
+      "kind": "cave-card",
+      "level": "cave"
+    },
+    {
+      "key": "恐龍",
+      "tts_text": "恐龍",
+      "used_as": "水簾洞點詞卡：say([符號×3, '恐龍'])，詞檔仍是本 key",
+      "kind": "cave-card",
+      "level": "cave"
+    },
+    {
+      "key": "蝴蝶",
+      "tts_text": "蝴蝶",
+      "used_as": "水簾洞點詞卡：say([符號×3, '蝴蝶'])，詞檔仍是本 key",
+      "kind": "cave-card",
+      "level": "cave"
+    },
+    {
+      "key": "雞蛋",
+      "tts_text": "雞蛋",
+      "used_as": "水簾洞點詞卡：say([符號×3, '雞蛋'])，詞檔仍是本 key",
+      "kind": "cave-card",
+      "level": "cave"
+    },
+    {
+      "key": "氣球",
+      "tts_text": "氣球",
+      "used_as": "水簾洞點詞卡：say([符號×3, '氣球'])，詞檔仍是本 key",
+      "kind": "cave-card",
+      "level": "cave"
+    },
+    {
+      "key": "西瓜",
+      "tts_text": "西瓜",
+      "used_as": "水簾洞點詞卡：say([符號×3, '西瓜'])，詞檔仍是本 key",
+      "kind": "cave-card",
+      "level": "cave"
+    },
+    {
+      "key": "蜘蛛",
+      "tts_text": "蜘蛛",
+      "used_as": "水簾洞點詞卡：say([符號×3, '蜘蛛'])，詞檔仍是本 key",
+      "kind": "cave-card",
+      "level": "cave"
+    },
+    {
+      "key": "車子",
+      "tts_text": "車子",
+      "used_as": "水簾洞點詞卡：say([符號×3, '車子'])，詞檔仍是本 key",
+      "kind": "cave-card",
+      "level": "cave"
+    },
+    {
+      "key": "獅子",
+      "tts_text": "獅子",
+      "used_as": "水簾洞點詞卡：say([符號×3, '獅子'])，詞檔仍是本 key",
+      "kind": "cave-card",
+      "level": "cave"
+    },
+    {
+      "key": "熱狗",
+      "tts_text": "熱狗",
+      "used_as": "水簾洞點詞卡：say([符號×3, '熱狗'])，詞檔仍是本 key",
+      "kind": "cave-card",
+      "level": "cave"
+    },
+    {
+      "key": "嘴巴",
+      "tts_text": "嘴巴",
+      "used_as": "水簾洞點詞卡：say([符號×3, '嘴巴'])，詞檔仍是本 key",
+      "kind": "cave-card",
+      "level": "cave"
+    },
+    {
+      "key": "草莓",
+      "tts_text": "草莓",
+      "used_as": "水簾洞點詞卡：say([符號×3, '草莓'])，詞檔仍是本 key",
+      "kind": "cave-card",
+      "level": "cave"
+    },
+    {
+      "key": "傘",
+      "tts_text": "傘",
+      "used_as": "水簾洞點詞卡：say([符號×3, '傘'])，詞檔仍是本 key",
+      "kind": "cave-card",
+      "level": "cave"
+    },
+    {
+      "key": "衣服",
+      "tts_text": "衣服",
+      "used_as": "水簾洞點詞卡：say([符號×3, '衣服'])，詞檔仍是本 key",
+      "kind": "cave-card",
+      "level": "cave"
+    },
+    {
+      "key": "雨傘",
+      "tts_text": "雨傘",
+      "used_as": "水簾洞點詞卡：say([符號×3, '雨傘'])，詞檔仍是本 key",
+      "kind": "cave-card",
+      "level": "cave"
+    },
+    {
+      "key": "喔喔叫",
+      "tts_text": "喔。喔。叫",
+      "used_as": "水簾洞點詞卡：say([符號×3, '喔喔叫'])，詞檔仍是本 key",
+      "kind": "cave-card",
+      "level": "cave"
+    },
+    {
+      "key": "鵝",
+      "tts_text": "鵝",
+      "used_as": "水簾洞點詞卡：say([符號×3, '鵝'])，詞檔仍是本 key",
+      "kind": "cave-card",
+      "level": "cave"
+    },
+    {
+      "key": "椰子",
+      "tts_text": "椰子",
+      "used_as": "水簾洞點詞卡：say([符號×3, '椰子'])，詞檔仍是本 key",
+      "kind": "cave-card",
+      "level": "cave"
+    },
+    {
+      "key": "愛心",
+      "tts_text": "愛心",
+      "used_as": "水簾洞點詞卡：say([符號×3, '愛心'])，詞檔仍是本 key",
+      "kind": "cave-card",
+      "level": "cave"
+    },
+    {
+      "key": "杯子",
+      "tts_text": "杯子",
+      "used_as": "水簾洞點詞卡：say([符號×3, '杯子'])，詞檔仍是本 key",
+      "kind": "cave-card",
+      "level": "cave"
+    },
+    {
+      "key": "桃子",
+      "tts_text": "桃子",
+      "used_as": "水簾洞點詞卡：say([符號×3, '桃子'])，詞檔仍是本 key",
+      "kind": "cave-card",
+      "level": "cave"
+    },
+    {
+      "key": "玩偶",
+      "tts_text": "玩偶",
+      "used_as": "水簾洞點詞卡：say([符號×3, '玩偶'])，詞檔仍是本 key",
+      "kind": "cave-card",
+      "level": "cave"
+    },
+    {
+      "key": "安全帽",
+      "tts_text": "安全帽",
+      "used_as": "水簾洞點詞卡：say([符號×3, '安全帽'])，詞檔仍是本 key",
+      "kind": "cave-card",
+      "level": "cave"
+    },
+    {
+      "key": "糖果",
+      "tts_text": "糖果",
+      "used_as": "水簾洞點詞卡：say([符號×3, '糖果'])，詞檔仍是本 key",
+      "kind": "cave-card",
+      "level": "cave"
+    },
+    {
+      "key": "燈",
+      "tts_text": "燈",
+      "used_as": "水簾洞點詞卡：say([符號×3, '燈'])，詞檔仍是本 key",
+      "kind": "cave-card",
+      "level": "cave"
+    },
+    {
+      "key": "耳朵",
+      "tts_text": "耳朵",
+      "used_as": "水簾洞點詞卡：say([符號×3, '耳朵'])，詞檔仍是本 key",
+      "kind": "cave-card",
+      "level": "cave"
+    },
+    {
+      "key": "ㄉ",
+      "tts_text": "ㄉ",
+      "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
+      "kind": "symbol",
+      "level": "cave"
+    },
+    {
+      "key": "ㄊ",
+      "tts_text": "ㄊ",
+      "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
+      "kind": "symbol",
+      "level": "cave"
+    },
+    {
+      "key": "ㄋ",
+      "tts_text": "ㄋ",
+      "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
+      "kind": "symbol",
+      "level": "cave"
+    },
+    {
+      "key": "ㄌ",
+      "tts_text": "ㄌ",
+      "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
+      "kind": "symbol",
+      "level": "cave"
+    },
+    {
+      "key": "ㄍ",
+      "tts_text": "ㄍ",
+      "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
+      "kind": "symbol",
+      "level": "cave"
+    },
+    {
+      "key": "ㄎ",
+      "tts_text": "ㄎ",
+      "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
+      "kind": "symbol",
+      "level": "cave"
+    },
+    {
+      "key": "ㄏ",
+      "tts_text": "ㄏ",
+      "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
+      "kind": "symbol",
+      "level": "cave"
+    },
+    {
+      "key": "ㄐ",
+      "tts_text": "ㄐ",
+      "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
+      "kind": "symbol",
+      "level": "cave"
+    },
+    {
+      "key": "ㄑ",
+      "tts_text": "ㄑ",
+      "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
+      "kind": "symbol",
+      "level": "cave"
+    },
+    {
+      "key": "ㄒ",
+      "tts_text": "ㄒ",
+      "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
+      "kind": "symbol",
+      "level": "cave"
+    },
+    {
+      "key": "ㄓ",
+      "tts_text": "ㄓ",
+      "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
+      "kind": "symbol",
+      "level": "cave"
+    },
+    {
+      "key": "ㄔ",
+      "tts_text": "ㄔ",
+      "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
+      "kind": "symbol",
+      "level": "cave"
+    },
+    {
+      "key": "ㄕ",
+      "tts_text": "ㄕ",
+      "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
+      "kind": "symbol",
+      "level": "cave"
+    },
+    {
+      "key": "ㄖ",
+      "tts_text": "ㄖ",
+      "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
+      "kind": "symbol",
+      "level": "cave"
+    },
+    {
+      "key": "ㄗ",
+      "tts_text": "ㄗ",
+      "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
+      "kind": "symbol",
+      "level": "cave"
+    },
+    {
+      "key": "ㄘ",
+      "tts_text": "ㄘ",
+      "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
+      "kind": "symbol",
+      "level": "cave"
+    },
+    {
+      "key": "ㄙ",
+      "tts_text": "ㄙ",
+      "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
+      "kind": "symbol",
+      "level": "cave"
+    },
+    {
+      "key": "ㄩ",
+      "tts_text": "ㄩ",
+      "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
+      "kind": "symbol",
+      "level": "cave"
+    },
+    {
+      "key": "ㄜ",
+      "tts_text": "ㄜ",
+      "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
+      "kind": "symbol",
+      "level": "cave"
+    },
+    {
+      "key": "ㄝ",
+      "tts_text": "ㄝ",
+      "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
+      "kind": "symbol",
+      "level": "cave"
+    },
+    {
+      "key": "ㄞ",
+      "tts_text": "ㄞ",
+      "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
+      "kind": "symbol",
+      "level": "cave"
+    },
+    {
+      "key": "ㄟ",
+      "tts_text": "ㄟ",
+      "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
+      "kind": "symbol",
+      "level": "cave"
+    },
+    {
+      "key": "ㄠ",
+      "tts_text": "ㄠ",
+      "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
+      "kind": "symbol",
+      "level": "cave"
+    },
+    {
+      "key": "ㄡ",
+      "tts_text": "ㄡ",
+      "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
+      "kind": "symbol",
+      "level": "cave"
+    },
+    {
+      "key": "ㄢ",
+      "tts_text": "ㄢ",
+      "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
+      "kind": "symbol",
+      "level": "cave"
+    },
+    {
+      "key": "ㄣ",
+      "tts_text": "ㄣ",
+      "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
+      "kind": "symbol",
+      "level": "cave"
+    },
+    {
+      "key": "ㄤ",
+      "tts_text": "ㄤ",
+      "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
+      "kind": "symbol",
+      "level": "cave"
+    },
+    {
+      "key": "ㄥ",
+      "tts_text": "ㄥ",
+      "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
+      "kind": "symbol",
+      "level": "cave"
+    },
+    {
+      "key": "ㄦ",
+      "tts_text": "ㄦ",
+      "used_as": "水簾洞點注音；播的是教育部錄音（國語注音符號手冊-開放部件 CC BY 4.0），不是 AI",
+      "kind": "symbol",
+      "level": "cave"
+    },
+    {
+      "key": "蘑菇",
+      "tts_text": "蘑菇",
+      "used_as": "水簾洞點詞卡：say([符號×3, '蘑菇'])，詞檔仍是本 key",
+      "kind": "cave-card",
+      "level": "cave"
+    },
+    {
+      "key": "這一關，你陪唐僧去救悟空。",
+      "tts_text": "這一關，你陪唐僧去救悟空。",
+      "used_as": "開場旁白：點進第 2 關、關卡選單出現時先念（排在選單台詞前）",
+      "kind": "dialogue",
+      "level": 2,
+      "voice": "Yui eleven_multilingual_v2 (pron-check PASS, c1, v1.4.16)"
+    },
+    {
+      "key": "師父好棒！",
+      "tts_text": "師父好棒！",
+      "used_as": "爬山第 2 格答對",
+      "kind": "dialogue",
+      "level": 2,
+      "voice": "Yui eleven_multilingual_v2 (pron-check PASS, c1, v1.4.16)"
+    },
+    {
+      "key": "哎呀，你爬好快！",
+      "tts_text": "哎呀，你爬好快！",
+      "used_as": "爬山第 4 格答對",
+      "kind": "dialogue",
+      "level": 2,
+      "voice": "Yui eleven_multilingual_v2 c4（pron-check PASS 勉強：爬 聽成 pa4，建議聽，v1.4.18）"
+    },
+    {
+      "key": "我看到符咒了！",
+      "tts_text": "我看到符咒了！",
+      "used_as": "爬山第 6 格答對",
+      "kind": "dialogue",
+      "level": 2,
+      "voice": "Yui eleven_multilingual_v2 c5（pron-check PASS 勉強：咒 聽成 zhou1，建議聽，v1.4.18）"
+    },
+    {
+      "key": "到山頂了！",
+      "tts_text": "到山頂了！",
+      "used_as": "爬山第 8 格（到頂）答對",
+      "kind": "dialogue",
+      "level": 2,
+      "voice": "Yui eleven_multilingual_v2 (pron-check PASS, c1, v1.4.17)"
+    },
+    {
+      "key": "這一關，你和悟空一起過河。",
+      "tts_text": "這一關，你和悟空一起過河。",
+      "used_as": "第3關：開場旁白",
+      "kind": "sentence",
+      "level": 3,
+      "voice": "Yui eleven_multilingual_v2 (pron-check PASS, v1.4.14)"
+    },
+    {
+      "key": "你看，小龍在做什麼呀？",
+      "tts_text": "你看，小龍在做什麼呀？",
+      "used_as": "第3關：教學1",
+      "kind": "sentence",
+      "level": 3,
+      "voice": "Yui eleven_multilingual_v2 (pron-check PASS, v1.4.14)"
+    },
+    {
+      "key": "小龍愛玩水，大象和老虎來看。",
+      "tts_text": "小龍愛玩水，大象和老虎來看。",
+      "used_as": "第3關：教學1/2 句子",
+      "kind": "sentence",
+      "level": 3,
+      "voice": "Yui eleven_multilingual_v2 (pron-check PASS, v1.4.14)"
+    },
+    {
+      "key": "小龍",
+      "tts_text": "小龍",
+      "used_as": "第3關：教學1點圖卡",
+      "kind": "sentence",
+      "level": 3,
+      "voice": "Yui eleven_multilingual_v2 (pron-check PASS, v1.4.14)"
+    },
+    {
+      "key": "找一找，大象在哪裡？",
+      "tts_text": "找一找，大象在哪裡？",
+      "used_as": "第3關：教學3",
+      "kind": "sentence",
+      "level": 3,
+      "voice": "Yui eleven_multilingual_v2 (pron-check PASS, v1.4.15)"
+    },
+    {
+      "key": "老虎在哪裡？",
+      "tts_text": "老虎在哪裡？",
+      "used_as": "第3關：教學3",
+      "kind": "sentence",
+      "level": 3,
+      "voice": "Yui eleven_multilingual_v2 (pron-check PASS, v1.4.15)"
+    },
+    {
+      "key": "大象的大",
+      "tts_text": "大象的大",
+      "used_as": "第3關：教學4",
+      "kind": "sentence",
+      "level": 3,
+      "voice": "Yui eleven_multilingual_v2 (pron-check PASS, v1.4.15)"
+    },
+    {
+      "key": "老虎的老",
+      "tts_text": "老虎的老",
+      "used_as": "第3關：教學4",
+      "kind": "sentence",
+      "level": 3,
+      "voice": "Yui eleven_multilingual_v2 (pron-check PASS, v1.4.15)"
+    },
+    {
+      "key": "哪一個是大象的",
+      "tts_text": "哪一個是大象的",
+      "used_as": "第3關：教學6/對戰；後接 ㄉ",
+      "kind": "sentence",
+      "level": 3,
+      "voice": "Yui eleven_multilingual_v2 (pron-check PASS, v1.4.15)"
+    },
+    {
+      "key": "哪一個是老虎的",
+      "tts_text": "哪一個是老虎的",
+      "used_as": "第3關：對戰 T5；後接 ㄌ",
+      "kind": "sentence",
+      "level": 3,
+      "voice": "Yui eleven_multilingual_v2 (pron-check PASS, v1.4.15)"
+    },
+    {
+      "key": "大",
+      "tts_text": "大",
+      "used_as": "第3關：拼音 ㄉㄚ",
+      "kind": "sentence",
+      "level": 3,
+      "no_mp3": true,
+      "note": "v1.4.18 已有 6 個以上候選仍 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "兔",
+      "tts_text": "兔",
+      "used_as": "第3關：拼音 ㄊㄨ",
+      "kind": "sentence",
+      "level": 3,
+      "no_mp3": true,
+      "note": "v1.4.18 已有 6 個以上候選仍 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "梨",
+      "tts_text": "梨",
+      "used_as": "第3關：拼音 ㄌㄧ",
+      "kind": "sentence",
+      "level": 3,
+      "no_mp3": true,
+      "note": "v1.4.18 已有 6 個以上候選仍 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "拿",
+      "tts_text": "拿",
+      "used_as": "第3關：拼音 ㄋㄚ",
+      "kind": "sentence",
+      "level": 3,
+      "no_mp3": true,
+      "note": "v1.4.18 已有 6 個以上候選仍 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "泥",
+      "tts_text": "泥",
+      "used_as": "第3關：拼音 ㄋㄧ",
+      "kind": "sentence",
+      "level": 3,
+      "no_mp3": true,
+      "note": "v1.4.18 已有 6 個以上候選仍 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "路",
+      "tts_text": "路",
+      "used_as": "第3關：拼音 ㄌㄨ",
+      "kind": "sentence",
+      "level": 3,
+      "voice": "Yui eleven_multilingual_v2 (pron-check PASS, v1.4.15)"
+    },
+    {
+      "key": "ㄉㄉㄉ，大象鼻子長",
+      "tts_text": "ㄉㄉㄉ，大象鼻子長",
+      "used_as": "第3關：兒歌",
+      "kind": "sentence",
+      "level": 3,
+      "voice": "Yui eleven_multilingual_v2 文本 c5 ＋ 教育部ㄉ×3 拼接（pron-check PASS 勉強，建議聽，v1.4.18）"
+    },
+    {
+      "key": "ㄊㄊㄊ，兔子跳跳跳",
+      "tts_text": "ㄊㄊㄊ，兔子跳跳跳",
+      "used_as": "第3關：兒歌",
+      "kind": "sentence",
+      "level": 3,
+      "voice": "Yui eleven_multilingual_v2 (pron-check PASS, v1.4.15)；教育部單音×3＋Yui 文本拼接"
+    },
+    {
+      "key": "ㄋㄋㄋ，牛奶白又白",
+      "tts_text": "ㄋㄋㄋ，牛奶白又白",
+      "used_as": "第3關：兒歌",
+      "kind": "sentence",
+      "level": 3,
+      "voice": "Yui eleven_multilingual_v2 文本 c5 ＋ 教育部ㄋ×3 拼接（pron-check PASS，v1.4.18）"
+    },
+    {
+      "key": "ㄌㄌㄌ，老虎吼吼吼",
+      "tts_text": "ㄌㄌㄌ，老虎吼吼吼",
+      "used_as": "第3關：兒歌",
+      "kind": "sentence",
+      "level": 3,
+      "no_mp3": true,
+      "note": "v1.4.18 已有 6 個以上候選仍 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "嘻嘻，我是鷹愁澗的水水！想過河？先陪我玩注音遊戲！",
+      "tts_text": "嘻嘻，我是鷹愁澗的水水！想過河？先陪我玩注音遊戲！",
+      "used_as": "第3關：對戰開場",
+      "kind": "sentence",
+      "level": 3,
+      "no_mp3": true,
+      "note": "v1.4.18 已有 6 個以上候選仍 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "踩荷葉，跳過去！",
+      "tts_text": "踩荷葉，跳過去！",
+      "used_as": "第3關：過河第2格",
+      "kind": "sentence",
+      "level": 3,
+      "no_mp3": true,
+      "note": "v1.4.18 已有 6 個以上候選仍 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "嘻，我的水花好玩吧！",
+      "tts_text": "嘻，我的水花好玩吧！",
+      "used_as": "第3關：過河第4格",
+      "kind": "sentence",
+      "level": 3,
+      "no_mp3": true,
+      "note": "v1.4.18 已有 6 個以上候選仍 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "快到小島了！",
+      "tts_text": "快到小島了！",
+      "used_as": "第3關：過河第6格",
+      "kind": "sentence",
+      "level": 3,
+      "no_mp3": true,
+      "note": "v1.4.18 已有 6 個以上候選仍 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "到小島了！",
+      "tts_text": "到小島了！",
+      "used_as": "第3關：過河第8格",
+      "kind": "sentence",
+      "level": 3,
+      "no_mp3": true,
+      "note": "v1.4.18 已有 6 個以上候選仍 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "哇，好多個悟空！水花都停了！好啦好啦，我認輸了！",
+      "tts_text": "哇，好多個悟空！水花都停了！好啦好啦，我認輸了！",
+      "used_as": "第3關：結局",
+      "kind": "sentence",
+      "level": 3,
+      "voice": "Yui eleven_multilingual_v2 (pron-check PASS, v1.4.15)"
+    },
+    {
+      "key": "對不起，我來載你們。",
+      "tts_text": "對不起，我來載你們。",
+      "used_as": "第3關：結局",
+      "kind": "sentence",
+      "level": 3,
+      "voice": "Yui eleven_multilingual_v2 (pron-check PASS, v1.4.15)"
+    },
+    {
+      "key": "白龍馬，謝謝你。",
+      "tts_text": "白龍馬，謝謝你。",
+      "used_as": "第3關：結局",
+      "kind": "sentence",
+      "level": 3,
+      "voice": "Yui eleven_multilingual_v2 (pron-check PASS, v1.4.15)"
+    },
+    {
+      "key": "鷹愁澗過關！",
+      "tts_text": "鷹愁澗過關！",
+      "used_as": "第3關：過關",
+      "kind": "sentence",
+      "level": 3,
+      "voice": "Yui eleven_multilingual_v2 (pron-check PASS, c3, v1.4.16)"
+    },
+    {
+      "key": "阿姨",
+      "tts_text": "阿姨",
+      "used_as": "第2關 ㄚ 例詞（目前遊戲不會念）",
+      "kind": "word",
+      "level": 2,
+      "voice": "Yui eleven_multilingual_v2 (pron-check PASS 勉強, c3, v1.4.17；短音節建議聽)"
+    },
+    {
+      "key": "風箏",
+      "tts_text": "風箏",
+      "used_as": "第2關 ㄈ 例詞（目前遊戲不會念）",
+      "kind": "word",
+      "level": 2,
+      "voice": "Yui eleven_multilingual_v2 (pron-check PASS, c2, v1.4.17)"
+    },
+    {
+      "key": "噢",
+      "tts_text": "噢",
+      "used_as": "第2關 ㄛ 例詞（目前遊戲不會念）",
+      "kind": "word",
+      "level": 2,
+      "no_mp3": true,
+      "note": "v1.4.18 已有 6 個以上候選仍 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "ㄍㄍㄍ，狗狗汪汪汪",
+      "tts_text": "狗狗汪汪汪",
+      "used_as": "第4關（見 design/level4-voice-list.md）",
+      "kind": "song",
+      "level": 4,
+      "no_mp3": true,
+      "note": "v1.4.24：c1＋c2 皆 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "ㄎㄎㄎ，恐龍大聲吼",
+      "tts_text": "恐龍大聲吼",
+      "used_as": "第4關（見 design/level4-voice-list.md）",
+      "kind": "song",
+      "level": 4,
+      "no_mp3": true,
+      "note": "v1.4.24：c1＋c2 皆 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "ㄏㄏㄏ，蝴蝶飛呀飛",
+      "tts_text": "蝴蝶飛呀飛",
+      "used_as": "第4關（見 design/level4-voice-list.md）",
+      "kind": "song",
+      "level": 4,
+      "note": "v1.4.23 接入 c1（pron-check PASS）"
+    },
+    {
+      "key": "ㄐㄐㄐ，雞蛋圓又圓",
+      "tts_text": "雞蛋圓又圓",
+      "used_as": "第4關（見 design/level4-voice-list.md）",
+      "kind": "song",
+      "level": 4,
+      "no_mp3": true,
+      "note": "v1.4.24：c1＋c2 皆 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "你看，呼嚕嚕在做什麼呀？",
+      "tts_text": "你看，呼嚕嚕在做什麼呀？",
+      "used_as": "第4關（見 design/level4-voice-list.md）",
+      "kind": "sentence",
+      "level": 4,
+      "note": "v1.4.23 接入 c1（pron-check PASS）"
+    },
+    {
+      "key": "別跑！",
+      "tts_text": "別跑！",
+      "used_as": "第4關（見 design/level4-voice-list.md）",
+      "kind": "sentence",
+      "level": 4,
+      "no_mp3": true,
+      "note": "v1.4.24：c1＋c2 皆 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "別跑，我們玩注音！",
+      "tts_text": "別跑，我們玩注音！",
+      "used_as": "第4關（見 design/level4-voice-list.md）",
+      "kind": "sentence",
+      "level": 4,
+      "no_mp3": true,
+      "note": "v1.4.24：c1＋c2 皆 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "卡",
+      "tts_text": "卡片的卡",
+      "used_as": "第4關（見 design/level4-voice-list.md）",
+      "kind": "sentence",
+      "level": 4,
+      "note": "v1.4.23 接入 c1（pron-check PASS）"
+    },
+    {
+      "key": "呼",
+      "tts_text": "呼",
+      "used_as": "第4關（見 design/level4-voice-list.md）",
+      "kind": "sentence",
+      "level": 4,
+      "no_mp3": true,
+      "note": "v1.4.24：c1＋c2 皆 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "呼——別吵我睡覺！",
+      "tts_text": "呼～～別吵我睡覺！",
+      "used_as": "第4關（見 design/level4-voice-list.md）",
+      "kind": "sentence",
+      "level": 4,
+      "note": "v1.4.24 接入 c2（pron-check 兩家 ASR 吻合 PASS）"
+    },
+    {
+      "key": "呼嚕嚕",
+      "tts_text": "呼嚕嚕",
+      "used_as": "第4關（見 design/level4-voice-list.md）",
+      "kind": "sentence",
+      "level": 4,
+      "no_mp3": true,
+      "note": "v1.4.24：c1＋c2 皆 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "呼嚕嚕在哪裡？",
+      "tts_text": "呼嚕嚕在哪裡？",
+      "used_as": "第4關（見 design/level4-voice-list.md）",
+      "kind": "sentence",
+      "level": 4,
+      "note": "v1.4.23 接入 c1（pron-check PASS）"
+    },
+    {
+      "key": "呼嚕嚕愛睡覺，狗狗叫他快來看。",
+      "tts_text": "呼嚕嚕愛睡覺，狗狗叫他快來看。",
+      "used_as": "第4關（見 design/level4-voice-list.md）",
+      "kind": "sentence",
+      "level": 4,
+      "note": "v1.4.23 接入 c1（pron-check PASS）"
+    },
+    {
+      "key": "呼嚕嚕的呼",
+      "tts_text": "呼嚕嚕的呼",
+      "used_as": "第4關（見 design/level4-voice-list.md）",
+      "kind": "sentence",
+      "level": 4,
+      "no_mp3": true,
+      "note": "v1.4.24：c1＋c2 皆 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "呼嚕嚕跑不動了！好啦，有包子我就去。",
+      "tts_text": "呼嚕嚕跑不動了！好啦，有包子我就去。",
+      "used_as": "第4關（見 design/level4-voice-list.md）",
+      "kind": "sentence",
+      "level": 4,
+      "note": "v1.4.23 接入 c1（pron-check PASS）"
+    },
+    {
+      "key": "呼嚕嚕，等一下！",
+      "tts_text": "呼嚕嚕，等一下！",
+      "used_as": "第4關（見 design/level4-voice-list.md）",
+      "kind": "sentence",
+      "level": 4,
+      "note": "v1.4.23 接入 c1（pron-check PASS）"
+    },
+    {
+      "key": "哈",
+      "tts_text": "哈",
+      "used_as": "第4關（見 design/level4-voice-list.md）",
+      "kind": "sentence",
+      "level": 4,
+      "no_mp3": true,
+      "note": "v1.4.24：c1＋c2 皆 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "哪一個是狗狗的",
+      "tts_text": "哪一個是狗狗的",
+      "used_as": "第4關（見 design/level4-voice-list.md）",
+      "kind": "sentence",
+      "level": 4,
+      "note": "v1.4.23 接入 c1（pron-check PASS）"
+    },
+    {
+      "key": "哪一個是蝴蝶的",
+      "tts_text": "哪一個是蝴蝶的",
+      "used_as": "第4關（見 design/level4-voice-list.md）",
+      "kind": "sentence",
+      "level": 4,
+      "note": "v1.4.24 接入 c2（pron-check 兩家 ASR 吻合 PASS）"
+    },
+    {
+      "key": "哭",
+      "tts_text": "哭",
+      "used_as": "第4關（見 design/level4-voice-list.md）",
+      "kind": "sentence",
+      "level": 4,
+      "no_mp3": true,
+      "note": "v1.4.24：c1＋c2 皆 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "差一點點！再聽一次，你可以的～",
+      "tts_text": "差一點點！再聽一次，你可以的～",
+      "used_as": "第4關（見 design/level4-voice-list.md）",
+      "kind": "sentence",
+      "level": 4,
+      "note": "v1.4.23 接入 c1（pron-check PASS）"
+    },
+    {
+      "key": "快追上了！",
+      "tts_text": "快追上了！",
+      "used_as": "第4關（見 design/level4-voice-list.md）",
+      "kind": "sentence",
+      "level": 4,
+      "note": "v1.4.23 接入 c1（pron-check PASS）"
+    },
+    {
+      "key": "我是八戒，包子要給我喔。",
+      "tts_text": "我是八戒。包子要給我喔。",
+      "used_as": "第4關（見 design/level4-voice-list.md）",
+      "kind": "sentence",
+      "level": 4,
+      "no_mp3": true,
+      "note": "v1.4.24：c1＋c2 皆 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "我看到他的尾巴了！",
+      "tts_text": "我看到他的尾巴了！",
+      "used_as": "第4關（見 design/level4-voice-list.md）",
+      "kind": "sentence",
+      "level": 4,
+      "note": "v1.4.23 接入 c1（pron-check PASS）"
+    },
+    {
+      "key": "找一找，狗狗在哪裡？",
+      "tts_text": "找一找，狗狗在哪裡？",
+      "used_as": "第4關（見 design/level4-voice-list.md）",
+      "kind": "sentence",
+      "level": 4,
+      "note": "v1.4.24 接入 c2（pron-check 兩家 ASR 吻合 PASS）"
+    },
+    {
+      "key": "橘子",
+      "tts_text": "橘子",
+      "used_as": "第4關（見 design/level4-voice-list.md）",
+      "kind": "sentence",
+      "level": 4,
+      "no_mp3": true,
+      "note": "v1.4.24：c1＋c2 皆 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "火車",
+      "tts_text": "火車",
+      "used_as": "第4關（見 design/level4-voice-list.md）",
+      "kind": "sentence",
+      "level": 4,
+      "note": "v1.4.23 接入 c1（pron-check PASS）"
+    },
+    {
+      "key": "狗狗的狗",
+      "tts_text": "狗狗的狗",
+      "used_as": "第4關（見 design/level4-voice-list.md）",
+      "kind": "sentence",
+      "level": 4,
+      "note": "v1.4.23 接入 c1（pron-check PASS）"
+    },
+    {
+      "key": "菜園",
+      "tts_text": "菜園",
+      "used_as": "第4關（見 design/level4-voice-list.md）",
+      "kind": "sentence",
+      "level": 4,
+      "no_mp3": true,
+      "note": "v1.4.24：c1＋c2 皆 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "褲子",
+      "tts_text": "褲子",
+      "used_as": "第4關（見 design/level4-voice-list.md）",
+      "kind": "sentence",
+      "level": 4,
+      "note": "v1.4.23 接入 c1（pron-check PASS）"
+    },
+    {
+      "key": "追到了！",
+      "tts_text": "追到了！",
+      "used_as": "第4關（見 design/level4-voice-list.md）",
+      "kind": "sentence",
+      "level": 4,
+      "note": "v1.4.23 接入 c1（pron-check PASS）"
+    },
+    {
+      "key": "這一關，你和悟空一起追呼嚕嚕。",
+      "tts_text": "這一關，你和悟空一起追呼嚕嚕。",
+      "used_as": "第4關（見 design/level4-voice-list.md）",
+      "kind": "sentence",
+      "level": 4,
+      "note": "v1.4.23 接入 c1（pron-check PASS）"
+    },
+    {
+      "key": "雞",
+      "tts_text": "雞",
+      "used_as": "第4關（見 design/level4-voice-list.md）",
+      "kind": "sentence",
+      "level": 4,
+      "no_mp3": true,
+      "note": "v1.4.24：c1＋c2 皆 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "高老莊",
+      "tts_text": "高老莊",
+      "used_as": "第4關（見 design/level4-voice-list.md）",
+      "kind": "sentence",
+      "level": 4,
+      "no_mp3": true,
+      "note": "v1.4.24：c1＋c2 皆 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "高老莊過關！",
+      "tts_text": "高老莊過關！",
+      "used_as": "第4關（見 design/level4-voice-list.md）",
+      "kind": "sentence",
+      "level": 4,
+      "note": "v1.4.23 接入 c1（pron-check PASS）"
+    },
+    {
+      "key": "鴿子",
+      "tts_text": "鴿子",
+      "used_as": "第4關（見 design/level4-voice-list.md）",
+      "kind": "sentence",
+      "level": 4,
+      "no_mp3": true,
+      "note": "v1.4.24：c1＋c2 皆 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "點一點發亮的高老莊",
+      "tts_text": "點一點發亮的高老莊",
+      "used_as": "第4關（見 design/level4-voice-list.md）",
+      "kind": "sentence",
+      "level": 4,
+      "note": "v1.4.23 接入 c1（pron-check PASS）"
+    },
+    {
+      "key": "鼓",
+      "tts_text": "鼓",
+      "used_as": "第4關（見 design/level4-voice-list.md）",
+      "kind": "sentence",
+      "level": 4,
+      "no_mp3": true,
+      "note": "v1.4.24：c1＋c2 皆 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    }
+  ]
 }

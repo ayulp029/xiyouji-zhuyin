@@ -109,7 +109,7 @@ Yui、eleven_multilingual_v2；候選原檔 `/tmp/xiyouji-level3/raw/`，後處�
 - 句中注音符號用教育部單音與 AI 文本拼接；每句 3 候選，用 tools/pron-check 的 rank_candidates 挑 PASS。
 - 不要重錄已合格舊檔，不要把 API key 寫進 repo。
 
-## 第 4 關：高老莊（v1.4.23-test：18 句已接入、20 句待 Freddy 聽；詳見 level4-voice-list.md 末段）
+## 第 4 關：高老莊（v1.4.24-test：21 句已接入、17 句待 Freddy 聽（每句 c1＋c2）；詳見 level4-voice-list.md 末段）
 key 都等於遊戲 `say()` 的字串（已對過 data.js／game.js 的 LEVEL4，台詞沒有改）。規則同上：Yui＋eleven_multilingual_v2、一次一句、pron-check PASS 才接入、不重生已合格舊檔。完整對照表見 `design/level4-voice-list.md`。
 
 **不必重錄（既有檔）**：單音 ㄍ ㄎ ㄏ ㄐ（教育部）、狗狗、恐龍、蝴蝶、雞蛋（舊檔）。
