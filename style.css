@@ -477,3 +477,23 @@ body.catch-bg{background-color:#b9dc8a}
 .rv-mon .ct-say.br-whisper{top:-6%}
 .ct-say.on{animation:brWhisper 1.9s ease-out}
 @media (prefers-reduced-motion:reduce){ .cf-fruit,.cf-fruit.wob,.ct-tree.shake{transition:none;animation:none}.cf-throw.on{animation:none;opacity:1}.ct-say.on{animation:none;opacity:1} }
+
+/* ===== 第 7 關：拆裝扮（.climb.river.dress；變變站中央，裝扮用 emoji／CSS 占位；座標 % 相對 .climb）===== */
+body.dress-bg{background-color:#cfe0c8}
+.dress .rv-mon.ds-mon{left:50%;top:42%;transform:translate(-50%,-50%) scale(1.15);z-index:2;transition:none}
+.dress .mon{--mon-h:clamp(110px,21vh,165px)}
+.ds-item{position:absolute;transform:translate(-50%,-50%);line-height:1;z-index:4;pointer-events:none;transition:top .8s cubic-bezier(.5,0,1,.8),opacity .8s .1s,transform .8s}
+.ds-item.off{top:88%!important;opacity:0;transform:translate(-50%,-50%) rotate(40deg)}
+.ds-item.wob{animation:dsWob .8s}
+@keyframes dsWob{20%{transform:translate(-50%,-50%) rotate(-14deg)}50%{transform:translate(-50%,-50%) rotate(14deg)}80%{transform:translate(-50%,-50%) rotate(-6deg)}}
+.ds-beard{width:22%;height:11%;background:#9aa0a6;border:4px solid #3b2a1d;border-radius:20% 20% 60% 60%/10% 10% 90% 90%}
+.dress .ds-poke{left:28%;top:52%;width:5%;border-radius:10px;aspect-ratio:3/1;background:#f2c14e}
+.dress .ds-poke.on{animation:dsPoke .6s ease-in}
+@keyframes dsPoke{0%{opacity:1;left:28%;top:52%}70%{opacity:1;left:44%;top:48%}100%{opacity:0;left:46%;top:48%}}
+.bian-roll{animation:bianRoll 2.4s ease-in-out infinite}
+@keyframes bianRoll{0%,100%{transform:translateX(-50%) rotate(-8deg)}50%{transform:translateX(-30%) rotate(8deg)}}
+.ds-hat{position:absolute;left:62%;bottom:78%;font-size:2.6rem;line-height:1;font-style:normal}
+@media (prefers-reduced-motion:reduce){ .ds-item,.ds-item.wob,.bian-roll{transition:none;animation:none}.dress .ds-poke.on{animation:none;opacity:1} }
+.dress .rv-wk.ct-wk{left:16%;top:76%;transition:none}
+.dress .ct-say.br-whisper{left:50%;top:-30%}
+.dress .rv-mon .ct-say.br-whisper{top:-6%}

@@ -54,7 +54,8 @@ const MON_IN_CAVE={ stone:{name:'石頭頭', lv:1, face:()=>IMG.monster.tame, po
   water:{name:'水水', lv:3, face:()=>IMG.water.tame, pool:()=>LEVEL3.syms},
   pig:{name:'八戒', lv:4, face:()=>IMG.bajie, pool:()=>LEVEL4.syms},
   sand:{name:'沙悟淨', lv:5, face:()=>IMG.wujing, pool:()=>LEVEL5.syms},
-  ginseng:{name:'參參', lv:6, face:()=>IMG.sansan.tame, pool:()=>LEVEL6.syms} }; // 呼嚕嚕＝八戒本人，洞裡用八戒小圖
+  ginseng:{name:'參參', lv:6, face:()=>IMG.sansan.tame, pool:()=>LEVEL6.syms},
+  bian:{name:'變變', lv:7, face:()=>IMG.bian.tame, pool:()=>LEVEL7.syms} }; // 呼嚕嚕＝八戒本人，洞裡用八戒小圖
 function caveScreen(){
   stopAll(); setBg(IMG.bg);
   const cs=caveState(), n=Object.keys(cs.heard).length, fr=friendsN(n), all=n>=CARDS.length, staff=hasStaff();

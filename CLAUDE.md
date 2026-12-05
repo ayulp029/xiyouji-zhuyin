@@ -1,6 +1,6 @@
 # 西遊記注音大冒險
 
-給 5 歲、沒學過注音的孩子在 iPad Safari 用手指玩的注音遊戲。目前有第 1 關（花果山，ㄧㄨㄅㄇ）、第 2 關（五指山，ㄚㄛㄆㄈ，複習ㄅㄇㄨ，妖怪岩岩）、第 3 關（鷹愁澗，ㄉㄊㄋㄌ，妖怪水水）第 4 關（高老莊，ㄍㄎㄏㄐ，妖怪呼嚕嚕＝八戒）與第 5 關（流沙河，ㄑㄒㄓㄔ，妖怪沙沙→沙悟淨）與第 6 關（五莊觀，ㄕㄖㄗㄘ，妖怪參參→水簾洞）。孩子不太會讀字，重要的話一定要唸出來。企劃：/workspace/zhuyin-game/design/plan-v3.md
+給 5 歲、沒學過注音的孩子在 iPad Safari 用手指玩的注音遊戲。目前有第 1 關（花果山，ㄧㄨㄅㄇ）、第 2 關（五指山，ㄚㄛㄆㄈ，複習ㄅㄇㄨ，妖怪岩岩）、第 3 關（鷹愁澗，ㄉㄊㄋㄌ，妖怪水水）第 4 關（高老莊，ㄍㄎㄏㄐ，妖怪呼嚕嚕＝八戒）與第 5 關（流沙河，ㄑㄒㄓㄔ，妖怪沙沙→沙悟淨）與第 6 關（五莊觀，ㄕㄖㄗㄘ，妖怪參參→水簾洞）與第 7 關（白虎嶺，ㄙㄩㄜㄝ，妖怪變變→水簾洞）。孩子不太會讀字，重要的話一定要唸出來。企劃：/workspace/zhuyin-game/design/plan-v3.md
 
 ## 檔案地圖
 - `index.html`：進入點，`data-version`、`app-version`、所有 `?v=` 要一起改（避免 iPad 快取）；音檔 URL 也要帶同樣的 `?v=`（由 `audio.js` 的 `audioUrl` 自動讀 `data-version` 加上）
@@ -97,3 +97,9 @@
 - 測試：`SHOT_DIR=… node tests/e2e-level6.mjs`；`e2e-level5.mjs` 末段改為第 6 站解鎖。
 
 - **v1.4.28-test**：第 6 關 6 句 Yui c1 雙 ASR PASS 已接入（五莊觀、點一點發亮的五莊觀、草莓在哪裡？、哪一個是嘴巴的、穩穩的，接到了！、來抓我呀！），其餘 32 句在 review.html（r170 起）待 Freddy 聽。非角色官方圖 23 張已接入（角色圖仍占位）；`.climb.catch` 以 `background-position:50% 52.5%` 對齊官方對戰背景（樹在草地、地毯在石板）；拼音「雜」emoji 改 📦。
+
+## 第 7 關：白虎嶺（v1.4.29-test，已在測試站可玩）
+- `LEVEL7`（data.js）：句子「變變愛變裝，雨傘和椰子來看。」；例詞 ㄙ傘/絲瓜 ㄩ雨傘/魚 ㄜ鵝/蛾 ㄝ椰子/葉子；比一比 ㄜ vs ㄝ（只用聽）；拼音 蘇撒哥河女樂；開場旁白「這一關，你和悟空一起認出變變。」。企劃 `design/level7-plan.md`。
+- 拆裝扮：`L.river.kind==='dress'`（`dressHTML`/`dressDrop`/`dressPoke`，沿用過河骨架）。變變身上 8 件裝扮（`.ds-item`，emoji＋CSS 鬍子），答對掉一件（`.off`）；答錯變變說「嘻，你認不出來！」、當前這件抖（`.wob`），已掉的不穿回。故事的「後 3 題」＝實作 8 題＋棒戳 2 題＋念經（共 11 題），與第 5／6 關相同。`#rwk[data-pos]`＝已掉件數。
+- 結局 `bianEnding()`（phase `bian`）：「好啦，我不騙人了。」→ 印章＋「小花帽」貼紙；變變進水簾洞（`MON_IN_CAVE.bian`），地圖隊伍不新增人。
+- 語音全是瀏覽器語音（`design/level7-voice-list.md`）；美術全是占位（`tools-l7/make_placeholders.py`），缺圖見 `design/level7-art-todo.md`。測試：`SHOT_DIR=… node tests/e2e-level7.mjs`；`e2e-level6.mjs` 末段改為第 7 站解鎖。
