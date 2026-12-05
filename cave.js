@@ -27,11 +27,11 @@ function mapExtras(){
   const staff=hasStaff(), monk=hasMonk(); let party='';
   if(staff){
     const cleared=LEVELS.filter(lv=>levelState(lv.id).cleared).length, p=Math.min(cleared, STATIONS.length-1);
-    const [x,y]=MAP_POS[p], prev=MAP_POS[Math.max(0,p-1)], dir=prev[0]>x?1:-1, cl=v=>Math.max(9,Math.min(91,v));
+    const [,y]=MAP_POS[p], by=Math.max(32,Math.min(97,y+7)); // 隊伍站在地圖左邊的草地（地圖外），縱向排隊，不蓋住任何站點圖示
     party=`<div class="party" id="party">`+
-      (monk?`<div class="pm tang${hasHorse()?' horse':''}" style="left:${cl(x+dir*35)}%;top:${y+7}%"><img src="${hasHorse()?MAPIMG.tangBaima:MAPIMG.tangFollow}" data-fb="${IMG.tangseng.rest}" alt="${hasHorse()?'唐僧騎白龍馬':'唐僧'}" draggable="false"></div>`:'')+
-      (monk&&hasBajie()?`<div class="pm bajie" style="left:${cl(x+dir*51)}%;top:${y+7}%"><img src="${MAPIMG.bajie}" alt="八戒" draggable="false"></div>`:'')+
-      `<div class="pm wk-m gwk" style="left:${cl(x+dir*19)}%;top:${y+7}%"><img src="${MAPIMG.wukongStaff}" data-fb="${IMG.wukong.stand}" alt="悟空拿金箍棒" draggable="false">${gearHTML()}</div></div>`;
+      `<div class="pm wk-m gwk" style="left:-9%;top:${by}%"><img src="${MAPIMG.wukongStaff}" data-fb="${IMG.wukong.stand}" alt="悟空拿金箍棒" draggable="false">${gearHTML()}</div>`+
+      (monk?`<div class="pm tang${hasHorse()?' horse':''}" style="left:-9%;top:${by-10}%"><img src="${hasHorse()?MAPIMG.tangBaima:MAPIMG.tangFollow}" data-fb="${IMG.tangseng.rest}" alt="${hasHorse()?'唐僧騎白龍馬':'唐僧'}" draggable="false"></div>`:'')+
+      (monk&&hasBajie()?`<div class="pm bajie" style="left:-9%;top:${by-20}%"><img src="${MAPIMG.bajie}" alt="八戒" draggable="false"></div>`:'')+`</div>`;
   }
   return party;
 }

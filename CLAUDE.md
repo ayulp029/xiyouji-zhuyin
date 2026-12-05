@@ -77,3 +77,5 @@
 - 結局 `bajieEnding()`（phase `bajie`）：認輸「好啦，有包子我就去。」→ 八戒（bajie.png）走進來「我是八戒，包子要給我喔。」→ 印章＋貼紙「菜園小蘿蔔」。地圖隊伍過關後多 `.pm.bajie`；水簾洞以八戒小圖代替（`MON_IN_CAVE.pig`），不另搬呼嚕嚕。
 - **語音暫為瀏覽器語音**（本關沒有新 mp3，清單 `design/level4-voice-list.md`）。**缺圖**（例詞 8、拼音 6 為占位，`tools-l4/make_placeholders.py` 產生）見 `design/level4-art-todo.md`。官方圖（八戒、呼嚕嚕 4 表情、背景、記憶圖、印章貼紙、地圖站圖、蘿蔔、大包子）已接入 img/。
 - 測試：`SHOT_DIR=… node tests/e2e-level4.mjs`（`level4-flow.png` 是追趕中截圖）。`e2e-level3.mjs` 末段改為第 4 站解鎖。
+
+- **v1.4.22-test 地圖隊伍**：`cave.js mapExtras` 改成隊伍（悟空／唐僧／八戒縱向排隊）站在地圖左邊草地（left:-9%，`.party .pm` 高 10%），不再蓋住站點圖示；e2e 用 `.pm` 數量檢查不受影響。第 4 關語音清單在 `design/voice-todo.md`「第 4 關」。blend-泥／拿已確認為 17:20 新版。
