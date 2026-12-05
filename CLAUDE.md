@@ -80,10 +80,11 @@
 
 - **v1.4.22-test 地圖隊伍**：`cave.js mapExtras` 改成隊伍（悟空／唐僧／八戒縱向排隊）站在地圖左邊草地（left:-9%，`.party .pm` 高 10%），不再蓋住站點圖示；e2e 用 `.pm` 數量檢查不受影響。第 4 關語音清單在 `design/voice-todo.md`「第 4 關」。blend-泥／拿已確認為 17:20 新版。
 
-## 第 5 關：流沙河（v1.4.25-test，已在測試站可玩）
+## 第 5 關：流沙河（v1.4.26-test，已在測試站可玩）
 - `LEVEL5`（data.js）：句子「沙沙愛堆沙堡，氣球和西瓜來看。」；例詞 ㄑ氣球/企鵝 ㄒ西瓜/香蕉 ㄓ蜘蛛/竹子 ㄔ車子/翅膀；比一比 ㄓ vs ㄔ（只用聽）；拼音 七西竹茶出（教學前 3 個）；開場旁白「這一關，你和悟空一起搭橋。」。企劃 `design/level5-plan.md`。
 - 搭橋：`L.river.kind==='bridge'`（沿用第 3 關過河骨架，`bridgeHTML`/`riverHop`/`sandShrink`）。8 塊 CSS 木板（`.br-plank`，答對 `.on`、答錯當前木板 `.wob` 不掉、沙沙泡泡「慢慢來。」`#spray`）；唐僧騎白龍馬＋悟空 `#rwk[data-pos]`（0 岸、1–8 木板、9 對岸）；對岸 2 題＋念經，`#sandmound[data-cover]` 3→1→0 縮小。
 - 結局 `sandEnding()`（phase `sand`）：認輸「好吧，我跟你們走。」→ 沙沙變沙悟淨「師父，我來幫忙挑東西。」→ 印章＋「小沙堡」貼紙；地圖隊伍多 `.pm.wujing`（五人到齊）；水簾洞 `MON_IN_CAVE.sand`。
-- **語音暫全為瀏覽器語音**（沒有 mp3）；`audio.js` 的 `TTS_ALT` 只改 TTS 念法（「挑」前加逗號），清單 `design/level5-voice-list.md`。
-- **美術全是占位**（`tools-l5/make_placeholders.py` 產生，同名覆蓋即可），缺圖見 `design/level5-art-todo.md`。**`img/incoming/level5/style-samples/` 只是風格樣張，未接入**。
+- **v1.4.26 語音**：Yui c1 37 句經 pron-check，兩家 ASR 都乾淨的 11 句已接入（你看，沙沙在做什麼呀？／接上一塊了！／走過去！／快到對岸了！／到對岸了！／慢慢來。／好吧，我跟你們走。／流沙河過關！／西瓜在哪裡？／哪一個是氣球的／香蕉〔已裁〕）；其餘 26 句（含兒歌、單字、挑東西）在 review.html（r135 起）待 Freddy 聽，仍退回瀏覽器語音。**非角色官方圖 22 張已接入**（背景、記憶圖、例詞、拼音、印章貼紙、站圖）；角色圖（沙沙、沙悟淨）仍占位。
+- 以下為 v1.4.25 原狀（其中語音／美術敘述以上一條為準）：語音暫全為瀏覽器語音；`audio.js` 的 `TTS_ALT` 只改 TTS 念法（「挑」前加逗號），清單 `design/level5-voice-list.md`。
+- **角色圖與其餘仍是占位**（`tools-l5/make_placeholders.py` 產生，同名覆蓋即可），缺圖見 `design/level5-art-todo.md`。**`img/incoming/level5/style-samples/` 只是風格樣張，未接入**。
 - 測試：`SHOT_DIR=… node tests/e2e-level5.mjs`（`level5-flow.png` 搭橋中）。

@@ -1639,6 +1639,328 @@
       "level": 4,
       "no_mp3": true,
       "note": "v1.4.24：c1＋c2 皆 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "師父，我來幫忙挑東西。",
+      "tts_text": "師父，我來幫忙挑東西。",
+      "used_as": "第5關（見 design/level5-voice-list.md）",
+      "kind": "sentence",
+      "level": 5,
+      "no_mp3": true,
+      "note": "v1.4.26：c1 未達明確 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "流沙河",
+      "tts_text": "流沙河",
+      "used_as": "第5關（見 design/level5-voice-list.md）",
+      "kind": "sentence",
+      "level": 5,
+      "no_mp3": true,
+      "note": "v1.4.26：c1 未達明確 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "點一點發亮的流沙河",
+      "tts_text": "點一點發亮的流沙河",
+      "used_as": "第5關（見 design/level5-voice-list.md）",
+      "kind": "sentence",
+      "level": 5,
+      "no_mp3": true,
+      "note": "v1.4.26：c1 未達明確 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "這一關，你和悟空一起搭橋。",
+      "tts_text": "這一關，你和悟空一起搭橋。",
+      "used_as": "第5關（見 design/level5-voice-list.md）",
+      "kind": "sentence",
+      "level": 5,
+      "no_mp3": true,
+      "note": "v1.4.26：c1 未達明確 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "你看，沙沙在做什麼呀？",
+      "tts_text": "你看，沙沙在做什麼呀？",
+      "used_as": "第5關（見 design/level5-voice-list.md）",
+      "kind": "sentence",
+      "level": 5,
+      "note": "v1.4.26：Yui c1，pron-check 兩家 ASR PASS"
+    },
+    {
+      "key": "沙沙愛堆沙堡，氣球和西瓜來看。",
+      "tts_text": "沙沙愛堆沙堡，氣球和西瓜來看。",
+      "used_as": "第5關（見 design/level5-voice-list.md）",
+      "kind": "sentence",
+      "level": 5,
+      "no_mp3": true,
+      "note": "v1.4.26：c1 未達明確 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "你們別弄壞我的沙堡。",
+      "tts_text": "你們別弄壞我的沙堡。",
+      "used_as": "第5關（見 design/level5-voice-list.md）",
+      "kind": "sentence",
+      "level": 5,
+      "no_mp3": true,
+      "note": "v1.4.26：c1 未達明確 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "我們來搭橋！",
+      "tts_text": "我們來搭橋！",
+      "used_as": "第5關（見 design/level5-voice-list.md）",
+      "kind": "sentence",
+      "level": 5,
+      "no_mp3": true,
+      "note": "v1.4.26：c1 未達明確 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "接上一塊了！",
+      "tts_text": "接上一塊了！",
+      "used_as": "第5關（見 design/level5-voice-list.md）",
+      "kind": "sentence",
+      "level": 5,
+      "note": "v1.4.26：Yui c1，pron-check 兩家 ASR PASS"
+    },
+    {
+      "key": "走過去！",
+      "tts_text": "走過去！",
+      "used_as": "第5關（見 design/level5-voice-list.md）",
+      "kind": "sentence",
+      "level": 5,
+      "note": "v1.4.26：Yui c1，pron-check 兩家 ASR PASS"
+    },
+    {
+      "key": "快到對岸了！",
+      "tts_text": "快到對岸了！",
+      "used_as": "第5關（見 design/level5-voice-list.md）",
+      "kind": "sentence",
+      "level": 5,
+      "note": "v1.4.26：Yui c1，pron-check 兩家 ASR PASS"
+    },
+    {
+      "key": "到對岸了！",
+      "tts_text": "到對岸了！",
+      "used_as": "第5關（見 design/level5-voice-list.md）",
+      "kind": "sentence",
+      "level": 5,
+      "note": "v1.4.26：Yui c1，pron-check 兩家 ASR PASS"
+    },
+    {
+      "key": "慢慢來。",
+      "tts_text": "慢慢來。",
+      "used_as": "第5關（見 design/level5-voice-list.md）",
+      "kind": "sentence",
+      "level": 5,
+      "note": "v1.4.26：Yui c1，pron-check 兩家 ASR PASS"
+    },
+    {
+      "key": "好吧，我跟你們走。",
+      "tts_text": "好吧，我跟你們走。",
+      "used_as": "第5關（見 design/level5-voice-list.md）",
+      "kind": "sentence",
+      "level": 5,
+      "note": "v1.4.26：Yui c1，pron-check 兩家 ASR PASS"
+    },
+    {
+      "key": "流沙河過關！",
+      "tts_text": "流沙河過關！",
+      "used_as": "第5關（見 design/level5-voice-list.md）",
+      "kind": "sentence",
+      "level": 5,
+      "note": "v1.4.26：Yui c1，pron-check 兩家 ASR PASS"
+    },
+    {
+      "key": "找一找，氣球在哪裡？",
+      "tts_text": "找一找，氣球在哪裡？",
+      "used_as": "第5關（見 design/level5-voice-list.md）",
+      "kind": "sentence",
+      "level": 5,
+      "no_mp3": true,
+      "note": "v1.4.26：c1 未達明確 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "西瓜在哪裡？",
+      "tts_text": "西瓜在哪裡？",
+      "used_as": "第5關（見 design/level5-voice-list.md）",
+      "kind": "sentence",
+      "level": 5,
+      "note": "v1.4.26：Yui c1，pron-check 兩家 ASR PASS"
+    },
+    {
+      "key": "氣球的氣",
+      "tts_text": "氣球的氣",
+      "used_as": "第5關（見 design/level5-voice-list.md）",
+      "kind": "sentence",
+      "level": 5,
+      "no_mp3": true,
+      "note": "v1.4.26：c1 未達明確 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "西瓜的西",
+      "tts_text": "西瓜的西",
+      "used_as": "第5關（見 design/level5-voice-list.md）",
+      "kind": "sentence",
+      "level": 5,
+      "no_mp3": true,
+      "note": "v1.4.26：c1 未達明確 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "哪一個是氣球的",
+      "tts_text": "哪一個是氣球的",
+      "used_as": "第5關（見 design/level5-voice-list.md）",
+      "kind": "sentence",
+      "level": 5,
+      "note": "v1.4.26：Yui c1，pron-check 兩家 ASR PASS"
+    },
+    {
+      "key": "哪一個是西瓜的",
+      "tts_text": "哪一個是西瓜的",
+      "used_as": "第5關（見 design/level5-voice-list.md）",
+      "kind": "sentence",
+      "level": 5,
+      "no_mp3": true,
+      "note": "v1.4.26：c1 未達明確 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "哪一個是蜘蛛的",
+      "tts_text": "哪一個是蜘蛛的",
+      "used_as": "第5關（見 design/level5-voice-list.md）",
+      "kind": "sentence",
+      "level": 5,
+      "no_mp3": true,
+      "note": "v1.4.26：c1 未達明確 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "ㄑㄑㄑ，氣球飛呀飛",
+      "tts_text": "ㄑㄑㄑ，氣球飛呀飛",
+      "used_as": "第5關（見 design/level5-voice-list.md）",
+      "kind": "sentence",
+      "level": 5,
+      "no_mp3": true,
+      "note": "v1.4.26：c1 未達明確 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "ㄒㄒㄒ，西瓜甜又甜",
+      "tts_text": "ㄒㄒㄒ，西瓜甜又甜",
+      "used_as": "第5關（見 design/level5-voice-list.md）",
+      "kind": "sentence",
+      "level": 5,
+      "no_mp3": true,
+      "note": "v1.4.26：c1 未達明確 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "ㄓㄓㄓ，蜘蛛爬呀爬",
+      "tts_text": "ㄓㄓㄓ，蜘蛛爬呀爬",
+      "used_as": "第5關（見 design/level5-voice-list.md）",
+      "kind": "sentence",
+      "level": 5,
+      "no_mp3": true,
+      "note": "v1.4.26：c1 未達明確 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "ㄔㄔㄔ，車子跑呀跑",
+      "tts_text": "ㄔㄔㄔ，車子跑呀跑",
+      "used_as": "第5關（見 design/level5-voice-list.md）",
+      "kind": "sentence",
+      "level": 5,
+      "no_mp3": true,
+      "note": "v1.4.26：c1 未達明確 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "沙沙",
+      "tts_text": "沙沙",
+      "used_as": "第5關（見 design/level5-voice-list.md）",
+      "kind": "sentence",
+      "level": 5,
+      "no_mp3": true,
+      "note": "v1.4.26：c1 未達明確 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "沙堡",
+      "tts_text": "沙堡",
+      "used_as": "第5關（見 design/level5-voice-list.md）",
+      "kind": "sentence",
+      "level": 5,
+      "no_mp3": true,
+      "note": "v1.4.26：c1 未達明確 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "企鵝",
+      "tts_text": "企鵝",
+      "used_as": "第5關（見 design/level5-voice-list.md）",
+      "kind": "sentence",
+      "level": 5,
+      "no_mp3": true,
+      "note": "v1.4.26：c1 未達明確 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "香蕉",
+      "tts_text": "香蕉",
+      "used_as": "第5關（見 design/level5-voice-list.md）",
+      "kind": "sentence",
+      "level": 5,
+      "note": "v1.4.26：Yui c1，pron-check 兩家 ASR PASS，已裁到目標詞"
+    },
+    {
+      "key": "竹子",
+      "tts_text": "竹子",
+      "used_as": "第5關（見 design/level5-voice-list.md）",
+      "kind": "sentence",
+      "level": 5,
+      "no_mp3": true,
+      "note": "v1.4.26：c1 未達明確 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "翅膀",
+      "tts_text": "翅膀",
+      "used_as": "第5關（見 design/level5-voice-list.md）",
+      "kind": "sentence",
+      "level": 5,
+      "no_mp3": true,
+      "note": "v1.4.26：c1 未達明確 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "七",
+      "tts_text": "七",
+      "used_as": "第5關（見 design/level5-voice-list.md）",
+      "kind": "sentence",
+      "level": 5,
+      "no_mp3": true,
+      "note": "v1.4.26：c1 未達明確 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "西",
+      "tts_text": "西",
+      "used_as": "第5關（見 design/level5-voice-list.md）",
+      "kind": "sentence",
+      "level": 5,
+      "no_mp3": true,
+      "note": "v1.4.26：c1 未達明確 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "竹",
+      "tts_text": "竹",
+      "used_as": "第5關（見 design/level5-voice-list.md）",
+      "kind": "sentence",
+      "level": 5,
+      "no_mp3": true,
+      "note": "v1.4.26：c1 未達明確 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "茶",
+      "tts_text": "茶",
+      "used_as": "第5關（見 design/level5-voice-list.md）",
+      "kind": "sentence",
+      "level": 5,
+      "no_mp3": true,
+      "note": "v1.4.26：c1 未達明確 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+    },
+    {
+      "key": "出",
+      "tts_text": "出",
+      "used_as": "第5關（見 design/level5-voice-list.md）",
+      "kind": "sentence",
+      "level": 5,
+      "no_mp3": true,
+      "note": "v1.4.26：c1 未達明確 PASS，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
     }
   ]
 }
