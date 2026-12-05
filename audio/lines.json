@@ -1318,6 +1318,330 @@
    "level": 2,
    "no_mp3": true,
    "note": "v1.4.18 已有 6 個以上候選仍 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+  },
+  {
+   "key": "ㄍㄍㄍ，狗狗汪汪汪",
+   "tts_text": "狗狗汪汪汪",
+   "used_as": "第4關（見 design/level4-voice-list.md）",
+   "kind": "song",
+   "level": 4,
+   "no_mp3": true,
+   "note": "v1.4.23：c1 為 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+  },
+  {
+   "key": "ㄎㄎㄎ，恐龍大聲吼",
+   "tts_text": "恐龍大聲吼",
+   "used_as": "第4關（見 design/level4-voice-list.md）",
+   "kind": "song",
+   "level": 4,
+   "no_mp3": true,
+   "note": "v1.4.23：c1 為 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+  },
+  {
+   "key": "ㄏㄏㄏ，蝴蝶飛呀飛",
+   "tts_text": "蝴蝶飛呀飛",
+   "used_as": "第4關（見 design/level4-voice-list.md）",
+   "kind": "song",
+   "level": 4,
+   "note": "v1.4.23 接入 c1（pron-check PASS）"
+  },
+  {
+   "key": "ㄐㄐㄐ，雞蛋圓又圓",
+   "tts_text": "雞蛋圓又圓",
+   "used_as": "第4關（見 design/level4-voice-list.md）",
+   "kind": "song",
+   "level": 4,
+   "no_mp3": true,
+   "note": "v1.4.23：c1 為 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+  },
+  {
+   "key": "你看，呼嚕嚕在做什麼呀？",
+   "tts_text": "你看，呼嚕嚕在做什麼呀？",
+   "used_as": "第4關（見 design/level4-voice-list.md）",
+   "kind": "sentence",
+   "level": 4,
+   "note": "v1.4.23 接入 c1（pron-check PASS）"
+  },
+  {
+   "key": "別跑！",
+   "tts_text": "別跑！",
+   "used_as": "第4關（見 design/level4-voice-list.md）",
+   "kind": "sentence",
+   "level": 4,
+   "no_mp3": true,
+   "note": "v1.4.23：c1 為 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+  },
+  {
+   "key": "別跑，我們玩注音！",
+   "tts_text": "別跑，我們玩注音！",
+   "used_as": "第4關（見 design/level4-voice-list.md）",
+   "kind": "sentence",
+   "level": 4,
+   "no_mp3": true,
+   "note": "v1.4.23：c1 為 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+  },
+  {
+   "key": "卡",
+   "tts_text": "卡片的卡",
+   "used_as": "第4關（見 design/level4-voice-list.md）",
+   "kind": "sentence",
+   "level": 4,
+   "note": "v1.4.23 接入 c1（pron-check PASS）"
+  },
+  {
+   "key": "呼",
+   "tts_text": "呼",
+   "used_as": "第4關（見 design/level4-voice-list.md）",
+   "kind": "sentence",
+   "level": 4,
+   "no_mp3": true,
+   "note": "v1.4.23：c1 為 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+  },
+  {
+   "key": "呼——別吵我睡覺！",
+   "tts_text": "呼～～別吵我睡覺！",
+   "used_as": "第4關（見 design/level4-voice-list.md）",
+   "kind": "sentence",
+   "level": 4,
+   "no_mp3": true,
+   "note": "v1.4.23：c1 為 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+  },
+  {
+   "key": "呼嚕嚕",
+   "tts_text": "呼嚕嚕",
+   "used_as": "第4關（見 design/level4-voice-list.md）",
+   "kind": "sentence",
+   "level": 4,
+   "no_mp3": true,
+   "note": "v1.4.23：c1 為 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+  },
+  {
+   "key": "呼嚕嚕在哪裡？",
+   "tts_text": "呼嚕嚕在哪裡？",
+   "used_as": "第4關（見 design/level4-voice-list.md）",
+   "kind": "sentence",
+   "level": 4,
+   "note": "v1.4.23 接入 c1（pron-check PASS）"
+  },
+  {
+   "key": "呼嚕嚕愛睡覺，狗狗叫他快來看。",
+   "tts_text": "呼嚕嚕愛睡覺，狗狗叫他快來看。",
+   "used_as": "第4關（見 design/level4-voice-list.md）",
+   "kind": "sentence",
+   "level": 4,
+   "note": "v1.4.23 接入 c1（pron-check PASS）"
+  },
+  {
+   "key": "呼嚕嚕的呼",
+   "tts_text": "呼嚕嚕的呼",
+   "used_as": "第4關（見 design/level4-voice-list.md）",
+   "kind": "sentence",
+   "level": 4,
+   "no_mp3": true,
+   "note": "v1.4.23：c1 為 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+  },
+  {
+   "key": "呼嚕嚕跑不動了！好啦，有包子我就去。",
+   "tts_text": "呼嚕嚕跑不動了！好啦，有包子我就去。",
+   "used_as": "第4關（見 design/level4-voice-list.md）",
+   "kind": "sentence",
+   "level": 4,
+   "note": "v1.4.23 接入 c1（pron-check PASS）"
+  },
+  {
+   "key": "呼嚕嚕，等一下！",
+   "tts_text": "呼嚕嚕，等一下！",
+   "used_as": "第4關（見 design/level4-voice-list.md）",
+   "kind": "sentence",
+   "level": 4,
+   "note": "v1.4.23 接入 c1（pron-check PASS）"
+  },
+  {
+   "key": "哈",
+   "tts_text": "哈",
+   "used_as": "第4關（見 design/level4-voice-list.md）",
+   "kind": "sentence",
+   "level": 4,
+   "no_mp3": true,
+   "note": "v1.4.23：c1 為 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+  },
+  {
+   "key": "哪一個是狗狗的",
+   "tts_text": "哪一個是狗狗的",
+   "used_as": "第4關（見 design/level4-voice-list.md）",
+   "kind": "sentence",
+   "level": 4,
+   "note": "v1.4.23 接入 c1（pron-check PASS）"
+  },
+  {
+   "key": "哪一個是蝴蝶的",
+   "tts_text": "哪一個是蝴蝶的",
+   "used_as": "第4關（見 design/level4-voice-list.md）",
+   "kind": "sentence",
+   "level": 4,
+   "no_mp3": true,
+   "note": "v1.4.23：c1 為 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+  },
+  {
+   "key": "哭",
+   "tts_text": "哭",
+   "used_as": "第4關（見 design/level4-voice-list.md）",
+   "kind": "sentence",
+   "level": 4,
+   "no_mp3": true,
+   "note": "v1.4.23：c1 為 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+  },
+  {
+   "key": "差一點點！再聽一次，你可以的～",
+   "tts_text": "差一點點！再聽一次，你可以的～",
+   "used_as": "第4關（見 design/level4-voice-list.md）",
+   "kind": "sentence",
+   "level": 4,
+   "note": "v1.4.23 接入 c1（pron-check PASS）"
+  },
+  {
+   "key": "快追上了！",
+   "tts_text": "快追上了！",
+   "used_as": "第4關（見 design/level4-voice-list.md）",
+   "kind": "sentence",
+   "level": 4,
+   "note": "v1.4.23 接入 c1（pron-check PASS）"
+  },
+  {
+   "key": "我是八戒，包子要給我喔。",
+   "tts_text": "我是八戒。包子要給我喔。",
+   "used_as": "第4關（見 design/level4-voice-list.md）",
+   "kind": "sentence",
+   "level": 4,
+   "no_mp3": true,
+   "note": "v1.4.23：c1 為 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+  },
+  {
+   "key": "我看到他的尾巴了！",
+   "tts_text": "我看到他的尾巴了！",
+   "used_as": "第4關（見 design/level4-voice-list.md）",
+   "kind": "sentence",
+   "level": 4,
+   "note": "v1.4.23 接入 c1（pron-check PASS）"
+  },
+  {
+   "key": "找一找，狗狗在哪裡？",
+   "tts_text": "找一找，狗狗在哪裡？",
+   "used_as": "第4關（見 design/level4-voice-list.md）",
+   "kind": "sentence",
+   "level": 4,
+   "no_mp3": true,
+   "note": "v1.4.23：c1 為 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+  },
+  {
+   "key": "橘子",
+   "tts_text": "橘子",
+   "used_as": "第4關（見 design/level4-voice-list.md）",
+   "kind": "sentence",
+   "level": 4,
+   "no_mp3": true,
+   "note": "v1.4.23：c1 為 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+  },
+  {
+   "key": "火車",
+   "tts_text": "火車",
+   "used_as": "第4關（見 design/level4-voice-list.md）",
+   "kind": "sentence",
+   "level": 4,
+   "note": "v1.4.23 接入 c1（pron-check PASS）"
+  },
+  {
+   "key": "狗狗的狗",
+   "tts_text": "狗狗的狗",
+   "used_as": "第4關（見 design/level4-voice-list.md）",
+   "kind": "sentence",
+   "level": 4,
+   "note": "v1.4.23 接入 c1（pron-check PASS）"
+  },
+  {
+   "key": "菜園",
+   "tts_text": "菜園",
+   "used_as": "第4關（見 design/level4-voice-list.md）",
+   "kind": "sentence",
+   "level": 4,
+   "no_mp3": true,
+   "note": "v1.4.23：c1 為 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+  },
+  {
+   "key": "褲子",
+   "tts_text": "褲子",
+   "used_as": "第4關（見 design/level4-voice-list.md）",
+   "kind": "sentence",
+   "level": 4,
+   "note": "v1.4.23 接入 c1（pron-check PASS）"
+  },
+  {
+   "key": "追到了！",
+   "tts_text": "追到了！",
+   "used_as": "第4關（見 design/level4-voice-list.md）",
+   "kind": "sentence",
+   "level": 4,
+   "note": "v1.4.23 接入 c1（pron-check PASS）"
+  },
+  {
+   "key": "這一關，你和悟空一起追呼嚕嚕。",
+   "tts_text": "這一關，你和悟空一起追呼嚕嚕。",
+   "used_as": "第4關（見 design/level4-voice-list.md）",
+   "kind": "sentence",
+   "level": 4,
+   "note": "v1.4.23 接入 c1（pron-check PASS）"
+  },
+  {
+   "key": "雞",
+   "tts_text": "雞",
+   "used_as": "第4關（見 design/level4-voice-list.md）",
+   "kind": "sentence",
+   "level": 4,
+   "no_mp3": true,
+   "note": "v1.4.23：c1 為 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+  },
+  {
+   "key": "高老莊",
+   "tts_text": "高老莊",
+   "used_as": "第4關（見 design/level4-voice-list.md）",
+   "kind": "sentence",
+   "level": 4,
+   "no_mp3": true,
+   "note": "v1.4.23：c1 為 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+  },
+  {
+   "key": "高老莊過關！",
+   "tts_text": "高老莊過關！",
+   "used_as": "第4關（見 design/level4-voice-list.md）",
+   "kind": "sentence",
+   "level": 4,
+   "note": "v1.4.23 接入 c1（pron-check PASS）"
+  },
+  {
+   "key": "鴿子",
+   "tts_text": "鴿子",
+   "used_as": "第4關（見 design/level4-voice-list.md）",
+   "kind": "sentence",
+   "level": 4,
+   "no_mp3": true,
+   "note": "v1.4.23：c1 為 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
+  },
+  {
+   "key": "點一點發亮的高老莊",
+   "tts_text": "點一點發亮的高老莊",
+   "used_as": "第4關（見 design/level4-voice-list.md）",
+   "kind": "sentence",
+   "level": 4,
+   "note": "v1.4.23 接入 c1（pron-check PASS）"
+  },
+  {
+   "key": "鼓",
+   "tts_text": "鼓",
+   "used_as": "第4關（見 design/level4-voice-list.md）",
+   "kind": "sentence",
+   "level": 4,
+   "no_mp3": true,
+   "note": "v1.4.23：c1 為 SUSPECT／FAIL，未接入，待 Freddy 在 review.html 聽；暫退回瀏覽器語音"
   }
  ]
 }

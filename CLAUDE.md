@@ -71,11 +71,11 @@
 
 - **v1.4.20 第二批官方美術已接入**（來源 level3-v2）：`stamp-level3.png`、`sticker-level3.png`、`map/station-3.png`（512×512，`.st-ico` 固定 56px＋object-fit:contain，不需改 CSS）、記憶圖 `memory-{d,t,n,l}.png`、例詞 8 張（大象蛋糕兔子太陽牛奶小鳥老虎蘿蔔）、拼音 6 張（大兔梨拿泥路），皆已覆蓋占位。目前只剩隊伍精靈與 `map-10.svg` 仍是占位。
 
-## 第 4 關：高老莊（v1.4.21-test，已在測試站可玩）
+## 第 4 關：高老莊（v1.4.23-test，已在測試站可玩）
 - `LEVEL4`（data.js）：句子「呼嚕嚕愛睡覺，狗狗叫他快來看。」；例詞 ㄍ狗狗/鴿子 ㄎ恐龍/褲子 ㄏ蝴蝶/火車 ㄐ雞蛋/橘子；比一比 ㄍ vs ㄎ（只用聽）；拼音 呼鼓雞卡哈哭（教學前 3 個）；開場旁白「這一關，你和悟空一起追呼嚕嚕。」。企劃見 `design/level4-plan.md`。
 - 追妖怪：`L.chase`；`gardenHTML`/`gardenRun`（`.climb.garden`，菜排 `.gd-row` 全用 CSS 畫）；答對悟空跳過一排、呼嚕嚕變大（`#gpig[data-k]`）；答錯 `#carrot.on` 絆蘿蔔、悟空站穩、呼嚕嚕換 pig-hide（吃包子）等你；追上後 pig-hide（大包子擋臉）。呼嚕嚕四表情對照：normal＝pig-normal、laugh＝pig-hide、cheeky＝pig-sleepy、tame＝pig-tame。`PATHSC()` 含 `L.chase`。
 - 結局 `bajieEnding()`（phase `bajie`）：認輸「好啦，有包子我就去。」→ 八戒（bajie.png）走進來「我是八戒，包子要給我喔。」→ 印章＋貼紙「菜園小蘿蔔」。地圖隊伍過關後多 `.pm.bajie`；水簾洞以八戒小圖代替（`MON_IN_CAVE.pig`），不另搬呼嚕嚕。
-- **語音暫為瀏覽器語音**（本關沒有新 mp3，清單 `design/level4-voice-list.md`）。**缺圖**（例詞 8、拼音 6 為占位，`tools-l4/make_placeholders.py` 產生）見 `design/level4-art-todo.md`。官方圖（八戒、呼嚕嚕 4 表情、背景、記憶圖、印章貼紙、地圖站圖、蘿蔔、大包子）已接入 img/。
+- **語音（v1.4.23-test）**：38 句 Yui c1 經 pron-check，PASS 的 18 句已接入（含新句「差一點點！再聽一次，你可以的～」、ㄏ 兒歌；「卡」檔內容＝卡片的卡）；其餘 20 句 SUSPECT／FAIL 未接入、退回瀏覽器語音，在 review.html（r91–r110）待 Freddy 聽，名單見 `design/level4-voice-list.md` 末段。**美術**：例詞 8、拼音 6 官方圖已接入（`.pic` contain，褲子／火車不變形）。官方圖（八戒、呼嚕嚕 4 表情、背景、記憶圖、印章貼紙、地圖站圖、蘿蔔、大包子）已接入 img/。
 - 測試：`SHOT_DIR=… node tests/e2e-level4.mjs`（`level4-flow.png` 是追趕中截圖）。`e2e-level3.mjs` 末段改為第 4 站解鎖。
 
 - **v1.4.22-test 地圖隊伍**：`cave.js mapExtras` 改成隊伍（悟空／唐僧／八戒縱向排隊）站在地圖左邊草地（left:-9%，`.party .pm` 高 10%），不再蓋住站點圖示；e2e 用 `.pm` 數量檢查不受影響。第 4 關語音清單在 `design/voice-todo.md`「第 4 關」。blend-泥／拿已確認為 17:20 新版。
