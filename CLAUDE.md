@@ -21,6 +21,12 @@
 `node tests/e2e.mjs`（需 playwright；約 2.5 分鐘）。截圖在 `screenshots/`（已 gitignore）。
 改台詞時同步更新 `audio/lines.json`。
 
+## 跑全部測試（v1.4.47-test）
+- `tests/run-all.sh [名稱...]`：依序（不並行，並行會因負載逾時）跑 `e`（第 1 關 e2e.mjs）、`level2`…`level9`、`cave`、`map-v4`，最後印 PASS/FAIL 彙總；`SHOT_DIR`（預設 /tmp/xiyouji-tests）放截圖與各測試 log／summary.txt。全部約 15–20 分鐘；可只跑指定的，例：`tests/run-all.sh level2 map-v4`。
+- 每支測試自己用 port 0（系統自動挑沒被占用的）起伺服器，不必指定 port。需要 playwright（路徑可用 `PLAYWRIGHT_MODULE`，預設會找 /tmp/pw）。
+- 測試版（-test）全關卡解鎖：舊測試裡「只有 N 站開」一律改成「9 站開（有 LEVELS 的站）、雷音寺鎖」；正式版解鎖規則由 `e2e-level9.mjs` 用 route 改寫 app-version 為 1.1.0 驗證。進關卡用 `.station.target`（`.stn` 小站點，點了悟空會先沿路走）。地圖悟空標記 v1.4.39 起不再疊帽子。
+- `e2e-map.mjs`、`e2e-map-v3.mjs` 已過時（被 `e2e-map-v4.mjs` 取代），保留作紀錄，不在 run-all 內。
+
 ## 發布規則
 - 新版先上測試網址 https://ayulp029.github.io/xiyouji-zhuyin-test/
 - 宇鋒點頭後才可合併／推 main

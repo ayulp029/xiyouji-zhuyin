@@ -1,3 +1,4 @@
+// 【已過時】被 e2e-map-v4.mjs 取代（v1.4.40 起站點／地圖尺寸改版，檢查不再適用）。保留作紀錄，不在 run-all.sh 中。
 // 大地圖（v1.4.39）：node tests/e2e-map.mjs [baseUrl]；SHOT_DIR 預設 /tmp/xiyouji-level3
 import { createRequire } from 'module';
 const require = createRequire('/tmp/pw/');

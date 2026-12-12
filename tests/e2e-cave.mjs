@@ -139,7 +139,7 @@ try{
     await page.click('#go'); await page.waitForSelector('.party');
     ok(await page.locator('.party .tang').count() === 1 && await page.locator('.party .wk-m').count() === 1, '地圖：悟空拿棒＋唐僧跟在後面');
     const pcs = await page.evaluate(()=>[...document.querySelectorAll('.station .peaches')].map(x=>x.dataset.n).join(','));
-    ok(pcs === '3,2', '地圖關卡旁蟠桃 3,2（實際 ' + pcs + '）');
+    ok(pcs.startsWith('3,2,'), '地圖前兩站旁蟠桃 3,2（實際 ' + pcs + '）');
     ok(await page.locator('.station.open .peaches .pc.on').count() === 5, '亮著的蟠桃共 5 顆');
     await page.click('#cavego'); await waitPhase(page, 'cave');
     ok(await page.locator('.cmon').count() === 2 && await page.locator('.staff-bar').count() === 1, '洞裡有石頭頭、岩岩，悟空拿棒');
@@ -166,7 +166,8 @@ try{
     await page.waitForSelector('#mq', { state:'detached', timeout:8000 });
     ok(await phase(page) === 'cave', '答完留在洞裡');
     await page.click('#back'); await waitPhase(page, 'map');
-    ok(await page.locator('.party .gear.hat').count() === 1, '地圖悟空也戴帽子');
+    // v1.4.39 起地圖標記是悟空拿棒圖，不再疊帽子（設計變更），改檢查標記存在
+    ok(await page.locator('#wktok .wk-m').count() === 1, '地圖悟空標記在');
     await ctx.close(); }
 
   // ===== D. 對戰：連擊、念經挑戰、蟠桃 =====
@@ -218,10 +219,13 @@ try{
     await enterBattle(page, 1);
     ok(await page.locator('#smini').count() === 1, '第 2 關第一次打：有棒（第 1 關已過）');
     for(let i=0;i<10;i++) await answer(page);
+    // v1.4.12 起 monkOn = L.id>=2：第 2 關第一次打就含唐僧念經（第 11 題）
+    await waitPhase(page, 'monk-q');
+    ok(await page.locator('.slot').count() > 0, '第 2 關第一次打：出現念經挑戰（第 11 題）');
+    for(const s of await page.evaluate(()=>window.__seq)){ await page.click(`.choice[data-o="${s}"]`); }
     await waitPhase(page, 'rescue', 30000);
-    ok(await page.locator('.slot').count() === 0, '第 2 關第一次打：不出現念經挑戰（還沒有唐僧）');
     await page.waitForSelector('#peachrow', { timeout:30000 });
-    ok((await readSave(page)).levels[2].peaches === 3, '10/10 → 3 顆');
+    ok((await readSave(page)).levels[2].peaches === 3, '11/11 → 3 顆');
     await ctx.close(); }
   { const seed = { levels:{ 1:lv(2) }, stickers:[], cave:{ spent:1 } };
     const { ctx, page } = await newPage(browser, seed, { reducedMotion:'reduce' }); await stubSay(page);

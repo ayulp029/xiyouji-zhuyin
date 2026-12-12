@@ -113,10 +113,10 @@ await page.goto(URL0); await phase(page, 'start');
 await page.evaluate(()=>localStorage.clear());
 await setSave({ levels: done(4), stickers: [] });
 await page.reload(); await phase(page, 'start'); await page.click('#go'); await phase(page, 'map');
-check(await page.$$eval('.station.open', n=>n.length) === 5, '只過第4關：第 6 站仍鎖住');
+check(await page.$$eval('.station.open', n=>n.length) === 9, '[測試版全解鎖] 只過第4關：第 6 站也已開啟');
 await setSave({ levels: done(5), stickers: [] });
 await page.reload(); await phase(page, 'start'); await page.click('#go'); await phase(page, 'map');
-check(await page.$$eval('.station.open', n=>n.length) === 6, '過第5關後第 6 站開啟');
+check(await page.$$eval('.station.open', n=>n.length) === 9, '[測試版全解鎖] 過第5關後第 6 站開啟');
 check((await page.textContent('.station.target')).includes('五莊觀'), '發亮的是五莊觀');
 check((await page.$eval('.station.target .st-ico', n=>n.getAttribute('src'))).includes('station-6.png'), '地圖第 6 站用 station-6.png');
 await page.click('.station.target'); await phase(page, 'menu');
@@ -194,7 +194,7 @@ check((await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).levels[6].clea
 check((await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).stickers, SAVE)).includes('人參果'), '貼紙「人參果」存檔');
 // 5) 回地圖：第 7 站尚無資料仍鎖住；隊伍不新增人（參參進水簾洞）
 await page.click('#map'); await phase(page, 'map');
-check(await page.$$eval('.station.open', n=>n.length) === 7, '過第6關後第 7 站（白虎嶺）開啟');
+check(await page.$$eval('.station.open', n=>n.length) === 9, '[測試版全解鎖] 過第6關後第 7 站（白虎嶺）開啟');
 check(await page.$$eval('.party .pm', n=>n.length) === 4, '隊伍維持 4 張精靈（參參不加入隊伍）');
 // 6) 水簾洞：參參小圖出現，點一下出 ㄕㄖㄗㄘ 小複習
 await page.click('#cavego'); await phase(page, 'cave');

@@ -112,14 +112,14 @@ await page.goto(URL0); await phase(page, 'start');
 // 1) 未過第 1 關：第 2 站鎖住
 await page.evaluate(()=>localStorage.clear()); await page.reload(); await phase(page, 'start');
 await page.click('#go'); await phase(page, 'map');
-check(await page.$$eval('.station.open', n=>n.length) === 1, '未過第1關只有 1 站開啟');
+check(await page.$$eval('.station.open', n=>n.length) === 9, '[測試版全解鎖] 9 站開');
 const stTxt = await page.$$eval('.station', n=>n.map(x=>x.textContent));
 check(stTxt.length === 10, '地圖共 10 站（實際 ' + stTxt.length + '）');
 check(stTxt.some(t=>t.includes('號山')) && !stTxt.some(t=>/黃風嶺|平頂山/.test(t)), '有號山、沒有黃風嶺／平頂山');
 // 2) 過第 1 關：第 2 站可進並發亮
 await setSave({ levels: { 1: { learned: true, cleared: true, stamps: 2 } }, stickers: [] });
 await page.reload(); await phase(page, 'start'); await page.click('#go'); await phase(page, 'map');
-check(await page.$$eval('.station.open', n=>n.length) === 2, '過第1關後第 2 站開啟');
+check(await page.$$eval('.station.open', n=>n.length) === 9, '[測試版全解鎖] 過第1關後第 2 站開啟');
 check((await page.textContent('.station.target')).includes('五指山'), '發亮的是五指山');
 await page.click('.station.target'); await phase(page, 'menu');
 check((await page.textContent('h1')).includes('五指山'), '關卡標題五指山');

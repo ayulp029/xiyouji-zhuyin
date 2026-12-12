@@ -1,3 +1,4 @@
+// 【已過時】被 e2e-map-v4.mjs 取代（v1.4.41 起悟空標記／頂端留白／窄寬度版面改版）。保留作紀錄，不在 run-all.sh 中。
 // 大地圖正式美術（v1.4.40）：node tests/e2e-map-v3.mjs；截圖到 SHOT_DIR（預設 /tmp/xiyouji-level3）
 import { createRequire } from 'module';
 const require = createRequire('/tmp/pw/');

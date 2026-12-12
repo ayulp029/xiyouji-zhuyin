@@ -110,7 +110,7 @@ const done = n=>Object.fromEntries([1, 2, 3, 4, 5, 6, 7, 8, 9].slice(0, n).map(i
 await page.goto(URL0); await phase(page, 'start');
 
 // 1) 解鎖規則：模擬正式版（meta app-version 去掉 -test）時，過第 7 關第 9 站鎖住、過第 8 關解鎖；測試版全解鎖（第 10 站仍鎖）
-await page.route(/index\.html$/, async r=>{ const resp = await r.fetch(); const t = (await resp.text()).replace('name="app-version" content="1.4.46-test"', 'name="app-version" content="1.4.46"'); await r.fulfill({ response: resp, body: t }); });
+await page.route(/index\.html$/, async r=>{ const resp = await r.fetch(); const t = (await resp.text()).replace(/(name="app-version" content=")[^"]*-test"/, (m,a)=>a+'1.1.0"'); await r.fulfill({ response: resp, body: t }); });
 await page.goto(URL0); await phase(page, 'start'); await page.evaluate(()=>localStorage.clear());
 await setSave({ levels: done(7), stickers: [] });
 await page.reload(); await phase(page, 'start'); await page.click('#go'); await phase(page, 'map');

@@ -113,13 +113,13 @@ await page.goto(URL0); await phase(page, 'start');
 await page.evaluate(()=>localStorage.clear());
 await setSave({ levels: { 1: { learned: true, cleared: true, stamps: 2 } }, stickers: [] });
 await page.reload(); await phase(page, 'start'); await page.click('#go'); await phase(page, 'map');
-check(await page.$$eval('.station.open', n=>n.length) === 2, '只過第1關：第 3 站仍鎖住');
+check(await page.$$eval('.station.open', n=>n.length) === 9, '[測試版全解鎖] 只過第1關：第 3 站也已開啟');
 check(await page.$$eval('.station', n=>n.length) === 10, '地圖 10 站');
-check((await page.$eval('.mapimg', n=>n.style.backgroundImage)).includes('map-10.svg'), '地圖底圖是 map-10.svg');
+check((await page.$eval('#smap', n=>n.style.backgroundImage)).includes('map-scroll.jpg'), '地圖底圖是長卷 map-scroll.jpg');
 // 2) 過第 2 關：第 3 站解鎖並發亮
 await setSave({ levels: { 1: { learned: true, cleared: true, stamps: 2 }, 2: { learned: true, cleared: true, stamps: 2 } }, stickers: [] });
 await page.reload(); await phase(page, 'start'); await page.click('#go'); await phase(page, 'map');
-check(await page.$$eval('.station.open', n=>n.length) === 3, '過第2關後第 3 站開啟');
+check(await page.$$eval('.station.open', n=>n.length) === 9, '[測試版全解鎖] 過第2關後第 3 站開啟');
 check((await page.textContent('.station.target')).includes('鷹愁澗'), '發亮的是鷹愁澗');
 check(await page.$$eval('.pm.tang:not(.horse)', n=>n.length) === 1, '還沒收白龍馬：唐僧用走路版');
 await page.click('.station.target'); await phase(page, 'menu');
@@ -188,7 +188,7 @@ check((await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).stickers, SAVE
 // 6) 回地圖：白龍馬加入隊伍（唐僧騎白龍馬）
 await page.click('#map'); await phase(page, 'map');
 check(await page.$$eval('.pm.tang.horse', n=>n.length) === 1, '第3關過關後地圖上唐僧騎白龍馬（.pm.tang.horse）');
-check(await page.$$eval('.station.open', n=>n.length) === 4, '第 3 關過關後第 4 站（高老莊）解鎖');
+check(await page.$$eval('.station.open', n=>n.length) === 9, '[測試版全解鎖] 第 3 關過關後第 4 站（高老莊）解鎖');
 await shot(page, 'l3-map-after.png');
 // 7) 水簾洞：水水出現（存檔裡第 1、2、3 關都過關 → 石頭頭、岩岩、水水）
 await page.click('#cavego'); await phase(page, 'cave');

@@ -113,10 +113,10 @@ await page.goto(URL0); await phase(page, 'start');
 await page.evaluate(()=>localStorage.clear());
 await setSave({ levels: done(3), stickers: [] });
 await page.reload(); await phase(page, 'start'); await page.click('#go'); await phase(page, 'map');
-check(await page.$$eval('.station.open', n=>n.length) === 4, '只過第3關：第 5 站仍鎖住');
+check(await page.$$eval('.station.open', n=>n.length) === 9, '[測試版全解鎖] 只過第3關：第 5 站也已開啟');
 await setSave({ levels: done(4), stickers: [] });
 await page.reload(); await phase(page, 'start'); await page.click('#go'); await phase(page, 'map');
-check(await page.$$eval('.station.open', n=>n.length) === 5, '過第4關後第 5 站開啟');
+check(await page.$$eval('.station.open', n=>n.length) === 9, '[測試版全解鎖] 過第4關後第 5 站開啟');
 check((await page.textContent('.station.target')).includes('流沙河'), '發亮的是流沙河');
 check((await page.$eval('.station.target .st-ico', n=>n.getAttribute('src'))).includes('station-5.png'), '地圖第 5 站用 station-5.png');
 check(await page.$$eval('.pm.wujing', n=>n.length) === 0, '還沒收沙悟淨：隊伍沒有沙悟淨');
@@ -199,7 +199,7 @@ check((await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).stickers, SAVE
 await page.click('#map'); await phase(page, 'map');
 check(await page.$$eval('.pm.wujing', n=>n.length) === 1, '第5關過關後地圖隊伍有沙悟淨（.pm.wujing）');
 check(await page.$$eval('.party .pm', n=>n.length) === 4, '隊伍 4 張精靈（悟空、唐僧馬、八戒、沙悟淨）');
-check(await page.$$eval('.station.open', n=>n.length) === 6, '過第5關後第 6 站（五莊觀）開啟');
+check(await page.$$eval('.station.open', n=>n.length) === 9, '[測試版全解鎖] 過第5關後第 6 站（五莊觀）開啟');
 await shot(page, 'l5-map-after.png');
 // 6) 水簾洞：沙悟淨小圖出現，點一下出 ㄑㄒㄓㄔ 小複習
 await page.click('#cavego'); await phase(page, 'cave');

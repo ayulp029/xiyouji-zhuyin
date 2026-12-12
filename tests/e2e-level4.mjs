@@ -114,10 +114,10 @@ await page.goto(URL0); await phase(page, 'start');
 await page.evaluate(()=>localStorage.clear());
 await setSave({ levels: done(2), stickers: [] });
 await page.reload(); await phase(page, 'start'); await page.click('#go'); await phase(page, 'map');
-check(await page.$$eval('.station.open', n=>n.length) === 3, '只過第2關：第 4 站仍鎖住');
+check(await page.$$eval('.station.open', n=>n.length) === 9, '[測試版全解鎖] 只過第2關：第 4 站也已開啟');
 await setSave({ levels: done(3), stickers: [] });
 await page.reload(); await phase(page, 'start'); await page.click('#go'); await phase(page, 'map');
-check(await page.$$eval('.station.open', n=>n.length) === 4, '過第3關後第 4 站開啟');
+check(await page.$$eval('.station.open', n=>n.length) === 9, '[測試版全解鎖] 過第3關後第 4 站開啟');
 check((await page.textContent('.station.target')).includes('高老莊'), '發亮的是高老莊');
 check((await page.$eval('.station.target .st-ico', n=>n.getAttribute('src'))).includes('station-4.png'), '地圖第 4 站用官方圖示 station-4.png');
 const ico = await page.$$eval('.station .st-ico', n=>n.map(x=>Math.round(x.getBoundingClientRect().width)));
@@ -200,7 +200,7 @@ check((await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).stickers, SAVE
 // 5) 回地圖：八戒加入隊伍
 await page.click('#map'); await phase(page, 'map');
 check(await page.$$eval('.pm.bajie', n=>n.length) === 1, '第4關過關後地圖隊伍有八戒（.pm.bajie）');
-check(await page.$$eval('.station.open', n=>n.length) === 5, '第 4 關過關後第 5 站（流沙河）解鎖');
+check(await page.$$eval('.station.open', n=>n.length) === 9, '[測試版全解鎖] 第 4 關過關後第 5 站（流沙河）解鎖');
 await shot(page, 'l4-map-after.png');
 // 6) 水簾洞：八戒小圖出現，點一下出 ㄍㄎㄏㄐ 小複習
 await page.click('#cavego'); await phase(page, 'cave');
