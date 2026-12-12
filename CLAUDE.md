@@ -182,3 +182,8 @@
 
 ## 第 9 關山頂隊伍位置（v1.4.48-test）
 - 問題：山頂階段（pos 9）隊伍原在 `FAN_POS[9]=[26,42]`，與第 7 格（[40,41]，寬 20%）重疊約 49%。改為 `[16,40]`，並在 style.css 檔尾加 `.fan .rv-wk[data-pos="9"]` 把悟空／唐僧縮小（clamp(46px,8.2vh,68px)）。390×844 量測隊伍與 8 格、扇扇、扇子重疊面積皆 0。只動位置與大小，玩法不變。
+
+## 第 9 關正式美術（v1.4.49-test）
+- 毛毛正式圖已換入 `img/`（扇扇 4 表情、fan、bg-huoyan／-battle、memory-an/en/ang/eng、ex-安全帽/枕頭/燈/糖果/門、blend-山/燈/盤/糖/門/風、stamp/sticker-level9、sticker-fan、`map/station-9.png`）與花果山 `map/station-1.png`（取代暫代圖）。盤子／房子／風箏沿用舊圖。`blend-山` 毛毛可能重畫，同名覆蓋即可。
+- 可選圖已採用：`fan-hot.png`／`fan-cool.png` 當熱地／涼地（`.fn-tile` 背景圖，保留熱氣波紋；注意舊 `.fn-tile.cool` 的 `background` 簡寫會重置尺寸，已改簡寫）、`gust.png` 當風弧（`.fn-gust`）。
+- 對戰背景偏紅：`.climb.fan::before` 用 `--bg` 畫背景並 `filter:saturate(.72)`（game.js 的 fanHTML 改傳 `--bg`），角色不受影響。山頂隊伍位置（v1.4.48）保留。

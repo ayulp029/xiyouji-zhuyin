@@ -603,3 +603,13 @@ body.fan-bg{background-color:#f4d9b8}
 /* v1.4.48：山頂（pos 9）隊伍縮小一點、靠左，不壓到第 7 格與扇扇 */
 .fan .rv-wk[data-pos="9"] .wk{--wk-h:clamp(46px,8.2vh,68px)}
 .fan .rv-wk[data-pos="9"] .fn-tang{height:clamp(46px,8.2vh,68px)}
+/* v1.4.49：第 9 關對戰背景（毛毛正式圖）偏紅，只降低背景飽和度，不影響角色 */
+.climb.fan{background-image:none}
+.climb.fan::before{content:"";position:absolute;inset:0;border-radius:inherit;background-image:var(--bg);background-size:inherit;background-position:inherit;background-repeat:inherit;filter:saturate(.72) brightness(1.04);z-index:0;pointer-events:none}
+/* v1.4.49：熱地／涼地／風弧改用毛毛圖（fan-hot／fan-cool／gust），保留熱氣波紋與動畫 */
+.fn-tile{aspect-ratio:256/100;border:0;border-radius:0;background:url(img/fan-hot.png) center/100% 100% no-repeat;box-shadow:none}
+.fn-tile::before,.fn-tile::after{border-radius:50%;border-width:2px}
+.fn-tile.cool{background:url(img/fan-cool.png) center/100% 100% no-repeat;border:0;box-shadow:none}
+.fn-gust{top:28%;height:auto;aspect-ratio:2/1}
+.fn-gust i{display:none}
+.fn-gust{background:url(img/gust.png) center/contain no-repeat;width:62%;left:8%}

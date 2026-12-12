@@ -507,7 +507,7 @@ async function sparkPoke(){
 const FAN_POS=[[50,92],[36,82],[64,75],[36,68],[64,61],[36,54],[64,47],[40,41],[60,36],[16,40]]; // 0＝山腳，1..8＝8 格熱地，9＝山頂
 function fanHTML(pos){
   const n=L.river.n, k=Math.min(pos,n)/n, wind=Math.max(0,2-Math.max(0,qi-n)), [gx,gy]=FAN_POS[pos];
-  return `<div class="climb river dress fan" id="climb" data-pos="${pos}" style="--k:${k};background-image:url(${L.bgBattle})">
+  return `<div class="climb river dress fan" id="climb" data-pos="${pos}" style="--k:${k};--bg:url(${L.bgBattle})">
     <i class="fn-haze"></i><i class="fn-cool"></i>
     <div class="rv-mon ds-mon">${monHTML('normal','cl-mon')}<i class="rv-spray br-whisper ct-say" id="taunt">${L.monster.catchme}</i></div>
     <img class="fn-fan" id="fanwind" data-wind="${wind}" src="${IMG.fan}" alt="大扇子" draggable="false">
