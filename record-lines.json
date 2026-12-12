@@ -5308,5 +5308,125 @@
   "status": "need",
   "verdict": "NARR",
   "reason": "目前只有字幕，沒有語音（孩子不太會讀字）"
+ },
+ {
+  "id": "L8-35",
+  "level": 8,
+  "levelName": "號山",
+  "key": "愛心",
+  "read": "愛心",
+  "song": false,
+  "big": true,
+  "where": "第 8 關 號山：教學記憶圖詞（點符號時念）",
+  "hint": "「愛心」念ㄞˋ ㄒㄧㄣ，念清楚、自然就好。",
+  "state": "遊戲目前用水簾洞的 AI 詞檔（Yui），沒有逐句篩檢過",
+  "target": "audio/愛心.mp3",
+  "ai": [
+   {
+    "label": "目前遊戲用的 AI 版（待換成 Freddy 錄音）",
+    "src": "audio/愛心.mp3"
+   }
+  ],
+  "reviewCodes": [],
+  "source": "level8-stage2",
+  "reviewStatus": "",
+  "verdict": "SUSPECT",
+  "reason": "AI 詞檔未經篩檢，改用本人錄音",
+  "status": "need"
+ },
+ {
+  "id": "L8-36",
+  "level": 8,
+  "levelName": "號山",
+  "key": "杯子",
+  "read": "杯子",
+  "song": false,
+  "big": true,
+  "where": "第 8 關 號山：教學記憶圖詞（點符號時念）",
+  "hint": "「杯子」念ㄅㄟ ㄗ˙，念清楚、自然就好。",
+  "state": "遊戲目前用水簾洞的 AI 詞檔（Yui），沒有逐句篩檢過",
+  "target": "audio/杯子.mp3",
+  "ai": [
+   {
+    "label": "目前遊戲用的 AI 版（待換成 Freddy 錄音）",
+    "src": "audio/杯子.mp3"
+   }
+  ],
+  "reviewCodes": [],
+  "source": "level8-stage2",
+  "reviewStatus": "",
+  "verdict": "SUSPECT",
+  "reason": "AI 詞檔未經篩檢，改用本人錄音",
+  "status": "need"
+ },
+ {
+  "id": "L8-37",
+  "level": 8,
+  "levelName": "號山",
+  "key": "桃子",
+  "read": "桃子",
+  "song": false,
+  "big": true,
+  "where": "第 8 關 號山：教學記憶圖詞（點符號時念）",
+  "hint": "「桃子」念ㄊㄠˊ ㄗ˙，念清楚、自然就好。",
+  "state": "遊戲目前用水簾洞的 AI 詞檔（Yui），沒有逐句篩檢過",
+  "target": "audio/桃子.mp3",
+  "ai": [
+   {
+    "label": "目前遊戲用的 AI 版（待換成 Freddy 錄音）",
+    "src": "audio/桃子.mp3"
+   }
+  ],
+  "reviewCodes": [],
+  "source": "level8-stage2",
+  "reviewStatus": "",
+  "verdict": "SUSPECT",
+  "reason": "AI 詞檔未經篩檢，改用本人錄音",
+  "status": "need"
+ },
+ {
+  "id": "L8-38",
+  "level": 8,
+  "levelName": "號山",
+  "key": "玩偶",
+  "read": "玩偶",
+  "song": false,
+  "big": true,
+  "where": "第 8 關 號山：教學記憶圖詞（點符號時念）",
+  "hint": "「玩偶」念ㄨㄢˊ ㄡˇ，念清楚、自然就好。",
+  "state": "遊戲目前用水簾洞的 AI 詞檔（Yui），沒有逐句篩檢過",
+  "target": "audio/玩偶.mp3",
+  "ai": [
+   {
+    "label": "目前遊戲用的 AI 版（待換成 Freddy 錄音）",
+    "src": "audio/玩偶.mp3"
+   }
+  ],
+  "reviewCodes": [],
+  "source": "level8-stage2",
+  "reviewStatus": "",
+  "verdict": "SUSPECT",
+  "reason": "AI 詞檔未經篩檢，改用本人錄音",
+  "status": "need"
+ },
+ {
+  "id": "L8-39",
+  "level": 8,
+  "levelName": "號山",
+  "key": "唐僧要念經了，聽仔細喔",
+  "read": "唐僧要念經了，聽仔細喔",
+  "song": false,
+  "big": false,
+  "where": "第 8 關 號山：念經挑戰開始（第 2–8 關共用）",
+  "hint": "當旁白念，溫和、慢慢念清楚。",
+  "state": "目前沒有 mp3，遊戲退回裝置語音",
+  "target": "audio/唐僧要念經了，聽仔細喔.mp3",
+  "ai": [],
+  "reviewCodes": [],
+  "source": "level8-stage2",
+  "reviewStatus": "",
+  "verdict": "NEEDFILE",
+  "reason": "沒有 mp3（退回裝置語音）",
+  "status": "need"
  }
 ]

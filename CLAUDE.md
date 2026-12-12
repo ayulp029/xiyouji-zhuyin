@@ -126,6 +126,9 @@
 
 - **v1.4.38-test 測試版全關卡解鎖**：`game.js` 的 `TEST_UNLOCK_ALL = /-test$/.test(meta app-version)`；為真時 `isOpen` 對所有「有 LEVELS 資料」的站（第 1–8 關）回傳 true，第 9、10 站仍鎖。地圖頂端顯示「測試模式：全部關卡已解鎖」（`.testbanner`，pointer-events:none）；關卡選單的「對戰場」在測試模式也直接顯示。正式版（版本不以 -test 結尾）行為不變。不動存檔與錄音資料。合併正式版時版本號不帶 -test 即自動恢復鎖關。
 
+## 第 8 關語音篩檢（v1.4.45-test）
+- 用 Playwright 攔截 say/sayFile 跑完第 8 關，所有 key 分類寫在 `design/level8-voice-list.md`。新增 5 條待錄到 record-lines.json（L8-35～38＝愛心、杯子、桃子、玩偶，水簾洞 Yui 詞檔未篩檢；L8-39＝唐僧要念經了，聽仔細喔，沒有 mp3）；第 8 關待錄共 6 條（含 N12；N02 在第 1 關分組）。`tests/_collect8.mjs` 是 e2e-level8 加上 say 攔截的收集腳本。Freddy 錄音不動。
+
 ## 大地圖改版（v1.4.39-test）
 - 地圖畫面（`game.js mapScreen`）改成一張很高的長卷（`.scrollmap`，寬 min(100vw,600px)，比例 `MAP_CFG.w:h`＝1080:3240），整頁自然上下捲動（iOS 友善；用 dvh、safe-area）。站點是路上的小圓點（44px，`.station.stn`，保留 `.station/.open/.target/.st-ico/.peaches` 類名；鎖住＝灰＋🔒）＋名稱標籤（左右交替 `MAP_SIDE`）＋蟠桃星；`#wktok` 悟空標記（拿棒悟空＋後面跟著唐僧／八戒／沙悟淨，仍是 `.party .pm.*`）。固定頂列 `.maptop`（標題＋測試模式標籤）；水簾洞鈕在地圖畫面縮小並固定右下。
 - 行為：悟空站在「目前站」＝記憶體變數 `mapCur`（最後進入的關；不存檔），沒有則下一個該去的站，再沒有則最後一個開放站。點別站→悟空沿 `MAP_ROAD` 走（`walkRoad`，0.8–1.5 秒，reduced-motion 直接到）→開該關選單；點目前站直接進入。開地圖時自動捲到目前站（約在畫面 60% 處）。`body.dataset.cur`＝目前站 index（測試用）。測試版全解鎖、第 9／10 站（無 LEVELS）鎖住照舊。
