@@ -504,7 +504,7 @@ async function sparkPoke(){
 // ===== 第 9 關：搧風降溫（.climb.river.dress.fan；山路 8 格發紅的熱地，只用紅光＋熱氣波紋表現，不畫火；座標 % 相對 .climb）=====
 // 扇扇站山頂拿大扇子。答對：一陣涼風吹過（#gust），當前這格變涼涼的藍色（.cool，不會再變熱），悟空和唐僧（#rwk）走上這一格，整個場景變涼（--k）。
 // 答錯：風大一點，大家晃一下（#climb.gust）、當前這格抖（.wob），悟空「站穩！」，不倒退。8 格走完（pos 9）後 2 題：答對風變小（#fanwind[data-wind] 2→1→0）→ 念經
-const FAN_POS=[[50,92],[36,82],[64,75],[36,68],[64,61],[36,54],[64,47],[40,41],[60,36],[26,42]]; // 0＝山腳，1..8＝8 格熱地，9＝山頂
+const FAN_POS=[[50,92],[36,82],[64,75],[36,68],[64,61],[36,54],[64,47],[40,41],[60,36],[16,40]]; // 0＝山腳，1..8＝8 格熱地，9＝山頂
 function fanHTML(pos){
   const n=L.river.n, k=Math.min(pos,n)/n, wind=Math.max(0,2-Math.max(0,qi-n)), [gx,gy]=FAN_POS[pos];
   return `<div class="climb river dress fan" id="climb" data-pos="${pos}" style="--k:${k};background-image:url(${L.bgBattle})">

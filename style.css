@@ -600,3 +600,6 @@ body.fan-bg{background-color:#f4d9b8}
 .sd-huo img{height:100%;width:auto;display:block}
 .sd-scene.meet .sd-huo{left:6%}
 @media (prefers-reduced-motion:reduce){ .fn-tile,.fn-tile.wob,.fn-fan,.fn-tile::before,.fn-tile::after,.sd-huo{transition:none;animation:none}.fn-gust.on{animation:none;opacity:1}.fan.gusty .fn-grp{animation:none} }
+/* v1.4.48：山頂（pos 9）隊伍縮小一點、靠左，不壓到第 7 格與扇扇 */
+.fan .rv-wk[data-pos="9"] .wk{--wk-h:clamp(46px,8.2vh,68px)}
+.fan .rv-wk[data-pos="9"] .fn-tang{height:clamp(46px,8.2vh,68px)}

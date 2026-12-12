@@ -179,3 +179,6 @@
 - 語音：**全無 mp3（不准用 AI 語音）**，缺檔退回裝置語音；28 條已加進 `record-lines.json`（L9-01～L9-28，status need），清單 `design/level9-voice-list.md`；錄音頁待錄總數 47。
 - 美術全是占位（`tools-l9/make_placeholders.py`，檔名即正式檔名，同名覆蓋即可）；給毛毛的清單與生圖提示詞 `design/level9-art-todo.md`。
 - 測試：`SHOT_DIR=… node tests/e2e-level9.mjs`（預設 390×844，`VW`/`VH` 可改；含正式版解鎖規則模擬）；`tests/_collect9.mjs` 收集語音 key。`e2e-level8.mjs` 末段改為第 9 站已開（其餘舊的站數檢查因測試版全解鎖本來就失敗）。
+
+## 第 9 關山頂隊伍位置（v1.4.48-test）
+- 問題：山頂階段（pos 9）隊伍原在 `FAN_POS[9]=[26,42]`，與第 7 格（[40,41]，寬 20%）重疊約 49%。改為 `[16,40]`，並在 style.css 檔尾加 `.fan .rv-wk[data-pos="9"]` 把悟空／唐僧縮小（clamp(46px,8.2vh,68px)）。390×844 量測隊伍與 8 格、扇扇、扇子重疊面積皆 0。只動位置與大小，玩法不變。
