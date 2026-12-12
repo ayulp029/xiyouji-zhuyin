@@ -197,7 +197,7 @@ const stk = await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).stickers,
 check(stk.includes('小火花') && stk.includes('小水桶'), '貼紙「小火花」「小水桶」存檔');
 // 5) 回地圖：第 9 站尚無資料仍鎖住（8 站開）；隊伍不新增人（火火進水簾洞）
 await page.click('#map'); await phase(page, 'map');
-check(await page.$$eval('.station.open', n=>n.length) === 8, '第 9 站（火焰山）仍鎖住（只有 8 站開）');
+check(await page.$$eval('.station.open', n=>n.length) === 9, '第 9 站（火焰山）已有關卡資料（測試版全解鎖：9 站開；第 10 站仍鎖）');
 check(await page.$$eval('.party .pm', n=>n.length) === 4, '隊伍維持 4 張精靈（火火不加入隊伍）');
 // 6) 水簾洞：火火小圖出現，點一下出 ㄞㄟㄠㄡ 小複習
 await page.click('#cavego'); await phase(page, 'cave');

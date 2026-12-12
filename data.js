@@ -18,9 +18,9 @@ const IMG = {
   monster:{normal:'img/stone-monkey-normal.png', laugh:'img/stone-monkey-laugh.png', cheeky:'img/stone-monkey-cheeky.png', tame:'img/stone-monkey-tame.png'},
   tangseng:{talk:'img/tangseng-talk.png', praise:'img/tangseng-praise.png', rest:'img/tangseng-rest.png', climb:'img/tangseng-climb.png'},
   stamp:'img/stamp-level1.png', sticker:'img/sticker-level1.png',
-  memo:{'ㄧ':'img/memory-yi.png','ㄨ':'img/memory-wu.png','ㄅ':'img/memory-b.png','ㄇ':'img/memory-m.png','ㄚ':'img/memory-a.png','ㄛ':'img/memory-o.png','ㄆ':'img/memory-p.png','ㄈ':'img/memory-f.png','ㄉ':'img/memory-d.png','ㄊ':'img/memory-t.png','ㄋ':'img/memory-n.png','ㄌ':'img/memory-l.png','ㄍ':'img/memory-g.png','ㄎ':'img/memory-k.png','ㄏ':'img/memory-h.png','ㄐ':'img/memory-j.png','ㄑ':'img/memory-q.png','ㄒ':'img/memory-x.png','ㄓ':'img/memory-zh.png','ㄔ':'img/memory-ch.png','ㄕ':'img/memory-sh.png','ㄖ':'img/memory-r.png','ㄗ':'img/memory-z.png','ㄘ':'img/memory-c.png','ㄙ':'img/memory-s.png','ㄩ':'img/memory-yu.png','ㄜ':'img/memory-e.png','ㄝ':'img/memory-ye.png','ㄞ':'img/memory-ai.png','ㄟ':'img/memory-ei.png','ㄠ':'img/memory-ao.png','ㄡ':'img/memory-ou.png'},
-  ex:Object.fromEntries(['衣服','椅子','烏龜','包子','爸爸','媽媽','貓咪','阿公','阿姨','摩托車','噢','螃蟹','盤子','房子','風箏','大象','蛋糕','兔子','太陽','牛奶','小鳥','老虎','蘿蔔','狗狗','鴿子','恐龍','褲子','蝴蝶','火車','雞蛋','橘子','氣球','企鵝','西瓜','香蕉','蜘蛛','竹子','車子','翅膀','獅子','手套','熱狗','肉圓','嘴巴','棕熊','草莓','刺蝟','傘','絲瓜','雨傘','魚','鵝','蛾','椰子','葉子','愛心','杯子','桃子','玩偶','海','黑','豆子'].map(w=>[w,'img/ex-'+w+'.png'])),
-  blend:Object.fromEntries(['米','木','鼻','布','爬','髮','佛','婆','八','媽','大','兔','梨','拿','泥','路','呼','鼓','雞','卡','哈','哭','七','西','竹','茶','出','書','沙','乳','擦','醋','雜','蘇','撒','哥','河','女','樂','杯','桃','貓','豆','來','黑'].map(c=>[c,'img/blend-'+c+'.png'])),
+  memo:{'ㄧ':'img/memory-yi.png','ㄨ':'img/memory-wu.png','ㄅ':'img/memory-b.png','ㄇ':'img/memory-m.png','ㄚ':'img/memory-a.png','ㄛ':'img/memory-o.png','ㄆ':'img/memory-p.png','ㄈ':'img/memory-f.png','ㄉ':'img/memory-d.png','ㄊ':'img/memory-t.png','ㄋ':'img/memory-n.png','ㄌ':'img/memory-l.png','ㄍ':'img/memory-g.png','ㄎ':'img/memory-k.png','ㄏ':'img/memory-h.png','ㄐ':'img/memory-j.png','ㄑ':'img/memory-q.png','ㄒ':'img/memory-x.png','ㄓ':'img/memory-zh.png','ㄔ':'img/memory-ch.png','ㄕ':'img/memory-sh.png','ㄖ':'img/memory-r.png','ㄗ':'img/memory-z.png','ㄘ':'img/memory-c.png','ㄙ':'img/memory-s.png','ㄩ':'img/memory-yu.png','ㄜ':'img/memory-e.png','ㄝ':'img/memory-ye.png','ㄞ':'img/memory-ai.png','ㄟ':'img/memory-ei.png','ㄠ':'img/memory-ao.png','ㄡ':'img/memory-ou.png','ㄢ':'img/memory-an.png','ㄣ':'img/memory-en.png','ㄤ':'img/memory-ang.png','ㄥ':'img/memory-eng.png'},
+  ex:Object.fromEntries(['衣服','椅子','烏龜','包子','爸爸','媽媽','貓咪','阿公','阿姨','摩托車','噢','螃蟹','盤子','房子','風箏','大象','蛋糕','兔子','太陽','牛奶','小鳥','老虎','蘿蔔','狗狗','鴿子','恐龍','褲子','蝴蝶','火車','雞蛋','橘子','氣球','企鵝','西瓜','香蕉','蜘蛛','竹子','車子','翅膀','獅子','手套','熱狗','肉圓','嘴巴','棕熊','草莓','刺蝟','傘','絲瓜','雨傘','魚','鵝','蛾','椰子','葉子','愛心','杯子','桃子','玩偶','海','黑','豆子','安全帽','門','枕頭','糖果','燈'].map(w=>[w,'img/ex-'+w+'.png'])),
+  blend:Object.fromEntries(['米','木','鼻','布','爬','髮','佛','婆','八','媽','大','兔','梨','拿','泥','路','呼','鼓','雞','卡','哈','哭','七','西','竹','茶','出','書','沙','乳','擦','醋','雜','蘇','撒','哥','河','女','樂','杯','桃','貓','豆','來','黑','糖','盤','山','風'].map(c=>[c,'img/blend-'+c+'.png'])),
   rock:{normal:'img/rock-normal.png', laugh:'img/rock-laugh.png', cheeky:'img/rock-cheeky.png', tame:'img/rock-tame.png'}, // 岩岩定稿第三版（灰色石頭怪、頭頂五座山峰）；四張同高不同寬，排版用高度對齊。換圖只要覆蓋這 4 個檔
   // 第 2 關（五指山）正式美術。注意：pebble.png、climb-stream.png 用的是 v2 內容（小溪兩岸已有黃花），檔名不帶 v2
   talisman:'img/talisman.png', mtnWuzhi:'img/mtn-wuzhishan.png',
@@ -31,7 +31,7 @@ const IMG = {
   // 第 4 關（高老莊）：呼嚕嚕四表情（normal 跑、laugh＝pig-hide 大包子擋臉／停下來吃一口、cheeky＝pig-sleepy 打呼、tame 開心）、八戒、蘿蔔、大包子。例詞 8 與拼音 6 是占位（design/level4-art-todo.md）
   pig:{normal:'img/pig-normal.png', laugh:'img/pig-hide.png', cheeky:'img/pig-sleepy.png', tame:'img/pig-tame.png'},
   bajie:'img/bajie.png', carrot:'img/carrot.png', baozi:'img/baozi-big.png',
-  mapStation:{0:'img/map/station-1.png', 1:'img/map/station-2.png', 2:'img/map/station-3.png', 3:'img/map/station-4.png', 4:'img/map/station-5.png', 5:'img/map/station-6.png', 6:'img/map/station-7.png', 7:'img/map/station-8.png'}, // 地圖第 i 站圖示（index，0 起）
+  mapStation:{0:'img/map/station-1.png', 1:'img/map/station-2.png', 2:'img/map/station-3.png', 3:'img/map/station-4.png', 4:'img/map/station-5.png', 5:'img/map/station-6.png', 6:'img/map/station-7.png', 7:'img/map/station-8.png', 8:'img/map/station-9.png'}, // 地圖第 i 站圖示（index，0 起）
   // 第 5 關（流沙河）：沙沙四表情、沙悟淨。全是占位（tools-l5/make_placeholders.py），見 design/level5-art-todo.md；img/incoming/level5/style-samples 未接入
   sand:{normal:'img/sand-normal.png', laugh:'img/sand-laugh.png', cheeky:'img/sand-cheeky.png', tame:'img/sand-tame.png'}, wujing:'img/wujing.png',
   // 第 6 關（五莊觀）：參參四表情全是占位（tools-l6/make_placeholders.py），見 design/level6-art-todo.md；角色正式圖未定，style-samples 未接入
@@ -41,6 +41,9 @@ const IMG = {
   // 第 8 關（號山）：火火四表情與小火花／水桶／仙女棒／小燈全是占位（tools-l8/make_placeholders.py），見 design/level8-art-todo.md
   huo:{normal:'img/huo-normal.png', laugh:'img/huo-laugh.png', cheeky:'img/huo-cheeky.png', tame:'img/huo-tame.png'},
   spark:'img/spark.png', bucket:'img/bucket.png', sparkler:'img/sparkler.png', lamp:'img/lamp.png', bucketSticker:'img/sticker-bucket.png',
+  // 第 9 關（火焰山）：扇扇四表情、大扇子、芭蕉扇貼紙全是占位（tools-l9/make_placeholders.py），見 design/level9-art-todo.md；不畫真火（只用紅光、熱氣波紋）
+  shan:{normal:'img/shan-normal.png', laugh:'img/shan-laugh.png', cheeky:'img/shan-cheeky.png', tame:'img/shan-tame.png'},
+  fan:'img/fan.png', fanSticker:'img/sticker-fan.png',
   fx:{poof:'img/fx-poof.png', star:'img/fx-star.png'}
 };
 // 悟空眼睛位置（左, 上, 寬, 高；% 對應圖片本身），用來疊「眼皮」做眨眼。換圖時要重新量；沒列的姿勢就不眨眼
@@ -362,8 +365,47 @@ const LEVEL8 = {
     {t:'T7',blend:'貓',opts:['ㄇㄠ','ㄇㄨ','ㄇㄟ']}
   ]
 };
+// 第 9 關：火焰山（新符號 ㄢ ㄣ ㄤ ㄥ，複習前八關）。搧風降溫：山路 8 格發紅的熱地（紅光＋熱氣波紋，不畫真火），答對一陣涼風吹過、一格變藍，唐僧和悟空往前一格；
+// 後 2 題在山頂，扇扇搧風、答對風變小；第 11 題念經。扇扇（鐵扇公主，火火的媽媽）→ 搬進水簾洞幫大家搧涼風。企劃 design/level9-plan.md
+// 語音：缺檔的句子退回裝置語音（只在測試站），待錄清單在 record-lines.json（L9-xx）；美術全是占位（design/level9-art-todo.md）
+const LEVEL9 = {
+  id: 9, name: '火焰山', syms: ['ㄢ','ㄣ','ㄤ','ㄥ'], bg: 'img/bg-huoyan.jpg', bgBattle: 'img/bg-huoyan-battle.jpg',
+  stickerName: '火焰山學會了', clearSticker: '小涼風', sticker: 'img/sticker-level9.png', stamp: 'img/stamp-level9.png', ending: 'shan',
+  pictureAsk: '你看，扇扇在做什麼呀？', pictureHero: 'monster',
+  monster: { name: '扇扇', faces: IMG.shan, img: IMG.shan.normal,
+    intro: '呼——風來了！', intro2: '輕一點，請你輕輕搧。',
+    oops: '站穩！', surrender: '好吧，我輕輕搧。', hello: '我搬去水簾洞，幫大家搧涼風！', reunion: '兒子，媽媽來看你了。', catchme: '呼——風來了！' },
+  intro: '這一關，你和悟空一起吹涼風。',
+  river: { kind: 'fan', n: 8, lbl: '🌬️ 吹涼風', end: '⛰️ 山頂', good: '好棒！涼風吹過一格！', arrive: '到山頂了！扇扇出來了！', oops: '站穩！', oopsWho: '悟空',
+    say: {2:'好涼喔！', 4:'路變涼了！', 6:'快到山頂了！', 8:'到山頂了！'} },
+  sentence: [['扇','ㄕㄢˋ'],['扇','ㄕㄢˋ'],['愛','ㄞˋ'],['搧','ㄕㄢ'],['涼','ㄌㄧㄤˊ'],['風','ㄈㄥ'],['，',''],
+             ['糖','ㄊㄤˊ'],['果','ㄍㄨㄛˇ'],['和','ㄏㄜˊ'],['大','ㄉㄚˋ'],['門','ㄇㄣˊ'],['來','ㄌㄞˊ'],['看','ㄎㄢˋ'],['。','']],
+  sentenceText: '扇扇愛搧涼風，糖果和大門來看。',
+  sceneItems: [{e:'🌬️',w:'扇扇'},{e:'🍬',w:'糖果'},{e:'🚪',w:'大門'}],
+  words: [{w:'糖果',e:'🍬',ch:'糖'},{w:'大門',e:'🚪',ch:'門'}],
+  memo: { 'ㄢ':{e:'⛑️',w:'安全帽',say:'安全帽'}, 'ㄣ':{e:'🚪',w:'門',say:'門'},
+          'ㄤ':{e:'🍬',w:'糖果',say:'糖果'}, 'ㄥ':{e:'💡',w:'燈',say:'燈'} },
+  examples: [{w:'安全帽',e:'⛑️',s:'ㄢ'},{w:'盤子',e:'🍽️',s:'ㄢ'},{w:'門',e:'🚪',s:'ㄣ'},{w:'枕頭',e:'🛏️',s:'ㄣ'},
+             {w:'糖果',e:'🍬',s:'ㄤ'},{w:'房子',e:'🏠',s:'ㄤ'},{w:'燈',e:'💡',s:'ㄥ'},{w:'風箏',e:'🪁',s:'ㄥ'}],
+  symTag: '門 = ㄇ ㄣˊ　糖 = ㄊ ㄤˊ', symOrder: ['ㄢ','ㄣ','ㄤ','ㄥ'],
+  // 比一比：ㄢ 和 ㄤ 聽起來很像，只用聽、不描述字形
+  contrast: { opts:['ㄢ','ㄤ'], ans:'ㄤ', hint:'ㄢ 和 ㄤ 聽起來很像，仔細聽：哪一個是糖果的 ㄤ？',
+              voice:['哪一個是糖果的','ㄤ'], retry:'差一點點！再聽一次', win:['ㄤ','糖果'] },
+  t5: { text:'哪一個是燈的 ㄥ？', voice:['哪一個是燈的','ㄥ'], show:'💡' },
+  blends: [{a:'ㄇ',b:'ㄣ',ch:'門',e:'🚪'},{a:'ㄊ',b:'ㄤ',ch:'糖',e:'🍬'},{a:'ㄉ',b:'ㄥ',ch:'燈',e:'💡'},
+           {a:'ㄆ',b:'ㄢ',ch:'盤',e:'🍽️'},{a:'ㄕ',b:'ㄢ',ch:'山',e:'⛰️'},{a:'ㄈ',b:'ㄥ',ch:'風',e:'🌬️'}],
+  song: [['ㄢ','ㄢㄢㄢ，安全帽戴頭上'],['ㄣ','ㄣㄣㄣ，大門慢慢開'],['ㄤ','ㄤㄤㄤ，糖果甜又甜'],['ㄥ','ㄥㄥㄥ，小燈亮晶晶']],
+  battle: [
+    {t:'T1',ans:'ㄢ',opts:['ㄢ','ㄣ']}, {t:'T1',ans:'ㄥ',opts:['ㄥ','ㄤ']},
+    {t:'T2',ans:'ㄤ',opts:['ㄤ','ㄢ','ㄊ']}, {t:'T2',ans:'ㄣ',opts:['ㄣ','ㄥ','ㄇ']},
+    {t:'T3',ex:'糖果'}, {t:'T3',ex:'門'},
+    {t:'T5',ans:'ㄥ',opts:['ㄥ','ㄣ','ㄉ']},
+    {t:'T6',blend:'門'}, {t:'T6',blend:'糖'},
+    {t:'T7',blend:'燈',opts:['ㄉㄥ','ㄉㄣ','ㄉㄤ']}
+  ]
+};
 // 依地圖順序排（第 i 個對應 STATIONS[i]）；沒列在這裡的站仍鎖住
-const LEVELS = [LEVEL1, LEVEL2, LEVEL3, LEVEL4, LEVEL5, LEVEL6, LEVEL7, LEVEL8];
+const LEVELS = [LEVEL1, LEVEL2, LEVEL3, LEVEL4, LEVEL5, LEVEL6, LEVEL7, LEVEL8, LEVEL9];
 
 // ===== 水簾洞：37 音卡片（[注音, 卡片詞, 缺圖時的 emoji]；詞見 design/cards-37.md，圖 img/cards/<注音>.png，缺圖自動退回 emoji）=====
 const CARDS = [['ㄅ','爸爸','👨'],['ㄆ','葡萄','🍇'],['ㄇ','媽媽','👩'],['ㄈ','飛機','✈️'],['ㄉ','大象','🐘'],['ㄊ','兔子','🐰'],['ㄋ','牛奶','🥛'],['ㄌ','老虎','🐯'],['ㄍ','狗狗','🐶'],['ㄎ','恐龍','🦖'],['ㄏ','蝴蝶','🦋'],['ㄐ','雞蛋','🥚'],['ㄑ','氣球','🎈'],['ㄒ','西瓜','🍉'],['ㄓ','蜘蛛','🕷️'],['ㄔ','車子','🚗'],['ㄕ','獅子','🦁'],['ㄖ','熱狗','🌭'],['ㄗ','嘴巴','👄'],['ㄘ','草莓','🍓'],['ㄙ','傘','🌂'],['ㄧ','衣服','👕'],['ㄨ','烏龜','🐢'],['ㄩ','雨傘','☂️'],['ㄚ','阿公','👴'],['ㄛ','蘑菇','🍄'],['ㄜ','鵝','🦢'],['ㄝ','椰子','🥥'],['ㄞ','愛心','❤️'],['ㄟ','杯子','🥤'],['ㄠ','桃子','🍑'],['ㄡ','玩偶','🧸'],['ㄢ','安全帽','⛑️'],['ㄣ','門','🚪'],['ㄤ','糖果','🍬'],['ㄥ','燈','💡'],['ㄦ','耳朵','👂']].map(([s,w,e])=>({s,w,e}));

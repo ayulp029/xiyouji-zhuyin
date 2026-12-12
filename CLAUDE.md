@@ -1,6 +1,6 @@
 # 西遊記注音大冒險
 
-給 5 歲、沒學過注音的孩子在 iPad Safari 用手指玩的注音遊戲。目前有第 1 關（花果山，ㄧㄨㄅㄇ）、第 2 關（五指山，ㄚㄛㄆㄈ，複習ㄅㄇㄨ，妖怪岩岩）、第 3 關（鷹愁澗，ㄉㄊㄋㄌ，妖怪水水）第 4 關（高老莊，ㄍㄎㄏㄐ，妖怪呼嚕嚕＝八戒）與第 5 關（流沙河，ㄑㄒㄓㄔ，妖怪沙沙→沙悟淨）與第 6 關（五莊觀，ㄕㄖㄗㄘ，妖怪參參→水簾洞）與第 7 關（白虎嶺，ㄙㄩㄜㄝ，妖怪變變→水簾洞）。孩子不太會讀字，重要的話一定要唸出來。企劃：/workspace/zhuyin-game/design/plan-v3.md
+給 5 歲、沒學過注音的孩子在 iPad Safari 用手指玩的注音遊戲。目前有第 1 關（花果山，ㄧㄨㄅㄇ）、第 2 關（五指山，ㄚㄛㄆㄈ，複習ㄅㄇㄨ，妖怪岩岩）、第 3 關（鷹愁澗，ㄉㄊㄋㄌ，妖怪水水）第 4 關（高老莊，ㄍㄎㄏㄐ，妖怪呼嚕嚕＝八戒）與第 5 關（流沙河，ㄑㄒㄓㄔ，妖怪沙沙→沙悟淨）與第 6 關（五莊觀，ㄕㄖㄗㄘ，妖怪參參→水簾洞）與第 7 關（白虎嶺，ㄙㄩㄜㄝ，妖怪變變→水簾洞）與第 8 關（號山，妖怪火火）與第 9 關（火焰山，ㄢㄣㄤㄥ，妖怪扇扇→水簾洞）。孩子不太會讀字，重要的話一定要唸出來。企劃：/workspace/zhuyin-game/design/plan-v3.md
 
 ## 檔案地圖
 - `index.html`：進入點，`data-version`、`app-version`、所有 `?v=` 要一起改（避免 iPad 快取）；音檔 URL 也要帶同樣的 `?v=`（由 `audio.js` 的 `audioUrl` 自動讀 `data-version` 加上）
@@ -164,3 +164,12 @@
 - `img/incoming/level8/` 的正式圖已複製進 `img/`（blend/ex/bucket/lamp/memory/spark/sparkler/stamp/sticker/bg/`map/station-8`；未再壓縮：背景 jpg 282/356KB、png 皆 ≤512px 且 <260KB）。火火 4 表情不變，`huo-tame` 自帶小燈，結局不另顯示 lamp.png。
 - 地圖第 1 站（花果山）新增 `IMG.mapStation[0]`＝`img/map/station-1.png`（暫代：`bg-huaguoshan.jpg` 山＋瀑布圓形裁切，白邊）；正式圖待毛毛畫，清單在 `design/level8-art-todo.md`「仍待毛毛」。第 1–8 站有圖示，第 9、10 站鎖住。
 - `tests/e2e-level8.mjs` 開頭「只過第6關：第 8 站仍鎖住」在測試版（全解鎖）本來就失敗（v1.4.38 起），其餘全過。
+
+## 第 9 關：火焰山（v1.4.46-test，已在測試站可玩；美術全是占位、語音待 Freddy 錄）
+- `LEVEL9`（data.js）：句子「扇扇愛搧涼風，糖果和大門來看。」；例詞 ㄢ安全帽/盤子 ㄣ門/枕頭 ㄤ糖果/房子 ㄥ燈/風箏；比一比 ㄢ vs ㄤ（只用聽）；拼音 門糖燈盤山風（教學前 3 個）；開場旁白「這一關，你和悟空一起吹涼風。」。企劃 `design/level9-plan.md`。
+- 搧風降溫：`L.river.kind==='fan'`（`fanHTML`/`fanDrop`/`fanPoke`/`fanGust`，沿用過河骨架）。山路 8 格發紅熱地（`.fn-tile`，紅光＋熱氣波紋，**不畫真火**），答對一陣涼風（`#gust`）、當格變藍（`.cool`）、悟空＋唐僧（`#rwk`）前進一格；答錯當格抖（`.wob`）、整組晃（`#climb.gusty`）、悟空「站穩！」，不倒退；山頂 2 題扇子風變小（`#fanwind[data-wind]` 2→0），再念經。`#rwk[data-pos]`＝已涼格數（9＝山頂）。
+- 結局 `shanEnding()`（phase `shan`）：認輸「好吧，我輕輕搧。」→ 火火 tame 走進來（`.sd-scene.meet`）→ 扇扇「兒子，媽媽來看你了。」→「我搬去水簾洞，幫大家搧涼風！」→ 印章＋「小涼風」貼紙＋「芭蕉扇」貼紙（`IMG.fanSticker`，存檔 id「芭蕉扇」）；扇扇進水簾洞（`MON_IN_CAVE.shan`），隊伍不新增人。結局旁白用 `sayFile`。
+- 地圖第 9 站可進入（`IMG.mapStation[8]`、`LEVELS[8]`）；正式版規則照舊（第 8 關過關才開），測試版全解鎖，第 10 站仍鎖。
+- 語音：**全無 mp3（不准用 AI 語音）**，缺檔退回裝置語音；28 條已加進 `record-lines.json`（L9-01～L9-28，status need），清單 `design/level9-voice-list.md`；錄音頁待錄總數 47。
+- 美術全是占位（`tools-l9/make_placeholders.py`，檔名即正式檔名，同名覆蓋即可）；給毛毛的清單與生圖提示詞 `design/level9-art-todo.md`。
+- 測試：`SHOT_DIR=… node tests/e2e-level9.mjs`（預設 390×844，`VW`/`VH` 可改；含正式版解鎖規則模擬）；`tests/_collect9.mjs` 收集語音 key。`e2e-level8.mjs` 末段改為第 9 站已開（其餘舊的站數檢查因測試版全解鎖本來就失敗）。

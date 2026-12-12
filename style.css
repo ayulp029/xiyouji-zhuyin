@@ -565,3 +565,38 @@ body.map-bg .cave-mouth span{font-size:.85rem}body.map-bg .cave-mouth small{font
 /* 過關畫面的 🔊（點一下重念「○○過關！」）：固定在右下角，不佔版面、不用捲動就點得到 */
 #hear{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;min-width:0;width:64px;height:64px;min-height:0;padding:0;border-radius:50%;font-size:1.8rem;line-height:1}
 @media (max-width:600px){ .ride{height:clamp(170px,28vh,300px)} }
+
+/* ===== 第 9 關：搧風降溫（.climb.river.dress.fan；熱地＝紅橘光暈＋熱氣波紋，涼地＝藍色；不畫真火；座標 % 相對 .climb）===== */
+body.fan-bg{background-color:#f4d9b8}
+.fan .rv-mon.ds-mon{left:50%;top:17%;transform:translate(-50%,-50%) scale(.72);z-index:2;transition:none}
+.fn-haze,.fn-cool{position:absolute;inset:0;border-radius:18px;pointer-events:none;transition:opacity .9s}
+.fn-haze{background:radial-gradient(ellipse at 50% 85%,rgba(255,86,40,.5),rgba(255,140,70,.2) 55%,rgba(255,170,90,0) 80%);opacity:calc(1 - .85*var(--k));z-index:1}
+.fn-cool{background:radial-gradient(ellipse at 50% 60%,rgba(140,210,255,.5),rgba(140,210,255,0) 75%);opacity:var(--k);z-index:1}
+.fn-tile{position:absolute;width:20%;aspect-ratio:3/1.2;transform:translate(-50%,-50%);border-radius:50%;z-index:2;pointer-events:none;
+ background:radial-gradient(ellipse at 50% 40%,#ff9d5c,#e0482c 70%);border:3px solid #8a2a18;box-shadow:0 0 14px 4px rgba(255,100,50,.55);transition:background .8s,border-color .8s,box-shadow .8s}
+.fn-tile::before,.fn-tile::after{content:"";position:absolute;inset:-6%;border-radius:50%;border:3px solid rgba(255,130,80,.6);animation:fnHeat 2.2s ease-out infinite}
+.fn-tile::after{animation-delay:1.1s}
+@keyframes fnHeat{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.6,2);opacity:0}}
+.fn-tile.cool{background:radial-gradient(ellipse at 50% 40%,#d3f1ff,#58a8e8 70%);border-color:#1f5a99;box-shadow:0 0 10px 3px rgba(130,200,255,.7)}
+.fn-tile.cool::before,.fn-tile.cool::after{animation:none;opacity:0}
+.fn-tile.wob{animation:fnWob .7s}
+@keyframes fnWob{20%{transform:translate(-50%,-50%) rotate(-8deg) scale(1.1)}55%{transform:translate(-50%,-50%) rotate(8deg) scale(1.1)}100%{transform:translate(-50%,-50%)}}
+.fn-fan{position:absolute;left:67%;top:7%;width:17%;height:auto;transform-origin:20% 90%;z-index:3;pointer-events:none;animation:fnFan 1.4s ease-in-out infinite alternate}
+.fn-fan[data-wind="2"]{animation-duration:.7s}.fn-fan[data-wind="1"]{animation-duration:1.1s;transform:scale(.9)}.fn-fan[data-wind="0"]{animation:none;transform:rotate(-8deg) scale(.8)}
+@keyframes fnFan{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+.fn-gust{position:absolute;left:0;top:30%;width:100%;height:50%;z-index:4;pointer-events:none;opacity:0}
+.fn-gust i{position:absolute;left:10%;width:34%;height:7%;border-top:4px solid rgba(255,255,255,.95);border-radius:50%}
+.fn-gust i:nth-child(1){top:20%}.fn-gust i:nth-child(2){top:48%;left:30%}.fn-gust i:nth-child(3){top:76%;left:6%}
+.fn-gust.on{animation:fnGust 1s ease-out}
+@keyframes fnGust{0%{opacity:0;transform:translateX(-14%)}25%{opacity:1}100%{opacity:0;transform:translateX(70%)}}
+.fn-grp{display:flex;align-items:flex-end;gap:2px}
+.fn-grp .fn-tang{height:clamp(56px,10vh,84px);width:auto}
+.fan.gusty .fn-grp{animation:fnSway .8s ease-in-out}
+@keyframes fnSway{20%{transform:translate(-50%,-88%) rotate(-7deg) translateX(-6px)}55%{transform:translate(-50%,-88%) rotate(7deg) translateX(6px)}100%{transform:translate(-50%,-88%)}}
+.fan .rv-wk.ct-wk{transition:left .7s ease-in-out,top .7s ease-in-out}
+.fan .ct-say.br-whisper{left:50%;top:-30%}
+.fan .rv-mon .ct-say.br-whisper{top:-6%}
+.sd-huo{position:absolute;left:-30%;bottom:0;height:56%;line-height:0;transition:left 1s ease-out;z-index:2}
+.sd-huo img{height:100%;width:auto;display:block}
+.sd-scene.meet .sd-huo{left:6%}
+@media (prefers-reduced-motion:reduce){ .fn-tile,.fn-tile.wob,.fn-fan,.fn-tile::before,.fn-tile::after,.sd-huo{transition:none;animation:none}.fn-gust.on{animation:none;opacity:1}.fan.gusty .fn-grp{animation:none} }
