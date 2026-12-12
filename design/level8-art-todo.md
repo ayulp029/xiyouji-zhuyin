@@ -23,3 +23,7 @@
 
 ## 獎勵／地圖
 - `stamp-level8.png`（號山印章）、`sticker-level8.png`（貼紙「小火花」）、`sticker-bucket.png`（紀念品「小水桶」，做成可蒐集貼紙，目前只存檔 id「小水桶」並顯示圖）、`map/station-8.png`（地圖第 8 站）
+
+## 仍待毛毛（v1.4.44-test）
+- 第 8 關正式美術已整合（blend 6、ex 7、bucket、lamp、memory 4、spark、sparkler、stamp、sticker×2、bg×2、map/station-8）；火火 4 表情沿用。本關無缺圖。
+- **正式花果山站點圖示 `img/map/station-1.png`**：目前是從 `bg-huaguoshan.jpg`（山＋瀑布）裁的圓形暫代，請毛毛畫與 station-2~8 同風格的正式圖（512×512 透底）。

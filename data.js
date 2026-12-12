@@ -31,7 +31,7 @@ const IMG = {
   // 第 4 關（高老莊）：呼嚕嚕四表情（normal 跑、laugh＝pig-hide 大包子擋臉／停下來吃一口、cheeky＝pig-sleepy 打呼、tame 開心）、八戒、蘿蔔、大包子。例詞 8 與拼音 6 是占位（design/level4-art-todo.md）
   pig:{normal:'img/pig-normal.png', laugh:'img/pig-hide.png', cheeky:'img/pig-sleepy.png', tame:'img/pig-tame.png'},
   bajie:'img/bajie.png', carrot:'img/carrot.png', baozi:'img/baozi-big.png',
-  mapStation:{1:'img/map/station-2.png', 2:'img/map/station-3.png', 3:'img/map/station-4.png', 4:'img/map/station-5.png', 5:'img/map/station-6.png', 6:'img/map/station-7.png', 7:'img/map/station-8.png'}, // 地圖第 i 站圖示（index，0 起）
+  mapStation:{0:'img/map/station-1.png', 1:'img/map/station-2.png', 2:'img/map/station-3.png', 3:'img/map/station-4.png', 4:'img/map/station-5.png', 5:'img/map/station-6.png', 6:'img/map/station-7.png', 7:'img/map/station-8.png'}, // 地圖第 i 站圖示（index，0 起）
   // 第 5 關（流沙河）：沙沙四表情、沙悟淨。全是占位（tools-l5/make_placeholders.py），見 design/level5-art-todo.md；img/incoming/level5/style-samples 未接入
   sand:{normal:'img/sand-normal.png', laugh:'img/sand-laugh.png', cheeky:'img/sand-cheeky.png', tame:'img/sand-tame.png'}, wujing:'img/wujing.png',
   // 第 6 關（五莊觀）：參參四表情全是占位（tools-l6/make_placeholders.py），見 design/level6-art-todo.md；角色正式圖未定，style-samples 未接入
