@@ -1,4 +1,4 @@
-// 第 3 關（鷹愁澗）E2E：第 3 站解鎖 → 開場旁白 → 教學 8 步 → 過河（8 片荷葉）＋小島 2 題＋念經挑戰 → 水水變白龍馬結局 → 地圖唐僧騎白龍馬
+// 第 3 關（鷹愁澗）E2E：第 3 站解鎖 → 開場旁白 → 教學 6 步（找詞、找字已拿掉） → 過河（8 片荷葉）＋小島 2 題＋念經挑戰 → 水水變白龍馬結局 → 地圖唐僧騎白龍馬
 // 只測第 3 關（不跑 e2e.mjs 全套）。用法：SHOT_DIR=… node tests/e2e-level3.mjs
 //   需要 playwright：專案外安裝即可，例如  npm i -g playwright  或  PLAYWRIGHT_MODULE=/某處/node_modules/playwright node tests/e2e.mjs
 //   瀏覽器：預設用 playwright 內建 chromium；找不到時改用 CHROME_PATH 或系統的 google-chrome / chromium
@@ -129,18 +129,17 @@ check((await page.textContent('#intro')) === INTRO, '選單出現開場旁白句
 check(await page.evaluate(t=>LEVEL3.intro === t && AUDIO_FILES.includes(t), INTRO), '旁白句在 LEVEL3.intro 與 AUDIO_FILES');
 await page.click('#learn');
 
-// 3) 教學 8 步
-for(let i = 1; i <= 8; i++){
+// 3) 教學 6 步（找詞、找字已拿掉）
+for(let i = 1; i <= 6; i++){
   await phase(page, 'teach-' + i);
   if(i === 1) await page.waitForTimeout(500);
   if(i === 2) await page.waitForTimeout(800);
-  if(i === 3) check((await page.$$eval('.card', n=>n.map(x=>x.textContent).join())).includes('大象'), '找詞：大象／老虎');
-  if(i === 3 || i === 4 || i === 5){ for(const c of await page.$$('.card')){ await c.click(); await page.waitForTimeout(250); } }
-  if(i === 5){ const lab = await page.$$eval('.card small', n=>n.map(x=>x.textContent));
+  if(i === 3){ for(const c of await page.$$('.card')){ await c.click(); await page.waitForTimeout(250); } }
+  if(i === 3){ const lab = await page.$$eval('.card small', n=>n.map(x=>x.textContent));
     check(['大象', '兔子', '牛奶', '老虎'].every(w=>lab.includes(w)), 'ㄉㄊㄋㄌ 記憶圖：' + lab.join('/')); await shot(page, 'l3-05-symbols.png'); }
-  if(i === 6){ await page.click('.choice[data-s="ㄊ"]'); await page.waitForTimeout(300); await page.click('.choice[data-s="ㄉ"]'); }
-  if(i === 7){ for(let k = 0; k < 3; k++){ await page.waitForSelector('#da'); await page.click('#da'); await page.click('#db'); await page.waitForTimeout(2100); } await shot(page, 'l3-07-blend.png'); }
-  if(i === 8) await shot(page, 'l3-08-song.png');
+  if(i === 4){ await page.click('.choice[data-s="ㄊ"]'); await page.waitForTimeout(300); await page.click('.choice[data-s="ㄉ"]'); }
+  if(i === 5){ for(let k = 0; k < 3; k++){ await page.waitForSelector('#da'); await page.click('#da'); await page.click('#db'); await page.waitForTimeout(2100); } await shot(page, 'l3-07-blend.png'); }
+  if(i === 6) await shot(page, 'l3-08-song.png');
   await tapNext(page);
 }
 await phase(page, 'rest');

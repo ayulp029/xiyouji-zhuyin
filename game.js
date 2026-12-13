@@ -184,11 +184,12 @@ function levelMenu(){
   $('#back').onclick=mapScreen;
 }
 
-// ===== 教學場 8 步驟 =====
-const STEPS=[stepPicture,stepSentence,stepWords,stepChars,stepSymbols,stepContrast,stepBlend,stepSong];
+// ===== 教學場 6 步驟 =====
+// 找詞（stepWords）、找字（stepChars）v1.4.50 起不在教學流程中（函式與 words／chars 資料保留）
+const STEPS=[stepPicture,stepSentence,stepSymbols,stepContrast,stepBlend,stepSong];
 let stepIdx=0;
 function frame(title, body, voice){
-  setBg(bgNow()); el(`<div class="row" style="flex-wrap:nowrap">${IMG.tangseng?pic(IMG.tangseng.talk,'唐僧','wukong sm" id="ts'):''}${wkHTML('point','sm','wkt')}<div class="step tag">教學 ${stepIdx+1} / 8　${title}</div></div>${body}
+  setBg(bgNow()); el(`<div class="row" style="flex-wrap:nowrap">${IMG.tangseng?pic(IMG.tangseng.talk,'唐僧','wukong sm" id="ts'):''}${wkHTML('point','sm','wkt')}<div class="step tag">教學 ${stepIdx+1} / ${STEPS.length}　${title}</div></div>${body}
    <div class="say" id="say">${voice||''}</div>
    <div class="row"><button class="btn gray" id="home">🗺️</button><button class="btn green" id="next" style="visibility:hidden">下一步 ▶</button></div>`);
   setPhase('teach-'+(stepIdx+1));

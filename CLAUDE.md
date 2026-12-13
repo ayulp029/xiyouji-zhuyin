@@ -5,7 +5,7 @@
 ## 檔案地圖
 - `index.html`：進入點，`data-version`、`app-version`、所有 `?v=` 要一起改（避免 iPad 快取）；音檔 URL 也要帶同樣的 `?v=`（由 `audio.js` 的 `audioUrl` 自動讀 `data-version` 加上）
 - `data.js`：`LEVEL1`/`LEVEL2`（`LEVELS` 依地圖順序）、圖檔對照 IMG、`AUDIO_FILES`（預載清單）。關卡差異（句子、對比題、T5 題幹、結局 `ending`、妖怪圖 `monster.faces`）全在關卡資料，game.js 用 `L` 讀取，新增關卡照 LEVEL2 格式加；前一關 cleared 才解鎖下一站
-- `game.js`：畫面流程（開始、地圖、教學 8 步、休息點、對戰、過關）
+- `game.js`：畫面流程（開始、地圖、教學 6 步、休息點、對戰、過關）
 - `cave.js`：v1.4.0 水簾洞（37 音卡片、兌換、洞裡妖怪複習）、地圖隊伍、金箍棒連擊、唐僧念經挑戰；測試 `SHOT_DIR=… node tests/e2e-cave.mjs`。設計見 design/growth-system.md；存檔仍是 `xiyou-zhuyin-v1`（levels[].peaches、cave:{heard,spent,owned,allHeard}）
 - `audio.js`：`say()` 優先播 `audio/<句子>.mp3`，沒有檔退回瀏覽器 TTS；一次只念一句
 - `audio/lines.json`：第 1 關全部台詞（key = say 的字串；tts_text 給 ElevenLabs）
@@ -68,7 +68,7 @@
 
 ## 第 3 關：鷹愁澗（v1.4.20-test）
 - `LEVEL3`（data.js）：句子「小龍愛玩水，大象和老虎來看。」；例詞 ㄉ大象/蛋糕 ㄊ兔子/太陽 ㄋ牛奶/小鳥 ㄌ老虎/蘿蔔；比一比 ㄊ vs ㄉ（只用聽、不描述字形）；拼音 大兔梨拿泥路（教學前 3 個）；開場旁白「這一關，你和悟空一起過河。」（回到「跟悟空一起」視角）。
-- 流程：教學 8 步 → 過河 8 題（`L.river`；`riverHTML`/`riverHop`；每答對一片荷葉浮上來、悟空跳一格；答錯腳下荷葉晃、水水噴水，悟空絕不掉水）→ 第 8 題後跳上小島（pos 9）→ 小島 2 題打水水 → 唐僧念經（第 11 題）→ `victory()` 的分身圈＋水水認輸 → `baimaEnding()`：水水變白龍馬、唐僧騎上去「白龍馬，謝謝你。」→ 印章＋貼紙。`PATHSC()` 讓第 2 關爬山與第 3 關過河共用 nextQ/pick/monkChallenge。
+- 流程：教學 6 步 → 過河 8 題（`L.river`；`riverHTML`/`riverHop`；每答對一片荷葉浮上來、悟空跳一格；答錯腳下荷葉晃、水水噴水，悟空絕不掉水）→ 第 8 題後跳上小島（pos 9）→ 小島 2 題打水水 → 唐僧念經（第 11 題）→ `victory()` 的分身圈＋水水認輸 → `baimaEnding()`：水水變白龍馬、唐僧騎上去「白龍馬，謝謝你。」→ 印章＋貼紙。`PATHSC()` 讓第 2 關爬山與第 3 關過河共用 nextQ/pick/monkChallenge。
 - 測試鉤子：`#rwk[data-pos]`＝悟空所在格（0 岸、1–8 荷葉、9 小島）、`.rv-leaf.on` 數量；phase 多了 `baima`。
 - 地圖：`img/map-10.svg`（`tools-l3/make_placeholders.py` 產生，10 站，`MAP_POS` 已對齊）；隊伍精靈 `img/map/{wukong-staff,tangseng-follow,tangseng-baima}.png`（占位）；第 3 關過關後 `.pm.tang.horse`（唐僧騎白龍馬）。水簾洞多水水（`MON_IN_CAVE.water`）。舊 `img/map.jpg`（11 站）已不用。
 - **v1.4.19 官方美術已接入**：`bg-yingchou.jpg`（教學）、`bg-yingchou-battle.jpg`（對戰／過河）、`lotus.png`（512×384，缺口形狀與占位不同）、`island.png`（640×440）、水水 4 表情（366/352/411/369×512，來自 level3-v2 新版，非舊版太 Q 的）、`baima.png`（608×512 側面奔跑）。皆已覆蓋 img/ 同名占位；寬度不一但 `.mon-img` 以高度對齊、`.rd-horse img` height:100%，目視無變形、無裁切，未改 CSS，也未做河面色調微調（荷葉與河面對比足夠）。jpg 需手動 cp（sync-art.sh 只處理 png）。以下「占位」敘述中，上述檔案已是正式圖，只剩隊伍精靈與地圖 SVG 仍是占位。
@@ -187,3 +187,8 @@
 - 毛毛正式圖已換入 `img/`（扇扇 4 表情、fan、bg-huoyan／-battle、memory-an/en/ang/eng、ex-安全帽/枕頭/燈/糖果/門、blend-山/燈/盤/糖/門/風、stamp/sticker-level9、sticker-fan、`map/station-9.png`）與花果山 `map/station-1.png`（取代暫代圖）。盤子／房子／風箏沿用舊圖。`blend-山` 毛毛可能重畫，同名覆蓋即可。
 - 可選圖已採用：`fan-hot.png`／`fan-cool.png` 當熱地／涼地（`.fn-tile` 背景圖，保留熱氣波紋；注意舊 `.fn-tile.cool` 的 `background` 簡寫會重置尺寸，已改簡寫）、`gust.png` 當風弧（`.fn-gust`）。
 - 對戰背景偏紅：`.climb.fan::before` 用 `--bg` 畫背景並 `filter:saturate(.72)`（game.js 的 fanHTML 改傳 `--bg`），角色不受影響。山頂隊伍位置（v1.4.48）保留。
+
+## 教學改 6 步（v1.4.50-test）
+- 通用教學流程：看圖說話、念句子、認符號、比一比、拼音、兒歌共 6 步（`game.js` 的 `STEPS`，標籤「教學 x / ${STEPS.length}」由陣列長度算出；phase＝`teach-1`…`teach-6`）。找詞（`stepWords`）、找字（`stepChars`）兩個函式與各關 `words`／`chars` 資料保留，只是不在 `STEPS` 裡。教學步驟沒有其他固定索引（第 2 關悟空被壓住是 `stepPicture` 依 `pictureHero` 判斷；存檔只記 `learned`）。
+- e2e：教學迴圈 `teach-1..6`（認符號＝3、比一比＝4、拼音＝5、兒歌＝6）。
+- `record-lines.json` 移除只被找詞／找字使用的 25 條（找一找，X在哪裡？／Y在哪裡？／X的字），現為 223 條（need 43、done 166、ok 14）。詞本身（呼嚕嚕、大門、菜園）仍是看圖說話圖卡，保留，`where` 已改。對應 mp3 與 `audio/lines.json` 不動。

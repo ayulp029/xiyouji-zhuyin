@@ -543,31 +543,6 @@
   "status": "done"
  },
  {
-  "id": "r50",
-  "level": 3,
-  "levelName": "鷹愁澗",
-  "key": "找一找，大象在哪裡？",
-  "read": "找一找，大象在哪裡？",
-  "song": false,
-  "big": false,
-  "where": "第 3 關 鷹愁澗：教學3",
-  "hint": "",
-  "state": "已在遊戲裡（建議再聽）",
-  "target": "audio/找一找，大象在哪裡？.mp3",
-  "ai": [
-   {
-    "label": "聽目前遊戲用的音（Freddy 錄的）",
-    "src": "audio/找一找，大象在哪裡？.mp3"
-   }
-  ],
-  "reviewCodes": [
-   "r50"
-  ],
-  "source": "wired",
-  "reviewStatus": "PASS",
-  "status": "done"
- },
- {
   "id": "r52",
   "level": 3,
   "levelName": "鷹愁澗",
@@ -821,7 +796,7 @@
   "read": "呼嚕嚕",
   "song": false,
   "big": true,
-  "where": "第 4 關 高老莊：教學 1、找詞",
+  "where": "第 4 關 高老莊：教學 1",
   "hint": "只念這個詞，念清楚、自然就好。",
   "state": "尚未接入遊戲（AI 版待確認）",
   "target": "audio/呼嚕嚕.mp3",
@@ -837,32 +812,6 @@
   ],
   "source": "unfiled",
   "reviewStatus": "SUSPECT",
-  "status": "done"
- },
- {
-  "id": "r118",
-  "level": 4,
-  "levelName": "高老莊",
-  "key": "呼嚕嚕的呼",
-  "read": "呼嚕嚕的呼",
-  "song": false,
-  "big": false,
-  "where": "第 4 關 高老莊：教學 4",
-  "hint": "",
-  "state": "尚未接入遊戲（AI 版待確認）",
-  "target": "audio/呼嚕嚕的呼.mp3",
-  "ai": [
-   {
-    "label": "聽目前遊戲用的音（Freddy 錄的）",
-    "src": "audio/呼嚕嚕的呼.mp3"
-   }
-  ],
-  "reviewCodes": [
-   "r99",
-   "r118"
-  ],
-  "source": "unfiled",
-  "reviewStatus": "PASS（勉強，一家 ASR 有疑慮）",
   "status": "done"
  },
  {
@@ -980,7 +929,7 @@
   "read": "菜園",
   "song": false,
   "big": true,
-  "where": "第 4 關 高老莊：教學 1、找詞",
+  "where": "第 4 關 高老莊：教學 1",
   "hint": "只念這個詞，念清楚、自然就好。",
   "state": "尚未接入遊戲（AI 版待確認）",
   "target": "audio/菜園.mp3",
@@ -1176,29 +1125,6 @@
   "status": "done"
  },
  {
-  "id": "W04",
-  "level": 4,
-  "levelName": "高老莊",
-  "key": "呼嚕嚕在哪裡？",
-  "read": "呼嚕嚕在哪裡？",
-  "song": false,
-  "big": false,
-  "where": "第 4 關 高老莊：教學 3",
-  "hint": "",
-  "state": "已在遊戲裡（建議再聽）",
-  "target": "audio/呼嚕嚕在哪裡？.mp3",
-  "ai": [
-   {
-    "label": "聽目前遊戲用的音（Freddy 錄的）",
-    "src": "audio/呼嚕嚕在哪裡？.mp3"
-   }
-  ],
-  "reviewCodes": [],
-  "source": "wired",
-  "reviewStatus": "PASS",
-  "status": "done"
- },
- {
   "id": "W05",
   "level": 4,
   "levelName": "高老莊",
@@ -1383,29 +1309,6 @@
   "status": "done"
  },
  {
-  "id": "W13",
-  "level": 4,
-  "levelName": "高老莊",
-  "key": "狗狗的狗",
-  "read": "狗狗的狗",
-  "song": false,
-  "big": false,
-  "where": "第 4 關 高老莊：教學 4",
-  "hint": "",
-  "state": "已在遊戲裡（建議再聽）",
-  "target": "audio/狗狗的狗.mp3",
-  "ai": [
-   {
-    "label": "聽目前遊戲用的音（Freddy 錄的）",
-    "src": "audio/狗狗的狗.mp3"
-   }
-  ],
-  "reviewCodes": [],
-  "source": "wired",
-  "reviewStatus": "PASS",
-  "status": "done"
- },
- {
   "id": "W14",
   "level": 4,
   "levelName": "高老莊",
@@ -1561,29 +1464,6 @@
    {
     "label": "聽目前遊戲用的音（Freddy 錄的）",
     "src": "audio/哪一個是蝴蝶的.mp3"
-   }
-  ],
-  "reviewCodes": [],
-  "source": "wired",
-  "reviewStatus": "PASS",
-  "status": "done"
- },
- {
-  "id": "W21",
-  "level": 4,
-  "levelName": "高老莊",
-  "key": "找一找，狗狗在哪裡？",
-  "read": "找一找，狗狗在哪裡？",
-  "song": false,
-  "big": false,
-  "where": "第 4 關 高老莊：教學 3",
-  "hint": "",
-  "state": "已在遊戲裡（建議再聽）",
-  "target": "audio/找一找，狗狗在哪裡？.mp3",
-  "ai": [
-   {
-    "label": "聽目前遊戲用的音（Freddy 錄的）",
-    "src": "audio/找一找，狗狗在哪裡？.mp3"
    }
   ],
   "reviewCodes": [],
@@ -1807,81 +1687,6 @@
   "status": "done"
  },
  {
-  "id": "r142",
-  "level": 5,
-  "levelName": "流沙河",
-  "key": "找一找，氣球在哪裡？",
-  "read": "找一找，氣球在哪裡？",
-  "song": false,
-  "big": false,
-  "where": "第 5 關 流沙河：教學找字",
-  "hint": "",
-  "state": "Freddy 本人錄音（第二批），已放進遊戲",
-  "target": "audio/找一找，氣球在哪裡？.mp3",
-  "ai": [
-   {
-    "label": "聽目前遊戲用的音（Freddy 錄的）",
-    "src": "audio/找一找，氣球在哪裡？.mp3"
-   }
-  ],
-  "reviewCodes": [
-   "r142"
-  ],
-  "source": "unfiled",
-  "reviewStatus": "PASS（勉強，一家 ASR 有疑慮）",
-  "status": "done"
- },
- {
-  "id": "r143",
-  "level": 5,
-  "levelName": "流沙河",
-  "key": "氣球的氣",
-  "read": "氣球的氣",
-  "song": false,
-  "big": false,
-  "where": "第 5 關 流沙河：教學找字",
-  "hint": "",
-  "state": "Freddy 本人錄音（第二批），已放進遊戲",
-  "target": "audio/氣球的氣.mp3",
-  "ai": [
-   {
-    "label": "聽目前遊戲用的音（Freddy 錄的）",
-    "src": "audio/氣球的氣.mp3"
-   }
-  ],
-  "reviewCodes": [
-   "r143"
-  ],
-  "source": "unfiled",
-  "reviewStatus": "PASS（勉強，一家 ASR 有疑慮）",
-  "status": "done"
- },
- {
-  "id": "r144",
-  "level": 5,
-  "levelName": "流沙河",
-  "key": "西瓜的西",
-  "read": "西瓜的西",
-  "song": false,
-  "big": false,
-  "where": "第 5 關 流沙河：教學找字",
-  "hint": "",
-  "state": "Freddy 本人錄音（第二批），已放進遊戲",
-  "target": "audio/西瓜的西.mp3",
-  "ai": [
-   {
-    "label": "聽目前遊戲用的音（Freddy 錄的）",
-    "src": "audio/西瓜的西.mp3"
-   }
-  ],
-  "reviewCodes": [
-   "r144"
-  ],
-  "source": "unfiled",
-  "reviewStatus": "SUSPECT",
-  "status": "done"
- },
- {
   "id": "r145",
   "level": 5,
   "levelName": "流沙河",
@@ -1889,7 +1694,7 @@
   "read": "哪一個是西瓜的",
   "song": false,
   "big": false,
-  "where": "第 5 關 流沙河：教學找字",
+  "where": "第 5 關 流沙河：對戰 T5",
   "hint": "",
   "state": "Freddy 本人錄音（第二批），已放進遊戲",
   "target": "audio/哪一個是西瓜的.mp3",
@@ -2487,31 +2292,6 @@
   "status": "ok"
  },
  {
-  "id": "W30",
-  "level": 5,
-  "levelName": "流沙河",
-  "key": "西瓜在哪裡？",
-  "read": "西瓜在哪裡？",
-  "song": false,
-  "big": false,
-  "where": "第 5 關 流沙河：教學找字",
-  "hint": "",
-  "state": "已在遊戲裡（建議再聽）",
-  "target": "audio/西瓜在哪裡？.mp3",
-  "ai": [
-   {
-    "label": "目前遊戲用的音",
-    "src": "audio/西瓜在哪裡？.mp3"
-   }
-  ],
-  "reviewCodes": [],
-  "source": "wired",
-  "reviewStatus": "PASS",
-  "verdict": "OK",
-  "reason": "兩個語音辨識都唸對，每個字的聲調都相符，沒有異常",
-  "status": "ok"
- },
- {
   "id": "W31",
   "level": 5,
   "levelName": "流沙河",
@@ -2519,7 +2299,7 @@
   "read": "哪一個是氣球的",
   "song": false,
   "big": false,
-  "where": "第 5 關 流沙河：教學找字",
+  "where": "第 5 關 流沙河：對戰 T5",
   "hint": "",
   "state": "Freddy 本人錄音（第二批），已放進遊戲",
   "target": "audio/哪一個是氣球的.mp3",
@@ -2724,81 +2504,6 @@
   ],
   "source": "unfiled",
   "reviewStatus": "PASS（勉強，一家 ASR 有疑慮）",
-  "status": "done"
- },
- {
-  "id": "r175",
-  "level": 6,
-  "levelName": "五莊觀",
-  "key": "找一找，獅子在哪裡？",
-  "read": "找一找，獅子在哪裡？",
-  "song": false,
-  "big": false,
-  "where": "第 6 關 五莊觀：教學 3",
-  "hint": "",
-  "state": "Freddy 本人錄音（第二批），已放進遊戲",
-  "target": "audio/找一找，獅子在哪裡？.mp3",
-  "ai": [
-   {
-    "label": "聽目前遊戲用的音（Freddy 錄的）",
-    "src": "audio/找一找，獅子在哪裡？.mp3"
-   }
-  ],
-  "reviewCodes": [
-   "r175"
-  ],
-  "source": "unfiled",
-  "reviewStatus": "SUSPECT",
-  "status": "done"
- },
- {
-  "id": "r176",
-  "level": 6,
-  "levelName": "五莊觀",
-  "key": "獅子的獅",
-  "read": "獅子的獅",
-  "song": false,
-  "big": false,
-  "where": "第 6 關 五莊觀：教學 3",
-  "hint": "",
-  "state": "Freddy 本人錄音（第二批），已放進遊戲",
-  "target": "audio/獅子的獅.mp3",
-  "ai": [
-   {
-    "label": "聽目前遊戲用的音（Freddy 錄的）",
-    "src": "audio/獅子的獅.mp3"
-   }
-  ],
-  "reviewCodes": [
-   "r176"
-  ],
-  "source": "unfiled",
-  "reviewStatus": "SUSPECT",
-  "status": "done"
- },
- {
-  "id": "r177",
-  "level": 6,
-  "levelName": "五莊觀",
-  "key": "草莓的草",
-  "read": "草莓的草",
-  "song": false,
-  "big": false,
-  "where": "第 6 關 五莊觀：教學 3",
-  "hint": "",
-  "state": "Freddy 本人錄音（第二批），已放進遊戲",
-  "target": "audio/草莓的草.mp3",
-  "ai": [
-   {
-    "label": "聽目前遊戲用的音（Freddy 錄的）",
-    "src": "audio/草莓的草.mp3"
-   }
-  ],
-  "reviewCodes": [
-   "r177"
-  ],
-  "source": "unfiled",
-  "reviewStatus": "SUSPECT",
   "status": "done"
  },
  {
@@ -3462,29 +3167,6 @@
   "status": "ok"
  },
  {
-  "id": "W35",
-  "level": 6,
-  "levelName": "五莊觀",
-  "key": "草莓在哪裡？",
-  "read": "草莓在哪裡？",
-  "song": false,
-  "big": false,
-  "where": "第 6 關 五莊觀：教學 3",
-  "hint": "",
-  "state": "Freddy 本人錄音（第二批），已放進遊戲",
-  "target": "audio/草莓在哪裡？.mp3",
-  "ai": [
-   {
-    "label": "聽目前遊戲用的音（Freddy 錄的）",
-    "src": "audio/草莓在哪裡？.mp3"
-   }
-  ],
-  "reviewCodes": [],
-  "source": "wired",
-  "reviewStatus": "PASS",
-  "status": "done"
- },
- {
   "id": "W36",
   "level": 6,
   "levelName": "五莊觀",
@@ -3697,108 +3379,6 @@
   ],
   "reviewCodes": [
    "r216"
-  ],
-  "source": "unfiled",
-  "reviewStatus": "SUSPECT",
-  "status": "done"
- },
- {
-  "id": "r217",
-  "level": 7,
-  "levelName": "白虎嶺",
-  "key": "找一找，雨傘在哪裡？",
-  "read": "找一找，雨傘在哪裡？",
-  "song": false,
-  "big": false,
-  "where": "第 7 關 白虎嶺：教學 3",
-  "hint": "",
-  "state": "Freddy 本人錄音（第二批），已放進遊戲",
-  "target": "audio/找一找，雨傘在哪裡？.mp3",
-  "ai": [
-   {
-    "label": "聽目前遊戲用的音（Freddy 錄的）",
-    "src": "audio/找一找，雨傘在哪裡？.mp3"
-   }
-  ],
-  "reviewCodes": [
-   "r217"
-  ],
-  "source": "unfiled",
-  "reviewStatus": "PASS（勉強，一家 ASR 有疑慮）",
-  "status": "done"
- },
- {
-  "id": "r218",
-  "level": 7,
-  "levelName": "白虎嶺",
-  "key": "椰子在哪裡？",
-  "read": "椰子在哪裡？",
-  "song": false,
-  "big": false,
-  "where": "第 7 關 白虎嶺：教學 3",
-  "hint": "",
-  "state": "已在遊戲裡（AI 版，兩家語音辨識乾淨 PASS）",
-  "target": "audio/椰子在哪裡？.mp3",
-  "ai": [
-   {
-    "label": "目前遊戲用的音",
-    "src": "audio/椰子在哪裡？.mp3"
-   }
-  ],
-  "reviewCodes": [
-   "r218"
-  ],
-  "source": "wired",
-  "reviewStatus": "PASS",
-  "verdict": "OK",
-  "reason": "兩個語音辨識都唸對，每個字的聲調都相符，沒有異常",
-  "status": "ok"
- },
- {
-  "id": "r219",
-  "level": 7,
-  "levelName": "白虎嶺",
-  "key": "雨傘的雨",
-  "read": "雨傘的雨",
-  "song": false,
-  "big": false,
-  "where": "第 7 關 白虎嶺：教學 3",
-  "hint": "",
-  "state": "Freddy 本人錄音（第二批），已放進遊戲",
-  "target": "audio/雨傘的雨.mp3",
-  "ai": [
-   {
-    "label": "聽目前遊戲用的音（Freddy 錄的）",
-    "src": "audio/雨傘的雨.mp3"
-   }
-  ],
-  "reviewCodes": [
-   "r219"
-  ],
-  "source": "unfiled",
-  "reviewStatus": "SUSPECT",
-  "status": "done"
- },
- {
-  "id": "r220",
-  "level": 7,
-  "levelName": "白虎嶺",
-  "key": "椰子的椰",
-  "read": "椰子的椰",
-  "song": false,
-  "big": false,
-  "where": "第 7 關 白虎嶺：教學 3",
-  "hint": "「椰」念 ㄧㄝˊ。",
-  "state": "Freddy 本人錄音（第二批），已放進遊戲",
-  "target": "audio/椰子的椰.mp3",
-  "ai": [
-   {
-    "label": "聽目前遊戲用的音（Freddy 錄的）",
-    "src": "audio/椰子的椰.mp3"
-   }
-  ],
-  "reviewCodes": [
-   "r220"
   ],
   "source": "unfiled",
   "reviewStatus": "SUSPECT",
@@ -4646,98 +4226,6 @@
   "status": "done"
  },
  {
-  "id": "L8-07",
-  "level": 8,
-  "levelName": "號山",
-  "key": "找一找，杯子在哪裡？",
-  "read": "找一找，杯子在哪裡？",
-  "song": false,
-  "big": false,
-  "where": "第 8 關 號山：教學找字",
-  "hint": "",
-  "state": "Freddy 本人錄音（第二批），已放進遊戲",
-  "target": "audio/找一找，杯子在哪裡？.mp3",
-  "ai": [
-   {
-    "label": "聽目前遊戲用的音（Freddy 錄的）",
-    "src": "audio/找一找，杯子在哪裡？.mp3"
-   }
-  ],
-  "reviewCodes": [],
-  "source": "level8",
-  "reviewStatus": "",
-  "status": "done"
- },
- {
-  "id": "L8-08",
-  "level": 8,
-  "levelName": "號山",
-  "key": "桃子在哪裡？",
-  "read": "桃子在哪裡？",
-  "song": false,
-  "big": false,
-  "where": "第 8 關 號山：教學找字",
-  "hint": "",
-  "state": "Freddy 本人錄音（第二批），已放進遊戲",
-  "target": "audio/桃子在哪裡？.mp3",
-  "ai": [
-   {
-    "label": "聽目前遊戲用的音（Freddy 錄的）",
-    "src": "audio/桃子在哪裡？.mp3"
-   }
-  ],
-  "reviewCodes": [],
-  "source": "level8",
-  "reviewStatus": "",
-  "status": "done"
- },
- {
-  "id": "L8-09",
-  "level": 8,
-  "levelName": "號山",
-  "key": "杯子的杯",
-  "read": "杯子的杯",
-  "song": false,
-  "big": false,
-  "where": "第 8 關 號山：教學找字",
-  "hint": "",
-  "state": "Freddy 本人錄音（第二批），已放進遊戲",
-  "target": "audio/杯子的杯.mp3",
-  "ai": [
-   {
-    "label": "聽目前遊戲用的音（Freddy 錄的）",
-    "src": "audio/杯子的杯.mp3"
-   }
-  ],
-  "reviewCodes": [],
-  "source": "level8",
-  "reviewStatus": "",
-  "status": "done"
- },
- {
-  "id": "L8-10",
-  "level": 8,
-  "levelName": "號山",
-  "key": "桃子的桃",
-  "read": "桃子的桃",
-  "song": false,
-  "big": false,
-  "where": "第 8 關 號山：教學找字",
-  "hint": "",
-  "state": "Freddy 本人錄音（第二批），已放進遊戲",
-  "target": "audio/桃子的桃.mp3",
-  "ai": [
-   {
-    "label": "聽目前遊戲用的音（Freddy 錄的）",
-    "src": "audio/桃子的桃.mp3"
-   }
-  ],
-  "reviewCodes": [],
-  "source": "level8",
-  "reviewStatus": "",
-  "status": "done"
- },
- {
   "id": "L8-11",
   "level": 8,
   "levelName": "號山",
@@ -5530,46 +5018,6 @@
   "reason": "audio/ 沒有檔，第 9 關新台詞"
  },
  {
-  "id": "L9-06",
-  "level": 9,
-  "levelName": "火焰山",
-  "key": "找一找，糖果在哪裡？",
-  "read": "找一找，糖果在哪裡？",
-  "song": false,
-  "big": false,
-  "where": "第 9 關 火焰山：教學找詞",
-  "hint": "",
-  "state": "目前沒有 mp3，退回裝置語音（只在測試站）；錄好放進 audio/ 就會自動播",
-  "target": "audio/找一找，糖果在哪裡？.mp3",
-  "ai": [],
-  "reviewCodes": [],
-  "source": "level9-stage3",
-  "reviewStatus": "",
-  "status": "need",
-  "verdict": "NEEDFILE",
-  "reason": "audio/ 沒有檔，第 9 關新台詞"
- },
- {
-  "id": "L9-07",
-  "level": 9,
-  "levelName": "火焰山",
-  "key": "大門在哪裡？",
-  "read": "大門在哪裡？",
-  "song": false,
-  "big": false,
-  "where": "第 9 關 火焰山：教學找詞",
-  "hint": "",
-  "state": "目前沒有 mp3，退回裝置語音（只在測試站）；錄好放進 audio/ 就會自動播",
-  "target": "audio/大門在哪裡？.mp3",
-  "ai": [],
-  "reviewCodes": [],
-  "source": "level9-stage3",
-  "reviewStatus": "",
-  "status": "need",
-  "verdict": "NEEDFILE",
-  "reason": "audio/ 沒有檔，第 9 關新台詞"
- },
- {
   "id": "L9-08",
   "level": 9,
   "levelName": "火焰山",
@@ -5577,50 +5025,10 @@
   "read": "大門",
   "song": false,
   "big": true,
-  "where": "第 9 關 火焰山：教學找詞（點到卡片時念）",
+  "where": "第 9 關 火焰山：教學 1（點圖卡時念）",
   "hint": "只念這個詞，念清楚、自然就好。",
   "state": "目前沒有 mp3，退回裝置語音（只在測試站）；錄好放進 audio/ 就會自動播",
   "target": "audio/大門.mp3",
-  "ai": [],
-  "reviewCodes": [],
-  "source": "level9-stage3",
-  "reviewStatus": "",
-  "status": "need",
-  "verdict": "NEEDFILE",
-  "reason": "audio/ 沒有檔，第 9 關新台詞"
- },
- {
-  "id": "L9-09",
-  "level": 9,
-  "levelName": "火焰山",
-  "key": "糖果的糖",
-  "read": "糖果的糖",
-  "song": false,
-  "big": false,
-  "where": "第 9 關 火焰山：教學找字",
-  "hint": "",
-  "state": "目前沒有 mp3，退回裝置語音（只在測試站）；錄好放進 audio/ 就會自動播",
-  "target": "audio/糖果的糖.mp3",
-  "ai": [],
-  "reviewCodes": [],
-  "source": "level9-stage3",
-  "reviewStatus": "",
-  "status": "need",
-  "verdict": "NEEDFILE",
-  "reason": "audio/ 沒有檔，第 9 關新台詞"
- },
- {
-  "id": "L9-10",
-  "level": 9,
-  "levelName": "火焰山",
-  "key": "大門的門",
-  "read": "大門的門",
-  "song": false,
-  "big": false,
-  "where": "第 9 關 火焰山：教學找字",
-  "hint": "",
-  "state": "目前沒有 mp3，退回裝置語音（只在測試站）；錄好放進 audio/ 就會自動播",
-  "target": "audio/大門的門.mp3",
   "ai": [],
   "reviewCodes": [],
   "source": "level9-stage3",

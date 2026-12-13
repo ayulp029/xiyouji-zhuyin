@@ -123,19 +123,18 @@ log('browser', browser.version());
   await page.waitForTimeout(900); await shot(page, '02-teach.png');
   await tapNext(page);                                                        // 1 看圖說話
   await phase(page, 'teach-2'); await tapNext(page);                          // 2 認句子
-  await phase(page, 'teach-3'); for(const c of await page.$$('.card')) await c.click(); await tapNext(page); // 3 找詞
-  await phase(page, 'teach-4'); for(const c of await page.$$('.card')) await c.click(); await tapNext(page); // 4 找字
-  await phase(page, 'teach-5'); for(const c of await page.$$('.card')){ await c.click(); await page.waitForTimeout(150); } await tapNext(page); // 5 認符號
-  await phase(page, 'teach-6'); await page.click('.choice[data-s="ㄅ"]'); await page.waitForTimeout(500); // 6 比一比：先答錯再答對
+  await phase(page, 'teach-3'); if(!(await page.textContent('.step.tag')).includes('教學 3 / 6')) errors.push('教學標籤不是 3 / 6');
+  for(const c of await page.$$('.card')){ await c.click(); await page.waitForTimeout(150); } await tapNext(page); // 3 認符號（找詞、找字已拿掉）
+  await phase(page, 'teach-4'); await page.click('.choice[data-s="ㄅ"]'); await page.waitForTimeout(500); // 4 比一比：先答錯再答對
   await page.click('.choice[data-s="ㄇ"]'); await tapNext(page);
-  await phase(page, 'teach-7');                                               // 7 拼一拼：第 1 個用拖曳，其餘用「點 a 再點 b」
+  await phase(page, 'teach-5');                                               // 5 拼一拼：第 1 個用拖曳，其餘用「點 a 再點 b」
   { const a = await (await page.$('#da')).boundingBox(), b = await (await page.$('#db')).boundingBox();
     await page.mouse.move(a.x + a.width / 2, a.y + a.height / 2); await page.mouse.down();
     await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps: 8 }); await page.mouse.up(); }
   for(let i = 0; i < 2; i++){ await page.waitForFunction(n=>document.querySelector('#bz .step')?.textContent.startsWith(`第 ${n}`), i + 2, { timeout: 8000 });
     await page.click('#da'); await page.click('#db'); }
   await tapNext(page);
-  await phase(page, 'teach-8'); await page.click('#song'); await tapNext(page); // 8 兒歌
+  await phase(page, 'teach-6'); await page.click('#song'); await tapNext(page); // 6 兒歌
   await phase(page, 'rest');
 
   // 對戰
@@ -209,15 +208,11 @@ for(const [tag, vw, vh] of [['ipad-portrait', 820, 1180], ['ipad-landscape', 118
   if(!await inView('#learn, #back')) errors.push(`[${tag}] 選單按鈕不在畫面內`);
   await page.tap('#learn'); await phase(page, 'teach-1'); await tapNext(page);
   await phase(page, 'teach-2'); await tapNext(page);
-  await phase(page, 'teach-3');
-  if((await page.evaluate(()=>window.__sp.log)).includes('找到了，木頭！鼻子！')) errors.push(`[${tag}] 找詞還是先講答案`);
-  for(const c of await page.$$('.card')) await c.tap(); await tapNext(page);
-  await phase(page, 'teach-4'); for(const c of await page.$$('.card')) await c.tap(); await tapNext(page);
-  await phase(page, 'teach-5'); await page.waitForTimeout(300);
+  await phase(page, 'teach-3'); await page.waitForTimeout(300);
   if(!(await page.evaluate(()=>window.__sp.log)).includes('點一點每個符號，聽它的聲音')) errors.push(`[${tag}] 認符號開場沒有唸`);
   for(const c of await page.$$('.card')){ await c.tap(); await page.waitForTimeout(150); } await tapNext(page);
-  await phase(page, 'teach-6'); await page.tap('.choice[data-s="ㄇ"]'); await tapNext(page);
-  await phase(page, 'teach-7'); await page.waitForTimeout(500);
+  await phase(page, 'teach-4'); await page.tap('.choice[data-s="ㄇ"]'); await tapNext(page);
+  await phase(page, 'teach-5'); await page.waitForTimeout(500);
   if(!await page.evaluate(()=>document.querySelector('#da').classList.contains('nudge'))) errors.push(`[${tag}] 拼讀沒有提示起點`);
   if(!await inView('#da, #db, #home')) errors.push(`[${tag}] 拼讀卡片不在畫面內`);
   await shot(page, tag === 'ipad-portrait' ? 'level1-ipad.png' : 'level1-ipad-landscape.png');
