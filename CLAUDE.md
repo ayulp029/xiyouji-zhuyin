@@ -212,3 +212,8 @@
 - **測試**：`SHOT_DIR=… node tests/e2e-wardrobe.mjs`（390×844：買武器／衣服／帽子→衣櫃換裝→換回→重新載入→地圖→舊存檔遷移→兒歌逐句截圖）。`e2e-cave.mjs` 的兌換步驟已改成先點分頁。
 - **導覽發亮**（補 N1 清單）：`#snext` 加進主要（`GO_MAIN`）；`#wardx`（回水簾洞）加進次要（`GO_SOFT`，與 `#shopx` 同級）。`#srep`、`#wardbtn`、商店／衣櫃分頁、裝備選項、`#buy`／`#nobuy` 不發亮。
 - 語音：沒有新增任何 mp3／TTS。新品名稱（閃亮金箍棒…）在商店「換○○嗎？」沿用既有 `say`（沒有檔，退回裝置語音，和原本帽子／戰袍相同）；換裝用既有的「換好了！」。若 Freddy 要錄新品名，加進 record-lines。
+
+## 衣櫃正式美術（v1.4.52-test）
+- 毛毛的衣櫃正式圖已換入：`img/wardrobe/outfit-robe-{stand,happy,point,cast,spin,trapped}.png`（戰袍 6 姿勢，與 `wukong-<pose>.png` 同尺寸）、`hat/glow/cloud/fan/bell.png`；`lantern.png`、`flowers.png` 放新建的 `img/shop/`（CAVE_SHOP 路徑不變）。第 9 關 `img/blend-山.png` 換成新的雪山圖。`img/incoming/wardrobe/` 原檔不動。
+- `data.js WARDROBE.outfit.robe.img` 現在 6 姿勢齊全（`wkSrc` 不再退回預設衣服；`WK_EYES` 只有 stand／point，其餘姿勢沒有眨眼，與戰袍無關）。武器疊圖位置改成**每個姿勢各一組**（圖寬不同：stand 276、point 406、happy 387、cast 496、spin 512、trapped 596，高都 512，w% 依此換算，讓實際大小一致）：glow 改 `under:true`（星光環畫在悟空後面，不擋臉；trapped 不畫）；雲各姿勢縮放；fan／bell 各姿勢放在身旁。地圖小圖用 stand 那組。
+- 測試：`tests/e2e-wardrobe.mjs` 的教學 point 改檢查 `outfit-robe-point`，並新增 6 姿勢戰袍圖都載得到。

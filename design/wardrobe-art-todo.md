@@ -53,3 +53,7 @@
 7–11. outfit-robe-{happy,point,cast,spin,trapped}：「同上戰袍，姿勢與現有 wukong-{姿勢}.png 相同，只換衣服」
 12. lantern：「一盞紅色小燈籠，金色流蘇，不點火，只有溫暖的光感，單獨一件」
 13. flowers：「一叢水邊小花，粉紅與白色花朵加綠葉，單獨一件」
+
+
+## 交付狀態（v1.4.52-test）
+毛毛已交付並接入：戰袍 6 姿勢、hat、glow、cloud、fan、bell、lantern、flowers（共 13 張），及第 9 關 blend-山。**暫代圖已全部取代**。可選的小瑕疵（戰袍金邊放大鋸齒、蒲扇像長柄棕櫚葉、雲頂不平、星光稀疏、燈籠偏細）手機尺寸下都不明顯，不必重畫（見 /tmp/xiyouji-level3/STATUS-n3-claude.md）。

@@ -142,7 +142,10 @@ try{
     ok(/outfit-robe/.test(await page.evaluate(()=>document.querySelector('.wk-m>img').getAttribute('src'))), '地圖悟空用戰袍圖');
     await page.evaluate(()=>document.querySelector('.wk-m').scrollIntoView({block:'center'})); await page.waitForTimeout(300); await shot(page, 'wardrobe-map-390x844.png');
     await page.click('.station.target'); await waitPhase(page, 'menu'); await page.click('#learn'); await waitPhase(page, 'teach-1');
-    ok(await cnt(page, '#wkt .og.hat') === 1 && /wukong-point/.test(await wkSrc(page, '#wkt')), '教學畫面（point 姿勢）：沒有衣服圖退回預設，帽子／筋斗雲疊上去');
+    ok(await cnt(page, '#wkt .og.hat') === 1 && /outfit-robe-point/.test(await wkSrc(page, '#wkt')), '教學畫面（point 姿勢）：戰袍 point 圖，帽子／筋斗雲疊上去');
+    // 戰袍 6 姿勢都有圖且載得到、不退回預設
+    const poses = await page.evaluate(async()=>{ const out={}; for(const p of ['stand','happy','point','cast','spin','trapped']){ const src=wkSrc(p); const ok=await new Promise(r=>{ const i=new Image(); i.onload=()=>r(i.naturalWidth>0); i.onerror=()=>r(false); i.src=src; }); out[p]=[src,ok]; } return out; });
+    for(const [p,[src,loaded]] of Object.entries(poses)) ok(new RegExp('outfit-robe-'+p+'\\.png').test(src) && loaded, '戰袍姿勢 '+p+' 有圖且載入：'+src);
     await ctx.close(); }
 
   console.log('D. 舊存檔（沒有 equip）');

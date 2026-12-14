@@ -424,18 +424,19 @@ const SHOP_TABS = [{id:'hat',icon:'🎩'},{id:'outfit',icon:'👘'},{id:'weapon'
 const WARD_TABS = SHOP_TABS.filter(t=>t.id!=='deco');
 // 換裝設定（位置全是百分比：相對悟空那張圖的寬高；x,y＝疊圖「中心」，w＝疊圖寬度占悟空圖寬的 %）
 // 設計：悟空的基本款（wukong-*.png）本來就拿著金箍棒，所以「原本的樣子」＝預設衣服＋預設金箍棒；
-//  · 衣服（outfit）＝整張悟空換圖，每件只對應 stand 姿勢（img.stand），其他姿勢沒有圖就退回預設圖
+//  · 衣服（outfit）＝整張悟空換圖，戰袍 6 姿勢（stand/happy/point/cast/spin/trapped）都有圖；沒有的姿勢才退回預設圖
 //  · 帽子（hat）＝透底疊圖，頭的位置依姿勢不同（pose 覆蓋），沒列的姿勢用 at
 //  · 武器（weapon）＝不取代原本的金箍棒，是「加上去」的款式：閃亮金箍棒（星光環繞）、筋斗雲（腳下，under）、小蒲扇、金鈴（在身旁）；每個姿勢位置相同（身旁／腳下）
 //  · under:true 畫在悟空後面；skip:[姿勢] 該姿勢不畫（trapped 被壓在石頭裡，不畫筋斗雲）
 const WARDROBE = {
-  outfit:{ robe:{ img:{stand:'img/wardrobe/outfit-robe-stand.png'} } },
+  outfit:{ robe:{ img:Object.fromEntries(['stand','happy','point','cast','spin','trapped'].map(p=>[p,'img/wardrobe/outfit-robe-'+p+'.png'])) } },
   hat:{ hat:{ src:'img/wardrobe/hat.png', at:{x:57,y:3,w:50}, pose:{stand:{x:57,y:3,w:50}, happy:{x:53,y:4,w:38}, point:{x:42,y:3,w:38}, cast:{x:44,y:3,w:34}, spin:{x:47,y:4,w:34}, trapped:{x:51,y:5,w:40}} } },
+  // 武器疊圖大小依姿勢圖寬度換算（各姿勢圖寬不同：stand 276、point 406、happy 387、cast 496、spin 512、trapped 596，高都 512），讓實際大小在各姿勢一致
   weapon:{
-    glow:{ src:'img/wardrobe/glow.png', at:{x:50,y:48,w:150} },
-    cloud:{ src:'img/wardrobe/cloud.png', at:{x:50,y:97,w:125}, under:true, skip:['trapped'] },
-    fan:{ src:'img/wardrobe/fan.png', at:{x:96,y:62,w:42} },
-    bell:{ src:'img/wardrobe/bell.png', at:{x:100,y:18,w:24} } } };
+    glow:{ src:'img/wardrobe/glow.png', under:true, at:{x:12,y:58,w:112}, skip:['trapped'], pose:{stand:{x:12,y:58,w:112}, point:{x:17,y:60,w:78}, happy:{x:12,y:36,w:80}, cast:{x:22,y:55,w:62}, spin:{x:50,y:45,w:66}} }, // 星光環畫在悟空後面（不擋臉），圈著棒子
+    cloud:{ src:'img/wardrobe/cloud.png', at:{x:50,y:97,w:105}, under:true, skip:['trapped'], pose:{stand:{x:50,y:97,w:105}, point:{x:50,y:97,w:72}, happy:{x:50,y:97,w:76}, cast:{x:50,y:97,w:60}, spin:{x:50,y:97,w:58}} },
+    fan:{ src:'img/wardrobe/fan.png', at:{x:96,y:62,w:42}, pose:{stand:{x:96,y:62,w:42}, point:{x:86,y:68,w:28}, happy:{x:88,y:70,w:30}, cast:{x:84,y:68,w:23}, spin:{x:88,y:72,w:22}, trapped:{x:88,y:76,w:19}} },
+    bell:{ src:'img/wardrobe/bell.png', at:{x:93,y:58,w:26}, pose:{stand:{x:93,y:58,w:26}, point:{x:80,y:62,w:18}, happy:{x:93,y:24,w:19}, cast:{x:84,y:60,w:15}, spin:{x:86,y:70,w:14}, trapped:{x:92,y:52,w:12}} } } };
 // 大地圖隊伍圖（有檔就用；沒檔：悟空用 wukong-stand 加金色棒，唐僧用 tangseng-rest）
 const MAPIMG = {wukongStaff:'img/map/wukong-staff.png', tangFollow:'img/map/tangseng-follow.png', tangBaima:'img/map/tangseng-baima.png', bajie:'img/bajie.png', wujing:'img/wujing.png'}; // 悟空拿棒、唐僧跟著走、第 3 關過關後唐僧騎白龍馬（占位 SVG→PNG）
 // 蟠桃門檻：total 題（10 或 11）、first 第一輪答對題數 → 1～3 顆
