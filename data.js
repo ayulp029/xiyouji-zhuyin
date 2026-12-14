@@ -433,9 +433,9 @@ const WARDROBE = {
   hat:{ hat:{ src:'img/wardrobe/hat.png', at:{x:57,y:3,w:50}, pose:{stand:{x:57,y:3,w:50}, happy:{x:53,y:4,w:38}, point:{x:42,y:3,w:38}, cast:{x:44,y:3,w:34}, spin:{x:47,y:4,w:34}, trapped:{x:51,y:5,w:40}} } },
   // 武器疊圖大小依姿勢圖寬度換算（各姿勢圖寬不同：stand 276、point 406、happy 387、cast 496、spin 512、trapped 596，高都 512），讓實際大小在各姿勢一致
   weapon:{
-    glow:{ src:'img/wardrobe/glow.png', under:true, at:{x:12,y:58,w:112}, skip:['trapped'], pose:{stand:{x:12,y:58,w:112}, point:{x:17,y:60,w:78}, happy:{x:12,y:36,w:80}, cast:{x:22,y:55,w:62}, spin:{x:50,y:45,w:66}} }, // 星光環畫在悟空後面（不擋臉），圈著棒子
+    glow:{ src:'img/wardrobe/glow.png', under:true, at:{x:17,y:59,w:90,k:1.5,rot:-6.6}, skip:['trapped'], pose:{stand:{x:17,y:59,w:90,k:1.5,rot:-6.6}, point:{x:10,y:59,w:59,k:1.5,rot:-6.6}, happy:{x:12,y:35,w:57,k:1.5,rot:13}, cast:{x:21,y:57,w:48,k:1.5,rot:-23}, spin:{x:50,y:45,w:66}} }, // 星光環畫在悟空後面（不擋臉），壓扁拉長成細橢圓（k＝縱向放大、rot＝轉角度）圈住他手上那根金箍棒（量過各姿勢棒子的中心、長度、傾斜）
     cloud:{ src:'img/wardrobe/cloud.png', at:{x:50,y:97,w:105}, under:true, skip:['trapped'], pose:{stand:{x:50,y:97,w:105}, point:{x:50,y:97,w:72}, happy:{x:50,y:97,w:76}, cast:{x:50,y:97,w:60}, spin:{x:50,y:97,w:58}} },
-    fan:{ src:'img/wardrobe/fan.png', at:{x:96,y:62,w:42}, pose:{stand:{x:96,y:62,w:42}, point:{x:86,y:68,w:28}, happy:{x:88,y:70,w:30}, cast:{x:84,y:68,w:23}, spin:{x:88,y:72,w:22}, trapped:{x:88,y:76,w:19}} },
+    fan:{ src:'img/wardrobe/fan.png', at:{x:122,y:66,w:32}, pose:{stand:{x:122,y:66,w:32}, point:{x:92,y:68,w:28}, happy:{x:88,y:70,w:30}, cast:{x:84,y:68,w:23}, spin:{x:88,y:72,w:22}, trapped:{x:88,y:76,w:19}} },
     bell:{ src:'img/wardrobe/bell.png', at:{x:93,y:58,w:26}, pose:{stand:{x:93,y:58,w:26}, point:{x:80,y:62,w:18}, happy:{x:93,y:24,w:19}, cast:{x:84,y:60,w:15}, spin:{x:86,y:70,w:14}, trapped:{x:92,y:52,w:12}} } } };
 // 大地圖隊伍圖（有檔就用；沒檔：悟空用 wukong-stand 加金色棒，唐僧用 tangseng-rest）
 const MAPIMG = {wukongStaff:'img/map/wukong-staff.png', tangFollow:'img/map/tangseng-follow.png', tangBaima:'img/map/tangseng-baima.png', bajie:'img/bajie.png', wujing:'img/wujing.png'}; // 悟空拿棒、唐僧跟著走、第 3 關過關後唐僧騎白龍馬（占位 SVG→PNG）

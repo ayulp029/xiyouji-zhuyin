@@ -54,7 +54,7 @@ function lidsHTML(pose){ const e=WK_EYES[pose]; if(!e) return ''; const cyc=(4+M
 // 衣服＝整張換圖（只有 stand 有；沒有的姿勢退回預設圖）；帽子／武器＝透底疊圖（位置見 data.js WARDROBE，%）
 function wkSrc(pose){ const e=equipState(), o=WARDROBE.outfit[e.outfit]; return (o&&o.img&&o.img[pose])||IMG.wukong[pose]||IMG.wukong.stand; }
 function wkOverlay(slot, id, pose, under){ const w=id&&WARDROBE[slot]&&WARDROBE[slot][id]; if(!w||(w.skip||[]).includes(pose)||!!w.under!==!!under) return '';
-  const a=(w.pose&&w.pose[pose])||w.at; return `<img class="og ${slot} ${id}" src="${w.src}" alt="" draggable="false" style="left:${a.x}%;top:${a.y}%;width:${a.w}%">`; }
+  const a=(w.pose&&w.pose[pose])||w.at; return `<img class="og ${slot} ${id}" src="${w.src}" alt="" draggable="false" style="left:${a.x}%;top:${a.y}%;width:${a.w}%${a.k||a.rot?`;transform:translate(-50%,-50%) rotate(${a.rot||0}deg) scale(1,${a.k||1})`:''}">`; }
 function wkGear(pose, under){ const e=equipState(); return wkOverlay('hat',e.hat,pose,under)+wkOverlay('weapon',e.weapon,pose,under); }
 function wkHTML(pose='stand', cls='', id=''){
   return `<div class="wk ${cls}"${id?` id="${id}"`:''} data-pose="${pose}"><div class="wk-sway"><div class="wk-act"><div class="wk-body"><div class="wk-under">${wkGear(pose,true)}</div>
