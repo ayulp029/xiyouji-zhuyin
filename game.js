@@ -25,7 +25,7 @@ const $ = s=>app.querySelector(s);
 // ---- 導覽按鈕微發亮（小朋友看不懂字，用光暈提示「點這裡往下走」）----
 // 集中在這裡：畫面一換（app 的內容變動）就依 id 補 class；主要動作 .go（較亮）、次要 .go.soft（微亮）。答題選項（.choice/.card）不在清單內。
 // 清單見 CLAUDE.md「導覽按鈕發亮」。已有 .nudge 的按鈕不再疊動畫（CSS :not(.nudge)）。
-const GO_MAIN = ['go','next','map'], GO_SOFT = ['again','home','back','later','cave0','shopx'];
+const GO_MAIN = ['go','next','map','snext'], GO_SOFT = ['again','home','back','later','cave0','shopx','wardx'];
 function markGo(root){
   const q = id=>root.querySelector('.btn#'+id);
   GO_MAIN.forEach(id=>{ const b=q(id); if(b) b.classList.add('go'); });
@@ -50,12 +50,19 @@ function poofAt(x, y, size=110){ if(!IMG.fx.poof) return; const f=document.creat
 // ===== 悟空（多層結構：sway 輕晃 / act 動作 / body 呼吸 + 眼皮眨眼）=====
 function lidsHTML(pose){ const e=WK_EYES[pose]; if(!e) return ''; const cyc=(4+Math.random()*2.5).toFixed(2), dl=(-Math.random()*4).toFixed(2);
   return e.map(([l,t,w,h])=>`<i class="lid" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%;--blink:${cyc}s;--bd:${dl}s"></i>`).join(''); }
+// ---- 換裝（衣櫃）：悟空出現的地方一律走 wkHTML／wkPose，所以這裡統一套用目前的裝備 ----
+// 衣服＝整張換圖（只有 stand 有；沒有的姿勢退回預設圖）；帽子／武器＝透底疊圖（位置見 data.js WARDROBE，%）
+function wkSrc(pose){ const e=equipState(), o=WARDROBE.outfit[e.outfit]; return (o&&o.img&&o.img[pose])||IMG.wukong[pose]||IMG.wukong.stand; }
+function wkOverlay(slot, id, pose, under){ const w=id&&WARDROBE[slot]&&WARDROBE[slot][id]; if(!w||(w.skip||[]).includes(pose)||!!w.under!==!!under) return '';
+  const a=(w.pose&&w.pose[pose])||w.at; return `<img class="og ${slot} ${id}" src="${w.src}" alt="" draggable="false" style="left:${a.x}%;top:${a.y}%;width:${a.w}%">`; }
+function wkGear(pose, under){ const e=equipState(); return wkOverlay('hat',e.hat,pose,under)+wkOverlay('weapon',e.weapon,pose,under); }
 function wkHTML(pose='stand', cls='', id=''){
-  return `<div class="wk ${cls}"${id?` id="${id}"`:''} data-pose="${pose}"><div class="wk-sway"><div class="wk-act"><div class="wk-body">
-    <img class="wk-img" src="${IMG.wukong[pose]||IMG.wukong.stand}" alt="悟空" draggable="false">${lidsHTML(pose)}</div></div></div></div>`;
+  return `<div class="wk ${cls}"${id?` id="${id}"`:''} data-pose="${pose}"><div class="wk-sway"><div class="wk-act"><div class="wk-body"><div class="wk-under">${wkGear(pose,true)}</div>
+    <img class="wk-img" src="${wkSrc(pose)}" alt="悟空" draggable="false">${lidsHTML(pose)}<div class="wk-gear">${wkGear(pose,false)}</div></div></div></div></div>`;
 }
 function wkPose(node, pose){ if(!node) return; const img=node.querySelector('.wk-img'); if(node.dataset.pose===pose) return;
-  node.dataset.pose=pose; img.src=IMG.wukong[pose]||IMG.wukong.stand; node.querySelectorAll('.lid').forEach(x=>x.remove()); img.insertAdjacentHTML('afterend', lidsHTML(pose)); }
+  node.dataset.pose=pose; img.src=wkSrc(pose); node.querySelectorAll('.lid').forEach(x=>x.remove()); img.insertAdjacentHTML('afterend', lidsHTML(pose));
+  const u=node.querySelector('.wk-under'), g=node.querySelector('.wk-gear'); if(u) u.innerHTML=wkGear(pose,true); if(g) g.innerHTML=wkGear(pose,false); }
 const WK_ACTS=['jump','confused','pluck','blow'];
 function wkAnim(node, act, ms){ if(!node) return Promise.resolve(); const a=node.querySelector('.wk-act');
   a.classList.remove(...WK_ACTS); void a.offsetWidth; a.classList.add(act); node.classList.add('busy');
@@ -279,13 +286,20 @@ function dragOnto(a,b,done){
   a.addEventListener('pointercancel',()=>{ on=false; a.style.transform=''; a.classList.remove('dragging'); });
   b.addEventListener('click',()=>{ if(a.dataset.picked){ b.classList.remove('nudge'); finish(); } });
 }
-function stepSong(){
+function stepSong(){ // v1.4.51：逐句——一次只唱一句；念完出現「▶ 下一句」＋「🔊 再聽一次」，最後一句後才出現教學的下一步
   frame('兒歌', `<div class="panel" id="song">${L.song.map(([s,t])=>`<div class="sent" style="font-size:1.9rem;margin:6px 0">${t}</div>`).join('')}</div>
+   <div class="row song-btns" id="songbtns"><button class="btn blue big" id="srep" aria-label="再聽一次" style="visibility:hidden">🔊</button><button class="btn green big" id="snext" aria-label="下一句" style="visibility:hidden">▶</button></div>
    <div class="step">跟著拍手！（點畫面👏）</div>`, '一起唱！');
-  app.onclick=e=>{ if(e.target.tagName!=='BUTTON'){ sfx.clap(); burst(e.target.closest('#song')||$('#say'),'👏'); } };
-  const sid=sceneId;
-  (async()=>{ const lines=$$('#song .sent'); for(let i=0;i<lines.length;i++){ if(!alive(sid)) return;
-     lines[i].style.background='#ffe066'; lines[i].classList.add('pop'); await sayUpTo(say(L.song[i][1]), 6000); lines[i].style.background=''; } if(alive(sid)) showNext(); })();
+  app.onclick=e=>{ if(!e.target.closest('button')){ sfx.clap(); burst(e.target.closest('#song')||$('#say'),'👏'); } };
+  const sid=sceneId, lines=$$('#song .sent'), last=lines.length-1, rep=$('#srep'), nx=$('#snext'); let i=0, tk=0;
+  const play=async()=>{ const my=++tk; rep.style.visibility='hidden'; nx.style.visibility='hidden'; nx.classList.remove('pop');
+    lines.forEach((l,k)=>{ l.style.background=k===i?'#ffe066':''; l.classList.toggle('pop',k===i); }); document.body.dataset.song=i;
+    await sayUpTo(say(L.song[i][1]), 6000); if(!alive(sid)||my!==tk) return;
+    rep.style.visibility='visible';
+    if(i<last){ nx.style.visibility='visible'; nx.classList.add('pop'); } else showNext(); };
+  rep.onclick=()=>{ if(rep.style.visibility==='visible') play(); };
+  nx.onclick=()=>{ if(nx.style.visibility==='visible'&&i<last){ i++; play(); } };
+  play();
 }
 function restPoint(){
   setLevel(L.id,{learned:true}); addSticker(L.stickerName);

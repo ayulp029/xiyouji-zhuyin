@@ -5,6 +5,7 @@
 // 產出：SHOT_DIR（預設 screenshots/）下的 l2-*.png、level2-flow.png（爬山中：唐僧在山路上、岩岩可見）、screenshot-level2.png
 import http from 'node:http';
 import fs from 'node:fs';
+import { walkSong } from './_song.mjs';
 import path from 'node:path';
 import os from 'node:os';
 import { createRequire } from 'node:module';
@@ -139,7 +140,7 @@ for(let i = 1; i <= 6; i++){
     check(lab.includes('葡萄') && !lab.includes('盤子') && lab.includes('摩托車'), 'ㄆ 記憶圖是葡萄（不是盤子）、ㄛ 是摩托車：' + lab.join('/')); await shot(page, 'l2-05-symbols.png'); }
   if(i === 4){ await page.click('.choice[data-s="ㄅ"]'); await page.waitForTimeout(300); await page.click('.choice[data-s="ㄆ"]'); }
   if(i === 5){ for(let k = 0; k < 3; k++){ await page.waitForSelector('#da'); await page.click('#da'); await page.click('#db'); await page.waitForTimeout(2100); } await shot(page, 'l2-07-blend.png'); }
-  if(i === 6) await shot(page, 'l2-08-song.png');
+  if(i === 6) await walkSong(page, check, shot, 'l2-08-song.png');
   await tapNext(page);
 }
 await phase(page, 'rest'); await shot(page, 'l2-rest.png');

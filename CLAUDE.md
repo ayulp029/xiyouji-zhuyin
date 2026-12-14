@@ -200,3 +200,15 @@
   - 主要（`.go`）：`#go` 開始 ▶／開始！（開始畫面、妖怪開場）、`#next` 教學下一步 ▶、`#map` 過關畫面的 🗺️ 地圖（第 1–9 關結局共 9 處）、`#fight` 去打妖怪（休息點）、關卡選單的 `#learn`（沒學過時，原本就有 .nudge）或 `#fight` 對戰場（學過／測試版全解鎖且教學場已不 nudge）。
   - 次要（`.go.soft`）：`#again` 再玩一次、`#home` 教學的 🗺️、`#back` 關卡選單／水簾洞的 ◀ 地圖、`#later` 下次再來、`#cave0` 開始畫面的 水簾洞、`#shopx` 商店關起來、關卡選單裡沒被選為主要的 `#learn`／`#fight`。
   - 不在清單：地圖畫面本身沒有返回鈕（站點用原本的 `.target` 發亮）、`#cavego` 地圖水簾洞鈕、商店的 `#buy`／`#nobuy`（是回答不是導覽）。商店與衣櫃的新按鈕下一輪做，記得加進 `GO_MAIN`／`GO_SOFT`。
+
+## 兒歌逐句、商店武器、衣櫃換裝（v1.4.51-test）
+- **兒歌逐句**（`game.js stepSong`，第 1–9 關通用）：一次只念一句並高亮（#ffe066＋pop）；念完出現 `#snext`（▶「下一句」，`GO_MAIN`，最亮）與 `#srep`（🔊 再聽一次，不發亮）；最後一句後 `#snext` 消失、出現教學「下一步」。拍手只在點到非按鈕處。`body.dataset.song`＝目前第幾句（0 起，測試用）。音檔仍是逐句 `audio/<句子>.mp3`，缺檔退回既有行為。測試共用 `tests/_song.mjs`（`walkSong`）；e2e.mjs、e2e-level2~9.mjs 已改成逐句點「下一句」。
+- **商店分頁**（`cave.js shopOpen(tab)`）：圖示分頁 🎩帽子／👘衣服／⚔️武器／🏮裝飾（`SHOP_TABS`）。`CAVE_SHOP` 每項多 `slot`；**價格只改 `data.js` 的 `cost`**。新品：閃亮金箍棒 3、筋斗雲 5、小蒲扇 3、金鈴 4（武器 3–5，與戰袍同級；每關最多 3 顆蟠桃，經濟不變）。買了自動穿上（裝飾除外）。`caveState().owned` 只擴充，舊 id（hat、robe、lantern、flowers）不變。
+- **金箍棒設計**：悟空基本圖本來就拿金箍棒，所以「原本的樣子」＝預設衣服＋預設金箍棒（永遠擁有）。商店武器是「加上去」的款式，不取代原棒：閃亮金箍棒＝星光環繞、筋斗雲＝腳下的雲、小蒲扇、金鈴＝手邊／身旁。不用「第二根金箍棒」，避免和已有的棒矛盾；也避開第 9 關貼紙「芭蕉扇」。
+- **衣櫃**（`cave.js wardOpen(tab)`）：水簾洞頂列 👘 `#wardbtn` → 大圖悟空預覽＋圖示分頁（衣服／帽子／武器）；每類各穿一件，第一格是「原本的樣子 🐵／脫掉 🚫」；`#wardx` 回水簾洞（`GO_SOFT`）。選裝備按鈕不發亮。phase＝`ward`。
+- **存檔**：`cave.equip={outfit:'default'|id, hat:null|id, weapon:null|id}`（`save.js equipState()/setEquip()`）；舊存檔沒有 equip 時，已擁有的帽子／戰袍視為穿著；equip 裡不在 owned 的 id 自動忽略。不清進度。
+- **套用範圍**：`game.js wkHTML／wkPose` 統一處理（`wkSrc`＝衣服整張圖，沒有該姿勢的衣服圖就退回預設圖；`wkGear`＝帽子／武器疊圖，`.og` 透底 PNG，位置百分比在 `data.js WARDROBE`，`under:true` 畫在悟空後面、`skip` 的姿勢不畫）。因此**有悟空的畫面全部套用**：開始、教學、對戰、過河／搭橋／接果／拆裝扮／熄火花／搧風／追豬／爬山、結局、水簾洞、衣櫃；地圖悟空標記（穿戴任何東西時改用 stand 圖，`.wk-m.dressed`）。**沒套用**：分身（wukong-clone.png）、`wukong-trapped` 的衣服（目前只有 stand 的戰袍圖，其他姿勢穿戰袍時上衣仍是預設黃色，帽子／武器疊圖仍有；trapped 不畫雲）。疊圖位置依姿勢只量了 stand/happy/point/cast/spin/trapped 的大概位置，未逐一在每個畫面目視。
+- **美術**：全暫代，`tools-wardrobe/make_placeholders.py` 產生 `img/wardrobe/`（戰袍＝wukong-stand 上衣改色；hat／cloud／fan／bell／glow 為 PIL 畫的簡圖）。清單、尺寸、提示詞見 `design/wardrobe-art-todo.md`（必畫 6、建議補 5、順便補 2）。
+- **測試**：`SHOT_DIR=… node tests/e2e-wardrobe.mjs`（390×844：買武器／衣服／帽子→衣櫃換裝→換回→重新載入→地圖→舊存檔遷移→兒歌逐句截圖）。`e2e-cave.mjs` 的兌換步驟已改成先點分頁。
+- **導覽發亮**（補 N1 清單）：`#snext` 加進主要（`GO_MAIN`）；`#wardx`（回水簾洞）加進次要（`GO_SOFT`，與 `#shopx` 同級）。`#srep`、`#wardbtn`、商店／衣櫃分頁、裝備選項、`#buy`／`#nobuy` 不發亮。
+- 語音：沒有新增任何 mp3／TTS。新品名稱（閃亮金箍棒…）在商店「換○○嗎？」沿用既有 `say`（沒有檔，退回裝置語音，和原本帽子／戰袍相同）；換裝用既有的「換好了！」。若 Freddy 要錄新品名，加進 record-lines。

@@ -148,12 +148,12 @@ try{
     await page.click('.shop-item[data-id="hat"]'); await page.click('#buy'); await waitPhase(page, 'cave');
     let sv = await readSave(page);
     ok(sv.cave.owned.includes('hat') && sv.cave.spent === 2, '買帽子：owned、spent=2');
-    ok(await page.locator('#cavewk .gear.hat').count() === 1, '洞裡悟空戴上帽子');
+    ok(await page.locator('#cavewk .og.hat').count() === 1, '洞裡悟空戴上帽子（衣櫃疊圖）');
     ok((await page.textContent('#wallet')) === '3', '錢包剩 3');
     await page.click('#shopbtn'); await waitPhase(page, 'shop');
-    await page.click('.shop-item[data-id="lantern"]'); await page.click('#buy'); await waitPhase(page, 'cave');
+    await page.click('.stab[data-t="deco"]'); await page.click('.shop-item[data-id="lantern"]'); await page.click('#buy'); await waitPhase(page, 'cave');
     await page.click('#shopbtn'); await waitPhase(page, 'shop');
-    await page.click('.shop-item[data-id="flowers"]');
+    await page.click('.stab[data-t="deco"]'); await page.click('.shop-item[data-id="flowers"]');
     ok(await page.locator('#buy').count() === 0, '蟠桃不夠：不能買花叢');
     await page.click('#shopx'); await waitPhase(page, 'cave');
     sv = await readSave(page);

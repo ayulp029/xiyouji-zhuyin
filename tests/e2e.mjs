@@ -5,6 +5,7 @@
 // 產出：screenshots/01-start.png … 08-victory.png、flow.webm（橫向 1024x768），以及直向 768x1024 的補充截圖
 import http from 'node:http';
 import fs from 'node:fs';
+import { walkSong } from './_song.mjs';
 import path from 'node:path';
 import os from 'node:os';
 import { createRequire } from 'node:module';
@@ -134,7 +135,7 @@ log('browser', browser.version());
   for(let i = 0; i < 2; i++){ await page.waitForFunction(n=>document.querySelector('#bz .step')?.textContent.startsWith(`第 ${n}`), i + 2, { timeout: 8000 });
     await page.click('#da'); await page.click('#db'); }
   await tapNext(page);
-  await phase(page, 'teach-6'); await page.click('#song'); await tapNext(page); // 6 兒歌
+  await phase(page, 'teach-6'); await page.click('#song'); await walkSong(page, (c,m)=>{ if(!c) errors.push('FAIL '+m); }, null); await tapNext(page); // 6 兒歌（逐句）
   await phase(page, 'rest');
 
   // 對戰

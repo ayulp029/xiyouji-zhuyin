@@ -5,6 +5,7 @@
 // 產出：SHOT_DIR（預設 screenshots/）下的 l3-*.png、level3-flow.png（過河中：荷葉河面、悟空、水水）
 import http from 'node:http';
 import fs from 'node:fs';
+import { walkSong } from './_song.mjs';
 import path from 'node:path';
 import os from 'node:os';
 import { createRequire } from 'node:module';
@@ -139,7 +140,7 @@ for(let i = 1; i <= 6; i++){
     check(['大象', '兔子', '牛奶', '老虎'].every(w=>lab.includes(w)), 'ㄉㄊㄋㄌ 記憶圖：' + lab.join('/')); await shot(page, 'l3-05-symbols.png'); }
   if(i === 4){ await page.click('.choice[data-s="ㄊ"]'); await page.waitForTimeout(300); await page.click('.choice[data-s="ㄉ"]'); }
   if(i === 5){ for(let k = 0; k < 3; k++){ await page.waitForSelector('#da'); await page.click('#da'); await page.click('#db'); await page.waitForTimeout(2100); } await shot(page, 'l3-07-blend.png'); }
-  if(i === 6) await shot(page, 'l3-08-song.png');
+  if(i === 6) await walkSong(page, check, shot, 'l3-08-song.png');
   await tapNext(page);
 }
 await phase(page, 'rest');

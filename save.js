@@ -12,3 +12,9 @@ function peachWallet(){ const d=loadSave(); const total=Object.values(d.levels).
 // ---- 水簾洞：heard 每個注音聽過幾次、spent 已花蟠桃、owned 已換到的東西、allHeard 是否已慶祝過 ----
 function caveState(){ const d=loadSave(); return Object.assign({heard:{}, spent:0, owned:[], allHeard:false}, d.cave); }
 function setCave(patch){ const d=loadSave(); d.cave=Object.assign(caveState(), patch); saveData(d); }
+// ---- 換裝：cave.equip={outfit:'default'|id, hat:null|id, weapon:null|id}。舊存檔沒有 equip 時，已擁有的帽子／戰袍視為穿著（和以前一樣）；只存 id，不動其他進度 ----
+function equipState(){ const c=caveState(), o=c.owned||[]; let e=c.equip;
+  if(!e||typeof e!=='object') e={outfit:o.includes('robe')?'robe':'default', hat:o.includes('hat')?'hat':null, weapon:null};
+  e=Object.assign({outfit:'default',hat:null,weapon:null}, e);
+  if(e.outfit!=='default'&&!o.includes(e.outfit)) e.outfit='default'; if(e.hat&&!o.includes(e.hat)) e.hat=null; if(e.weapon&&!o.includes(e.weapon)) e.weapon=null; return e; }
+function setEquip(slot, id){ const e=equipState(); e[slot]=id; setCave({equip:e}); }
