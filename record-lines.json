@@ -5396,5 +5396,25 @@
   "status": "need",
   "verdict": "NEEDFILE",
   "reason": "audio/ 沒有檔，第 9 關新台詞"
+ },
+ {
+  "id": "W43",
+  "level": 5,
+  "levelName": "流沙河",
+  "key": "車子",
+  "read": "車子",
+  "song": false,
+  "big": false,
+  "where": "第 5 關 流沙河：ㄔ 例詞「車子」（看圖說話、考題）",
+  "hint": "念「ㄔㄜ ˙ㄗ」，車念ㄔㄜ（不是ㄐㄩ），子輕聲。只念這個詞，不要先念ㄔ。",
+  "state": "audio/車子.mp3（舊 AI 版）pron-check FAIL（聽成遲我／此我），遊戲暫時不播它、退回裝置語音；錄好放進 audio/ 後，把 audio.js 的 PENDING_RERECORD 移除 車子。水簾洞用 audio/cave/車子.mp3，不受影響。",
+  "target": "audio/車子.mp3",
+  "ai": [],
+  "reviewCodes": [],
+  "source": "pron-check-n1",
+  "reviewStatus": "",
+  "status": "need",
+  "verdict": "FAIL",
+  "reason": "舊檔念錯，待 Freddy 重錄"
  }
 ]

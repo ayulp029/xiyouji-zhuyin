@@ -22,6 +22,20 @@ function setPhase(p){ document.body.dataset.phase=p;
     const b=document.createElement('button'); b.className='btn sm gold'; b.id='hear'; b.setAttribute('aria-label','再聽一次'); b.textContent='🔊'; b.onclick=()=>say(t.textContent.trim()); e.appendChild(b); } } } // 給自動測試看目前進行到哪
 const el = (html)=>{ sceneId++; timers.forEach(clearTimeout); timers=[]; app.onclick=null; app.innerHTML = html; window.scrollTo(0,0); setPhase(''); };
 const $ = s=>app.querySelector(s);
+// ---- 導覽按鈕微發亮（小朋友看不懂字，用光暈提示「點這裡往下走」）----
+// 集中在這裡：畫面一換（app 的內容變動）就依 id 補 class；主要動作 .go（較亮）、次要 .go.soft（微亮）。答題選項（.choice/.card）不在清單內。
+// 清單見 CLAUDE.md「導覽按鈕發亮」。已有 .nudge 的按鈕不再疊動畫（CSS :not(.nudge)）。
+const GO_MAIN = ['go','next','map'], GO_SOFT = ['again','home','back','later','cave0','shopx'];
+function markGo(root){
+  const q = id=>root.querySelector('.btn#'+id);
+  GO_MAIN.forEach(id=>{ const b=q(id); if(b) b.classList.add('go'); });
+  GO_SOFT.forEach(id=>{ const b=q(id); if(b) b.classList.add('go','soft'); });
+  const l=q('learn'), f=q('fight');
+  if(l && f){ const fresh=l.classList.contains('nudge');  // 還沒學過（教學場有 .nudge）→ 教學場最亮；否則對戰場最亮
+    l.classList.add('go'); f.classList.add('go'); (fresh?f:l).classList.add('soft'); }
+  else if(f) f.classList.add('go');                        // 休息點「去打妖怪」
+}
+new MutationObserver(()=>markGo(document)).observe(document.body,{childList:true,subtree:true});
 const $$ = s=>[...app.querySelectorAll(s)];
 const shuffle = a=>{ a=[...a]; for(let i=a.length-1;i>0;i--){ const j=Math.random()*(i+1)|0; [a[i],a[j]]=[a[j],a[i]]; } return a; };
 const center = n=>{ const r=n.getBoundingClientRect(); return {x:r.left+r.width/2, y:r.top+r.height/2, w:r.width, h:r.height}; };

@@ -192,3 +192,11 @@
 - 通用教學流程：看圖說話、念句子、認符號、比一比、拼音、兒歌共 6 步（`game.js` 的 `STEPS`，標籤「教學 x / ${STEPS.length}」由陣列長度算出；phase＝`teach-1`…`teach-6`）。找詞（`stepWords`）、找字（`stepChars`）兩個函式與各關 `words`／`chars` 資料保留，只是不在 `STEPS` 裡。教學步驟沒有其他固定索引（第 2 關悟空被壓住是 `stepPicture` 依 `pictureHero` 判斷；存檔只記 `learned`）。
 - e2e：教學迴圈 `teach-1..6`（認符號＝3、比一比＝4、拼音＝5、兒歌＝6）。
 - `record-lines.json` 移除只被找詞／找字使用的 25 條（找一找，X在哪裡？／Y在哪裡？／X的字），現為 223 條（need 43、done 166、ok 14）。詞本身（呼嚕嚕、大門、菜園）仍是看圖說話圖卡，保留，`where` 已改。對應 mp3 與 `audio/lines.json` 不動。
+
+## 「車子」讀音＋導覽按鈕發亮（v1.4.50-test 之後、尚未升版，本機 commit）
+- **「車子」原因**：`audio/車子.mp3`（v1.4.3 水簾洞「注音×3＋詞」舊 AI 重錄，2.5 秒）本身念錯：pron-check 兩家 ASR 聽成「遲我／此我」（FAIL）。第 5 關教學（認符號、看圖說話卡）與考題 T3 都 `say('車子')` → 播這個檔，所以聽起來錯。水簾洞用的是另一個檔 `audio/cave/車子.mp3`（v1.4.6 裁靜音版，ASR 兩家都是「車子」，只有聲調 F0 SUSPECT），不受影響；兒歌「ㄔㄔㄔ，車子跑呀跑」是 Freddy 錄的，沒動。
+- **修法**：`audio.js` 新增 `PENDING_RERECORD = ['車子']`：這些 key 一開始就標 `missing`、不抓、不播，退回裝置語音；`TTS_ALT['車子']='汽車'`（單獨「車」有些語音引擎會讀成 ㄐㄩ，加上下文帶出 ㄔㄜ；無法在 Playwright 驗證真實 iOS 語音）。**不要刪／改 `audio/車子.mp3`**；Freddy 錄好新檔 → 覆蓋該檔後，把 `PENDING_RERECORD` 的 '車子' 移除（也可刪 TTS_ALT 那行）。`record-lines.json` 新增 W43（第 5 關，status need，verdict FAIL）。
+- **導覽按鈕發亮**：`game.js` 的 `markGo()`（對整個 body 的 MutationObserver，畫面一換就依 id 補 class）＋ `style.css` 檔尾 `.btn.go`（主要，2.1 秒光暈明滅）／`.btn.go.soft`（次要，更淡更小，2.4 秒）。已有 `.nudge` 的按鈕用 `:not(.nudge)` 不疊動畫。`prefers-reduced-motion`：動畫關掉，改固定淡色外框（主 5px／次 3px）。答題選項（`.choice`、`.card`、`#rep`／`#mqrep` 再聽一次、`#buy`、`#hear`）不加。
+  - 主要（`.go`）：`#go` 開始 ▶／開始！（開始畫面、妖怪開場）、`#next` 教學下一步 ▶、`#map` 過關畫面的 🗺️ 地圖（第 1–9 關結局共 9 處）、`#fight` 去打妖怪（休息點）、關卡選單的 `#learn`（沒學過時，原本就有 .nudge）或 `#fight` 對戰場（學過／測試版全解鎖且教學場已不 nudge）。
+  - 次要（`.go.soft`）：`#again` 再玩一次、`#home` 教學的 🗺️、`#back` 關卡選單／水簾洞的 ◀ 地圖、`#later` 下次再來、`#cave0` 開始畫面的 水簾洞、`#shopx` 商店關起來、關卡選單裡沒被選為主要的 `#learn`／`#fight`。
+  - 不在清單：地圖畫面本身沒有返回鈕（站點用原本的 `.target` 發亮）、`#cavego` 地圖水簾洞鈕、商店的 `#buy`／`#nobuy`（是回答不是導覽）。商店與衣櫃的新按鈕下一輪做，記得加進 `GO_MAIN`／`GO_SOFT`。

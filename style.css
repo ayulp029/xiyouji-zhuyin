@@ -613,3 +613,13 @@ body.fan-bg{background-color:#f4d9b8}
 .fn-gust{top:28%;height:auto;aspect-ratio:2/1}
 .fn-gust i{display:none}
 .fn-gust{background:url(img/gust.png) center/contain no-repeat;width:62%;left:8%}
+
+/* 導覽按鈕微發亮（game.js markGo 補 .go／.go.soft）：主要動作較亮，次要微亮；答題選項不加 */
+.btn.go:not(.nudge){--gl:rgba(255,236,150,.9);--gr:20px;--gs:7px;animation:golight 2.1s ease-in-out infinite}
+.btn.go.soft:not(.nudge){--gl:rgba(255,236,150,.55);--gr:12px;--gs:3px;animation-duration:2.4s}
+@keyframes golight{0%,100%{box-shadow:0 6px 0 rgba(0,0,0,.2),0 0 0 0 rgba(255,236,150,0)}50%{box-shadow:0 6px 0 rgba(0,0,0,.2),0 0 var(--gr) var(--gs) var(--gl)}}
+.btn.go:active{animation:none}
+@media (prefers-reduced-motion: reduce){
+ .btn.go:not(.nudge){animation:none!important;box-shadow:0 6px 0 rgba(0,0,0,.2),0 0 0 5px rgba(255,236,150,.85)}
+ .btn.go.soft:not(.nudge){box-shadow:0 6px 0 rgba(0,0,0,.2),0 0 0 3px rgba(255,236,150,.5)}
+}

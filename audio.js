@@ -3,7 +3,10 @@
 // 播放策略：Web Audio API 解碼成 buffer（iOS 最穩）→ 失敗退回 <audio> → 再失敗用 speechSynthesis。
 const AC = window.AudioContext || window.webkitAudioContext;
 let ac = null, sayToken = 0, curStop = null, unlocked = false;
-const bufCache = {}, elCache = {}, loading = {}, missing = {}; // missing：audio/ 裡沒有的檔，直接用裝置語音
+// PENDING_RERECORD：audio/<key>.mp3 念錯（pron-check FAIL：聽成「遲我／此我」），等 Freddy 重錄；錄好新檔後把該 key 從這裡移除。
+// 檔案本身不動，只是遊戲暫時不播它、改退回裝置語音（TTS_ALT 修念法）。水簾洞用的是另一個檔 audio/cave/車子.mp3，不受影響。
+const PENDING_RERECORD = ['車子'];
+const bufCache = {}, elCache = {}, loading = {}, missing = Object.fromEntries(PENDING_RERECORD.map(k=>[k, true])); // missing：audio/ 裡沒有的檔，直接用裝置語音
 const wait = ms => new Promise(r => setTimeout(r, ms));
 // JS/CSS 原本就帶 ?v=；音檔也要帶，否則「改了 mp3 內容但檔名不變」時 iPad Safari 會繼續播快取的舊檔。
 const AUDIO_V = document.documentElement.dataset.version || '';
@@ -23,6 +26,7 @@ function makeEl(k){
 }
 function loadOne(k){
   if(!loading[k]) loading[k] = (async()=>{
+    if(missing[k]) return;
     try{
       if(!ctx()) throw new Error('no WebAudio');
       const r = await fetch(audioUrl(k)); if(!r.ok){ missing[k] = true; return; } // 沒這個檔：之後不再嘗試
@@ -77,7 +81,8 @@ function pickVoice(){
 }
 if('speechSynthesis' in window){ pickVoice(); try{ speechSynthesis.addEventListener('voiceschanged', pickVoice); }catch(e){ speechSynthesis.onvoiceschanged = pickVoice; } }
 // 只給瀏覽器語音用的念法修正（顯示文字不變；有 mp3 時不受影響）：「挑」要念 ㄊㄧㄠ，前面加逗號停頓
-const TTS_ALT = { '師父，我來幫忙挑東西。': '師父，我來幫忙，挑東西。' };
+// 「車子」：mp3 暫略（PENDING_RERECORD）；有些語音引擎會把單獨的「車」讀成 ㄐㄩ，改成「汽車」讓上下文帶出 ㄔㄜ（無法在 Playwright 驗證真實 iOS 語音）
+const TTS_ALT = { '師父，我來幫忙挑東西。': '師父，我來幫忙，挑東西。', '車子': '汽車' };
 // 第 6 關：「參參」念 ㄕㄣ ㄕㄣ（人參果），瀏覽器語音會念成 ㄘㄢ，所以只在 TTS 時換成「深深」
 const TTS_FIX = t=>t.replace(/參參/g,'深深');
 let lastCancel = 0, curUtt = null; // curUtt 保留參照：避免 utterance 被回收導致 onend 不觸發
