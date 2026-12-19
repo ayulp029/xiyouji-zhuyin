@@ -8,7 +8,12 @@ function setLevel(id, patch){ const d=loadSave(); d.levels[id]=Object.assign(lev
 function addSticker(name){ const d=loadSave(); if(!d.stickers.includes(name)) d.stickers.push(name); saveData(d); }
 // ---- 蟠桃：每關 peaches（歷史最高，只升不降）；錢包＝各關最高加總 − 已花掉的 ----
 function setPeaches(id, n){ const cur=levelState(id).peaches||0; setLevel(id,{peaches:Math.max(cur, n)}); return Math.max(cur, n); }
-function peachWallet(){ const d=loadSave(); const total=Object.values(d.levels).reduce((a,l)=>a+((l&&l.peaches)|0),0); return Math.max(0, total-((d.cave&&d.cave.spent)|0)); }
+// 測試版專用蟠桃補助：cave.testBonus 只在 app-version 以 -test 結尾時才計入；正式版完全忽略
+const IS_TEST_BUILD = /-test$/.test((document.querySelector('meta[name="app-version"]')||{}).content||'');
+function peachWallet(){ const d=loadSave(); const total=Object.values(d.levels).reduce((a,l)=>a+((l&&l.peaches)|0),0); const bonus=IS_TEST_BUILD?((d.cave&&d.cave.testBonus)|0):0; return Math.max(0, total-((d.cave&&d.cave.spent)|0)+bonus); }
+// 測試版載入時把錢包補到 99（只增加 testBonus，不動各關 peaches）；正式版不做任何事
+function topUpTestPeaches(){ if(!IS_TEST_BUILD) return; const w=peachWallet(); if(w<99){ const d=loadSave(); d.cave=Object.assign({heard:{}, spent:0, owned:[], allHeard:false}, d.cave); d.cave.testBonus=((d.cave.testBonus)|0)+(99-w); saveData(d); } }
+topUpTestPeaches();
 // ---- 水簾洞：heard 每個注音聽過幾次、spent 已花蟠桃、owned 已換到的東西、allHeard 是否已慶祝過 ----
 function caveState(){ const d=loadSave(); return Object.assign({heard:{}, spent:0, owned:[], allHeard:false}, d.cave); }
 function setCave(patch){ const d=loadSave(); d.cave=Object.assign(caveState(), patch); saveData(d); }

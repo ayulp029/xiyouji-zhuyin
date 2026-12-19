@@ -66,8 +66,10 @@ function watch(page, tag){
 const ALL = [...'ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙㄧㄨㄩㄚㄛㄜㄝㄞㄟㄠㄡㄢㄣㄤㄥㄦ'];
 const lv = (peaches, extra={})=>({ learned:true, cleared:true, stamps:2, peaches, ...extra });
 async function newPage(browser, seed, opts={}){
-  const ctx = await browser.newContext({ ...CTX, ...opts });
+  const { prod, ...ctxOpts } = opts; // prod：把 app-version 改成不帶 -test，驗證正式版錢包算法（測試版載入時會補到 99）
+  const ctx = await browser.newContext({ ...CTX, ...ctxOpts });
   const page = await ctx.newPage(); watch(page, 'p');
+  if(prod) await page.route('**/index.html*', async r=>{ const res=await r.fetch(); const t=(await res.text()).replace(/(name="app-version" content=")[^"]*"/, '$11.4.53"'); r.fulfill({ response:res, body:t }); });
   await page.addInitScript(([k, v])=>{ if(v && !localStorage.getItem(k)) localStorage.setItem(k, JSON.stringify(v)); }, [SAVE, seed]);
   await page.goto(URL0);
   return { ctx, page };
@@ -135,7 +137,7 @@ try{
   // ===== C. 兌換、妖怪複習、地圖隊伍（第 1、2 關都過，蟠桃 3 + 2 = 5）=====
   console.log('C. 兌換／妖怪／地圖');
   { const seed = { levels:{ 1:lv(3), 2:lv(2) }, stickers:[] };
-    const { ctx, page } = await newPage(browser, seed, { reducedMotion:'reduce' }); await stubSay(page);
+    const { ctx, page } = await newPage(browser, seed, { reducedMotion:'reduce', prod:true }); await stubSay(page);
     await page.click('#go'); await page.waitForSelector('.party');
     ok(await page.locator('.party .tang').count() === 1 && await page.locator('.party .wk-m').count() === 1, '地圖：悟空拿棒＋唐僧跟在後面');
     const pcs = await page.evaluate(()=>[...document.querySelectorAll('.station .peaches')].map(x=>x.dataset.n).join(','));

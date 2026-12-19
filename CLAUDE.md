@@ -222,3 +222,7 @@
 - **星光 glow**：`WARDROBE.weapon.glow` 各姿勢新增 `k`（縱向放大）、`rot`（旋轉度數），`game.js wkOverlay` 有 `k`／`rot` 時加 `transform:translate(-50%,-50%) rotate() scale(1,k)`。星光環壓成細橢圓，中心／長度／傾斜對準每個姿勢悟空手上的金箍棒（stand 17,59 −6.6°；point 10,59 −6.6°；happy 12,35 +13°；cast 21,57 −23°；spin 沿用；trapped 沒有棒不畫）；仍是 `under:true`，不擋臉。
 - **小蒲扇**：stand 移到身體右外側（x122,w32，不蓋肚子／腰帶），point 微調（x92）；happy／cast／spin／trapped 不變。地圖小圖用 stand 那組，同步改善。
 - 鈴鐺 stand 仍靠腰帶旁（未要求，沒動）。檢查用拼圖腳本 `/tmp/xiyouji-level3/overlay.mjs`（用真的 `wkHTML` 渲染 6 姿勢 × 4 武器）。
+
+## 測試版蟠桃補助（v1.4.53-test）
+- **測試版專用**：`save.js` 的 `IS_TEST_BUILD`（meta app-version 以 `-test` 結尾，與 `TEST_UNLOCK_ALL` 同判斷）。載入時 `topUpTestPeaches()` 若錢包 < 99，就把 `cave.testBonus` 加到錢包剛好 99 並寫回；`peachWallet()` ＝ 各關 peaches 加總 − spent ＋ testBonus（testBonus 只在測試版計入）。不動各關 peaches，舊存檔沒有 testBonus 視為 0。買東西後低於 99，下次重新載入再補。
+- **正式版（版本不帶 -test）不補、也忽略存檔裡的 testBonus**；合併正式版前請確認這點（或整段拿掉）。
