@@ -206,7 +206,7 @@ check(await page.$$eval('.station.open', n=>n.length) === 8, '第 9 站（火焰
 check(await page.$$eval('.party .pm', n=>n.length) === 4, '隊伍維持 4 張精靈（火火不加入隊伍）');
 // 6) 水簾洞：火火小圖出現，點一下出 ㄞㄟㄠㄡ 小複習
 await page.click('#cavego'); await phase(page, 'cave');
-check((await page.$$eval('.cmon b', n=>n.map(x=>x.textContent))).includes('火火'), '水簾洞裡有火火');
+check((await page.$$eval('.cmon b', n=>n.map(x=>x.textContent))).includes('紅孩兒'), '水簾洞裡有火火');
 await page.click('.cmon[data-m="huo"]'); await phase(page, 'mq');
 check(await page.evaluate(()=>['ㄞ', 'ㄟ', 'ㄠ', 'ㄡ'].includes(window.__mq.ans)), '火火小複習只出 ㄞㄟㄠㄡ');
 fs.writeFileSync('/tmp/s2/keys.json',JSON.stringify(KEYS));

@@ -480,7 +480,7 @@ async function catchBlock(){
 // ===== 第 7 關：拆裝扮（.climb.river.dress 沿用過河版型；裝扮用 emoji／CSS 占位；座標 % 相對 .climb）=====
 // 變變站中央，身上穿 8 件裝扮（.ds-item）；答對一題，一件掉下來（.off，不會再穿回去）；答錯變變笑「嘻，你認不出來！」、當前這件抖一下（.wob），再給一次機會。
 // 8 件掉完（pos 9）後 2 題＋念經：悟空用金箍棒戳戳棉球（#cthrow）。#rwk[data-pos]＝已掉幾件
-const DRESS_POS=[{p:'hat',x:48,y:6,w:64},{p:'flower',x:72,y:9,w:26},{p:'glasses',x:46,y:30.3,w:42},{p:'moustache',x:45,y:40.5,w:36},{p:'scarf',x:49,y:56,w:58},{p:'bow',x:24,y:14,w:32},{p:'bag',x:90,y:66,w:38},{p:'gloves',x:16,y:62,w:42}]; // 掉落順序（道具放在 .mon-float 內，隨變變搖擺一起動）；p＝img/prop-<p>.png（透底 512²）；x／y／w ＝ 相對「變變圖」的 %（w＝圖寬占變變寬的 %）。新圖（bian-normal 量測：臉中線 x≈46%、兩眼線 y≈30.3%，身體中線 50%）：頭約占身高 60%、眼 0.30、嘴 0.37–0.40、下巴 0.47、手 0.6
+const DRESS_POS=[{p:'hat',x:48,y:6,w:64},{p:'flower',x:72,y:9,w:26},{p:'glasses',x:46,y:30.3,w:42},{p:'moustache',x:45,y:40.5,w:36},{p:'scarf',x:49,y:56,w:58},{p:'bow',x:24,y:14,w:32},{p:'bag',x:90,y:66,w:38},{p:'gloves',x:27,y:68,w:42}]; // 掉落順序（道具放在 .mon-float 內，隨變變搖擺一起動）；p＝img/prop-<p>.png（透底 512²）；x／y／w ＝ 相對「變變圖」的 %（w＝圖寬占變變寬的 %）。新圖（bian-normal 量測：臉中線 x≈46%、兩眼線 y≈30.3%，身體中線 50%）：頭約占身高 60%、眼 0.30、嘴 0.37–0.40、下巴 0.47、手 0.6
 function dressHTML(pos){
   const n=L.river.n, k=Math.min(pos,n)/n;
   return `<div class="climb river dress" id="climb" data-pos="${pos}" style="--k:${k};background-image:url(${L.bgBattle})">
@@ -531,7 +531,7 @@ async function sparkPoke(){
   await wait(D(300));
 }
 // ===== 第 9 關：搧風降溫（.climb.river.dress.fan；山路 8 格發紅的熱地，只用紅光＋熱氣波紋表現，不畫火；座標 % 相對 .climb）=====
-// 扇扇站山頂拿大扇子。答對：一陣涼風吹過（#gust），當前這格變涼涼的藍色（.cool，不會再變熱），悟空和唐僧（#rwk）走上這一格，整個場景變涼（--k）。
+// 牛魔王站山頂拿大扇子。答對：一陣涼風吹過（#gust），當前這格變涼涼的藍色（.cool，不會再變熱），悟空和唐僧（#rwk）走上這一格，整個場景變涼（--k）。
 // 答錯：風大一點，大家晃一下（#climb.gust）、當前這格抖（.wob），悟空「站穩！」，不倒退。8 格走完（pos 9）後 2 題：答對風變小（#fanwind[data-wind] 2→1→0）→ 念經
 const FAN_POS=[[50,92],[36,82],[64,75],[36,68],[64,61],[36,54],[64,47],[40,41],[60,36],[16,40]]; // 0＝山腳，1..8＝8 格熱地，9＝山頂
 function fanHTML(pos){
@@ -554,7 +554,7 @@ async function fanDrop(pos){
   w.style.left=x+'%'; w.style.top=y+'%'; wkAnim($('#wkq'),'jump',750); monFace($('#mon'), sceneFace(pos));
   await wait(D(650));
 }
-// 後 2 題答對：扇扇的風變小
+// 後 2 題答對：牛魔王的風變小
 async function fanPoke(){
   const f=$('#fanwind'), g=$('#gust'); if(g){ g.classList.remove('on'); void g.offsetWidth; g.classList.add('on'); } sfx.whoosh(); await wait(D(450));
   if(f){ f.dataset.wind=Math.max(0,(+f.dataset.wind||0)-1); burst(f,'🍃',3); }
@@ -660,7 +660,7 @@ async function victory(){
   // 2) 妖怪投降
   monFace(mon,'laugh'); monAnim(mon,'mock',900); $('#say').textContent=L.monster.name+'：'+L.monster.surrender;
   await Promise.all([sayUpTo(say(L.monster.surrender), D(6000)), wait(D(2800))]); if(!alive(sid)) return;
-  if(L.ending==='shan') return shanEnding(sid); // 第 9 關：扇扇認輸「好吧，我輕輕搧。」見到火火，搬進水簾洞
+  if(L.ending==='shan') return shanEnding(sid); // 第 9 關：牛魔王認輸「好吧，我輕輕搧。」見到火火，搬進水簾洞
   if(L.ending==='huo') return huoEnding(sid); // 第 8 關：火火認輸「好啦，我不玩火花了。」搬進水簾洞
   if(L.ending==='bian') return bianEnding(sid); // 第 7 關：變變認輸「好啦，我不騙人了。」變回棉球滾進水簾洞
   if(L.ending==='ginseng') return ginsengEnding(sid); // 第 6 關：參參認輸「好吧，請你們吃。」搬進水簾洞
@@ -786,21 +786,21 @@ async function ginsengEnding(sid){
   $('#again').onclick=battleStart; $('#map').onclick=mapScreen;
   setPhase('victory'); await sayUpTo(sayFile('參參要搬進水簾洞了！蓋上印章，得到人參果貼紙！'), D(8000)); if(!alive(s2)) return; say('五莊觀過關！');
 }
-// ===== 第 9 關結局：扇扇認輸 → 火火跑來「兒子，媽媽來看你了。」→ 搬進水簾洞搧涼風 → 印章＋小涼風貼紙＋芭蕉扇貼紙 =====
+// ===== 第 9 關結局：牛魔王認輸 → 火火跑來「兒子，爸爸來看你了。」→ 搬進水簾洞搧涼風 → 印章＋小涼風貼紙＋芭蕉扇貼紙 =====
 async function shanEnding(sid){
   const mon=$('#mon'); addSticker(L.clearSticker||L.name+'過關了'); addSticker('芭蕉扇');
   monFace(mon,'tame'); monAnim(mon,'tamein',700); $('#arena').classList.remove('spin'); sfx.win(); burst($('#arena'),'⭐',10);
   await wait(D(900)); if(!alive(sid)) return;
   el(`<h1 id="vt">火焰山</h1><div class="sd-scene" id="sds"><div class="sd-wk">${wkHTML('happy','sm','wkr')}</div>
-    <div class="sd-sasa" id="sdsasa">${pic(IMG.shan.tame,'扇扇','')}</div><div class="sd-huo" id="sdhuo">${pic(IMG.huo.tame,'火火','')}</div></div>
-    <div class="say" id="say">扇扇：好吧，我輕輕搧。</div><div class="row" id="end"></div>`);
+    <div class="sd-sasa" id="sdsasa">${pic(IMG.shan.tame,'牛魔王','')}</div><div class="sd-huo" id="sdhuo">${pic(IMG.huo.tame,'紅孩兒','')}</div></div>
+    <div class="say" id="say">牛魔王：好吧，我輕輕搧。</div><div class="row" id="end"></div>`);
   setPhase('shan'); const s2=sceneId; wkAnim($('#wkr'),'jump',800); burst($('#sds'),'⭐',8);
   await wait(D(1200)); if(!alive(s2)) return;
-  $('#sds').classList.add('meet'); sfx.ding(); $('#say').textContent='扇扇：'+L.monster.reunion;
+  $('#sds').classList.add('meet'); sfx.ding(); $('#say').textContent='牛魔王：'+L.monster.reunion;
   await Promise.all([sayUpTo(say(L.monster.reunion), D(5000)), wait(D(2400))]); if(!alive(s2)) return;
-  $('#say').textContent='扇扇：'+L.monster.hello;
+  $('#say').textContent='牛魔王：'+L.monster.hello;
   await Promise.all([sayUpTo(say(L.monster.hello), D(5000)), wait(D(2200))]); if(!alive(s2)) return;
-  const NARR='扇扇要搬進水簾洞了！蓋上印章，得到小涼風貼紙和芭蕉扇貼紙！';
+  const NARR='牛魔王要搬進水簾洞了！蓋上印章，得到小涼風貼紙和芭蕉扇貼紙！';
   $('#vt').textContent='火焰山過關！'; $('#say').textContent=NARR; sfx.win();
   $('#end').innerHTML=`${L.stamp?`<img class="stamp mini" src="${L.stamp}" alt="印章">`:'<div class="stamp mini">🏮🌬️</div>'}${L.sticker?`<img class="stamp mini" src="${L.sticker}" alt="貼紙">`:'<div class="stamp mini">🍃</div>'}<img class="stamp mini" src="${IMG.fanSticker}" alt="芭蕉扇" data-fb="🍃">${peachRowHTML()}<button class="btn red" id="again">🔁 再玩一次</button><button class="btn blue" id="map">🗺️ 地圖</button>`;
   $('#again').onclick=battleStart; $('#map').onclick=mapScreen;
@@ -812,16 +812,16 @@ async function huoEnding(sid){
   monFace(mon,'tame'); monAnim(mon,'tamein',700); $('#arena').classList.remove('spin'); sfx.win(); burst($('#arena'),'⭐',10);
   await wait(D(900)); if(!alive(sid)) return;
   el(`<h1 id="vt">號山</h1><div class="sd-scene" id="sds"><div class="sd-wk">${wkHTML('happy','sm','wkr')}</div>
-    <div class="sd-sasa" id="sdsasa">${pic(IMG.huo.tame,'火火','')}</div></div>
-    <div class="say" id="say">火火：好啦，我不玩火花了。</div><div class="row" id="end"></div>`);
+    <div class="sd-sasa" id="sdsasa">${pic(IMG.huo.tame,'紅孩兒','')}</div></div>
+    <div class="say" id="say">紅孩兒：好啦，我不玩火花了。</div><div class="row" id="end"></div>`);
   setPhase('huo'); const s2=sceneId; wkAnim($('#wkr'),'jump',800); burst($('#sds'),'⭐',8);
   await wait(D(1200)); if(!alive(s2)) return;
-  $('#say').textContent='火火：'+L.monster.hello;
+  $('#say').textContent='紅孩兒：'+L.monster.hello;
   await Promise.all([sayUpTo(say(L.monster.hello), D(5000)), wait(D(2200))]); if(!alive(s2)) return;
-  $('#vt').textContent='號山過關！'; $('#say').textContent='火火要搬進水簾洞了！蓋上印章，得到小火花貼紙和小水桶貼紙！'; sfx.win();
+  $('#vt').textContent='號山過關！'; $('#say').textContent='紅孩兒要搬進水簾洞了！蓋上印章，得到小火花貼紙和小水桶貼紙！'; sfx.win();
   $('#end').innerHTML=`${L.stamp?`<img class="stamp mini" src="${L.stamp}" alt="印章">`:'<div class="stamp mini">🏮🔥</div>'}${L.sticker?`<img class="stamp mini" src="${L.sticker}" alt="貼紙">`:'<div class="stamp mini">✨</div>'}<img class="stamp mini" src="${IMG.bucketSticker}" alt="小水桶" data-fb="🪣">${peachRowHTML()}<button class="btn red" id="again">🔁 再玩一次</button><button class="btn blue" id="map">🗺️ 地圖</button>`;
   $('#again').onclick=battleStart; $('#map').onclick=mapScreen;
-  setPhase('victory'); await sayUpTo(sayFile('火火要搬進水簾洞了！蓋上印章，得到小火花貼紙和小水桶貼紙！'), D(8000)); if(!alive(s2)) return; say('號山過關！');
+  setPhase('victory'); await sayUpTo(sayFile('紅孩兒要搬進水簾洞了！蓋上印章，得到小火花貼紙和小水桶貼紙！'), D(8000)); if(!alive(s2)) return; say('號山過關！');
 }
 // ===== 第 7 關結局：變變認輸 → 變回圓圓棉球，開心滾進水簾洞 → 印章＋小花帽貼紙 =====
 async function bianEnding(sid){
@@ -829,16 +829,16 @@ async function bianEnding(sid){
   monFace(mon,'tame'); monAnim(mon,'tamein',700); $('#arena').classList.remove('spin'); sfx.win(); burst($('#arena'),'⭐',10);
   await wait(D(900)); if(!alive(sid)) return;
   el(`<h1 id="vt">白虎嶺</h1><div class="sd-scene" id="sds"><div class="sd-wk">${wkHTML('happy','sm','wkr')}</div>
-    <div class="sd-sasa bian-roll" id="sdsasa">${pic(IMG.bian.tame,'變變','')}</div><img class="ds-hat" id="gift" src="img/prop-hat.png" alt="" draggable="false"></div>
-    <div class="say" id="say">變變：好啦，我不騙人了。</div><div class="row" id="end"></div>`);
+    <div class="sd-sasa bian-roll" id="sdsasa">${pic(IMG.bian.tame,'白老虎','')}</div><img class="ds-hat" id="gift" src="img/prop-hat.png" alt="" draggable="false"></div>
+    <div class="say" id="say">白老虎：好啦，我不騙人了。</div><div class="row" id="end"></div>`);
   setPhase('bian'); const s2=sceneId; wkAnim($('#wkr'),'jump',800); burst($('#sds'),'⭐',8);
   await wait(D(1200)); if(!alive(s2)) return;
-  $('#say').textContent='變變：'+L.monster.hello;
+  $('#say').textContent='白老虎：'+L.monster.hello;
   await Promise.all([sayUpTo(say(L.monster.hello), D(5000)), wait(D(2200))]); if(!alive(s2)) return;
-  $('#vt').textContent='白虎嶺過關！'; $('#say').textContent='變變要滾進水簾洞了！蓋上印章，得到小花帽貼紙！'; sfx.win();
+  $('#vt').textContent='白虎嶺過關！'; $('#say').textContent='白老虎要滾進水簾洞了！蓋上印章，得到小花帽貼紙！'; sfx.win();
   $('#end').innerHTML=`${L.stamp?`<img class="stamp mini" src="${L.stamp}" alt="印章">`:'<div class="stamp mini">🏮⛰️</div>'}${L.sticker?`<img class="stamp mini" src="${L.sticker}" alt="貼紙">`:'<div class="stamp mini">🌸</div>'}${peachRowHTML()}<button class="btn red" id="again">🔁 再玩一次</button><button class="btn blue" id="map">🗺️ 地圖</button>`;
   $('#again').onclick=battleStart; $('#map').onclick=mapScreen;
-  setPhase('victory'); await sayUpTo(sayFile('變變要滾進水簾洞了！蓋上印章，得到小花帽貼紙！'), D(8000)); if(!alive(s2)) return; say('白虎嶺過關！');
+  setPhase('victory'); await sayUpTo(sayFile('白老虎要滾進水簾洞了！蓋上印章，得到小花帽貼紙！'), D(8000)); if(!alive(s2)) return; say('白虎嶺過關！');
 }
 // 蟠桃：只看對戰場第一輪答對題數（有唐僧念經挑戰就是 11 題）；寫入該關 peaches，只升不降
 function awardPeaches(){ const total=L.battle.length+(monkOn?1:0), first=firstOk+(monkOk?1:0), n=peachTier(first,total);

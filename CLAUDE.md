@@ -226,3 +226,11 @@
 ## 測試版蟠桃補助（v1.4.53-test）
 - **測試版專用**：`save.js` 的 `IS_TEST_BUILD`（meta app-version 以 `-test` 結尾，與 `TEST_UNLOCK_ALL` 同判斷）。載入時 `topUpTestPeaches()` 若錢包 < 99，就把 `cave.testBonus` 加到錢包剛好 99 並寫回；`peachWallet()` ＝ 各關 peaches 加總 − spent ＋ testBonus（testBonus 只在測試版計入）。不動各關 peaches，舊存檔沒有 testBonus 視為 0。買東西後低於 99，下次重新載入再補。
 - **正式版（版本不帶 -test）不補、也忽略存檔裡的 testBonus**；合併正式版前請確認這點（或整段拿掉）。
+
+## 第 7–9 關新對手正式圖＋改名（v1.4.54-test）
+- 毛毛的 `bian/huo/shan-{normal,laugh,cheeky,tame}.png` 12 張（寬 277–360、高 512，來源 `img/incoming/bosses-v2/`，原檔不動）已覆蓋 `img/`。`data.js` 的 `IMG.bian/huo/shan` 路徑帶 `?v=1.4.54-test`（圖檔同名覆蓋，不加版本 iPad 會吃舊快取；下次換這 12 張圖要一起改這三行的版本）。
+- **改名（顯示用）**：第 7 關妖怪＝白老虎（`monster.name`、`river.oopsWho`、`river.end '🐯 白老虎'`、sceneItems[0] emoji 🐯、結局 `白老虎：…`、水簾洞）；第 8 關＝紅孩兒；第 9 關＝牛魔王。`cave.js MON_IN_CAVE` 三個名字同步。
+- **語音 key 保留「變變」「火火」**（audio/ 已有 mp3）：LEVEL7／8 的句子（變變愛變裝…、你看，變變在做什麼呀？、我是白虎嶺的變變！、這一關…認出變變。）、`sceneItems[].w`（變變.mp3、火火.mp3）、對應 `sentence` ruby 都沒動，所以畫面上第 7、8 關句子與卡片字仍是「變變」「火火」，只有 `monster.name` 前綴與水簾洞名字是新名。要統一得重錄。
+- **第 9 關整個改成牛魔王**（沒有 mp3）：`LEVEL9.sentence`＝牛ㄋㄧㄡˊ 魔ㄇㄛˊ 王ㄨㄤˊ 愛搧涼風，糖果和大門來看。`reunion`＝「兒子，爸爸來看你了。」（`record-lines.json` L9-25 的 key／target 同步，其他 L9 含扇扇的項目也改，統計不變）。沒有 mp3 的結局旁白「白老虎要滾進水簾洞了！…」「紅孩兒要搬進水簾洞了！…」「牛魔王要搬進水簾洞了！…」key 也跟著改名（record-lines N 項同步）。
+- 版面：第 7 關手套 `DRESS_POS` 改 x27,y68（新老虎的手在身體前方）；第 9 關 `.fan .rv-mon.ds-mon` top 17%→14.5%（牛魔王腳不壓第一格）。第 9 關大扇子 `.fn-fan`（風力指示）仍在，牛魔王自己手上也拿一把葉扇，兩把並存，Freddy 看過再決定。
+- 測試更新：e2e-level7/8/9、_collect8/9 的水簾洞名字、牛魔王台詞、白老虎計數文字。

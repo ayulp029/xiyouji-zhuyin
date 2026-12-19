@@ -37,12 +37,12 @@ const IMG = {
   // 第 6 關（五莊觀）：參參四表情全是占位（tools-l6/make_placeholders.py），見 design/level6-art-todo.md；角色正式圖未定，style-samples 未接入
   sansan:{normal:'img/sansan-normal.png', laugh:'img/sansan-laugh.png', cheeky:'img/sansan-cheeky.png', tame:'img/sansan-tame.png'},
   // 第 7 關（白虎嶺）：變變四表情（白色棉球）全是占位（tools-l7/make_placeholders.py），見 design/level7-art-todo.md
-  bian:{normal:'img/bian-normal.png', laugh:'img/bian-laugh.png', cheeky:'img/bian-cheeky.png', tame:'img/bian-tame.png'},
+  bian:{normal:'img/bian-normal.png?v=1.4.54-test', laugh:'img/bian-laugh.png?v=1.4.54-test', cheeky:'img/bian-cheeky.png?v=1.4.54-test', tame:'img/bian-tame.png?v=1.4.54-test'},
   // 第 8 關（號山）：火火四表情與小火花／水桶／仙女棒／小燈全是占位（tools-l8/make_placeholders.py），見 design/level8-art-todo.md
-  huo:{normal:'img/huo-normal.png', laugh:'img/huo-laugh.png', cheeky:'img/huo-cheeky.png', tame:'img/huo-tame.png'},
+  huo:{normal:'img/huo-normal.png?v=1.4.54-test', laugh:'img/huo-laugh.png?v=1.4.54-test', cheeky:'img/huo-cheeky.png?v=1.4.54-test', tame:'img/huo-tame.png?v=1.4.54-test'},
   spark:'img/spark.png', bucket:'img/bucket.png', sparkler:'img/sparkler.png', lamp:'img/lamp.png', bucketSticker:'img/sticker-bucket.png',
-  // 第 9 關（火焰山）：扇扇四表情、大扇子、芭蕉扇貼紙全是占位（tools-l9/make_placeholders.py），見 design/level9-art-todo.md；不畫真火（只用紅光、熱氣波紋）
-  shan:{normal:'img/shan-normal.png', laugh:'img/shan-laugh.png', cheeky:'img/shan-cheeky.png', tame:'img/shan-tame.png'},
+  // 第 9 關（火焰山）：牛魔王四表情、大扇子、芭蕉扇貼紙全是占位（tools-l9/make_placeholders.py），見 design/level9-art-todo.md；不畫真火（只用紅光、熱氣波紋）
+  shan:{normal:'img/shan-normal.png?v=1.4.54-test', laugh:'img/shan-laugh.png?v=1.4.54-test', cheeky:'img/shan-cheeky.png?v=1.4.54-test', tame:'img/shan-tame.png?v=1.4.54-test'},
   fan:'img/fan.png', fanSticker:'img/sticker-fan.png',
   fx:{poof:'img/fx-poof.png', star:'img/fx-star.png'}
 };
@@ -295,16 +295,16 @@ const LEVEL7 = {
   id: 7, name: '白虎嶺', syms: ['ㄙ','ㄩ','ㄜ','ㄝ'], bg: 'img/bg-baihuling.jpg', bgBattle: 'img/bg-baihuling-battle.jpg',
   stickerName: '白虎嶺學會了', clearSticker: '小花帽', sticker: 'img/sticker-level7.png', stamp: 'img/stamp-level7.png', ending: 'bian',
   pictureAsk: '你看，變變在做什麼呀？', pictureHero: 'monster',
-  monster: { name: '變變', faces: IMG.bian, img: IMG.bian.normal,
+  monster: { name: '白老虎', faces: IMG.bian, img: IMG.bian.normal,
     intro: '嘻嘻，你認得出我嗎？我是白虎嶺的變變！', intro2: '我能認出你！',
     oops: '嘻，你認不出來！', surrender: '哇，好多個悟空！我被看穿了啦！好啦，我不騙人了。', hello: '謝謝你們陪我玩，我想去水簾洞玩變裝！', catchme: '嘻，你認不出來！' },
   intro: '這一關，你和悟空一起認出變變。',
-  river: { kind: 'dress', n: 8, lbl: '🎭 拆裝扮', end: '☁️ 棉球', good: '好棒！掉了一件裝扮！', arrive: '八件都掉了！哎呀，被看穿了！', oops: '嘻，你認不出來！', oopsWho: '變變',
+  river: { kind: 'dress', n: 8, lbl: '🎭 拆裝扮', end: '🐯 白老虎', good: '好棒！掉了一件裝扮！', arrive: '八件都掉了！哎呀，被看穿了！', oops: '嘻，你認不出來！', oopsWho: '白老虎',
     say: {2:'我認得你！', 4:'再一件！', 6:'快認出來了！', 8:'哎呀，被看穿了！'} },
   sentence: [['變','ㄅㄧㄢˋ'],['變','ㄅㄧㄢˋ'],['愛','ㄞˋ'],['變','ㄅㄧㄢˋ'],['裝','ㄓㄨㄤ'],['，',''],
              ['雨','ㄩˇ'],['傘','ㄙㄢˇ'],['和','ㄏㄜˊ'],['椰','ㄧㄝˊ'],['子','ㄗ˙'],['來','ㄌㄞˊ'],['看','ㄎㄢˋ'],['。','']],
   sentenceText: '變變愛變裝，雨傘和椰子來看。',
-  sceneItems: [{e:'☁️',w:'變變'},{e:'☂️',w:'雨傘'},{e:'🥥',w:'椰子'}],
+  sceneItems: [{e:'🐯',w:'變變'},{e:'☂️',w:'雨傘'},{e:'🥥',w:'椰子'}],
   words: [{w:'雨傘',e:'☂️',ch:'雨'},{w:'椰子',e:'🥥',ch:'椰'}],
   memo: { 'ㄙ':{e:'🌂',w:'傘',say:'傘'}, 'ㄩ':{e:'☂️',w:'雨傘',say:'雨傘'},
           'ㄜ':{e:'🦢',w:'鵝',say:'鵝'}, 'ㄝ':{e:'🥥',w:'椰子',say:'椰子'} },
@@ -333,7 +333,7 @@ const LEVEL8 = {
   id: 8, name: '號山', syms: ['ㄞ','ㄟ','ㄠ','ㄡ'], bg: 'img/bg-haoshan.jpg', bgBattle: 'img/bg-haoshan-battle.jpg',
   stickerName: '號山學會了', clearSticker: '小火花', sticker: 'img/sticker-level8.png', stamp: 'img/stamp-level8.png', ending: 'huo',
   pictureAsk: '你看，火火在做什麼呀？', pictureHero: 'monster',
-  monster: { name: '火火', faces: IMG.huo, img: IMG.huo.normal,
+  monster: { name: '紅孩兒', faces: IMG.huo, img: IMG.huo.normal,
     intro: '看我的小火花！', intro2: '嘩，好亮！可是我要看路。',
     oops: '再潑一次。', surrender: '哇，好多個悟空！好啦，我不玩火花了。', hello: '我搬去水簾洞，在洞口玩小燈！', catchme: '看我的小火花！' },
   intro: '這一關，你和悟空一起熄火花。',
@@ -366,22 +366,22 @@ const LEVEL8 = {
   ]
 };
 // 第 9 關：火焰山（新符號 ㄢ ㄣ ㄤ ㄥ，複習前八關）。搧風降溫：山路 8 格發紅的熱地（紅光＋熱氣波紋，不畫真火），答對一陣涼風吹過、一格變藍，唐僧和悟空往前一格；
-// 後 2 題在山頂，扇扇搧風、答對風變小；第 11 題念經。扇扇（鐵扇公主，火火的媽媽）→ 搬進水簾洞幫大家搧涼風。企劃 design/level9-plan.md
+// 後 2 題在山頂，牛魔王搧風、答對風變小；第 11 題念經。牛魔王（紅孩兒的爸爸）→ 搬進水簾洞幫大家搧涼風。企劃 design/level9-plan.md
 // 語音：缺檔的句子退回裝置語音（只在測試站），待錄清單在 record-lines.json（L9-xx）；美術全是占位（design/level9-art-todo.md）
 const LEVEL9 = {
   id: 9, name: '火焰山', syms: ['ㄢ','ㄣ','ㄤ','ㄥ'], bg: 'img/bg-huoyan.jpg', bgBattle: 'img/bg-huoyan-battle.jpg',
   stickerName: '火焰山學會了', clearSticker: '小涼風', sticker: 'img/sticker-level9.png', stamp: 'img/stamp-level9.png', ending: 'shan',
-  pictureAsk: '你看，扇扇在做什麼呀？', pictureHero: 'monster',
-  monster: { name: '扇扇', faces: IMG.shan, img: IMG.shan.normal,
+  pictureAsk: '你看，牛魔王在做什麼呀？', pictureHero: 'monster',
+  monster: { name: '牛魔王', faces: IMG.shan, img: IMG.shan.normal,
     intro: '呼——風來了！', intro2: '輕一點，請你輕輕搧。',
-    oops: '站穩！', surrender: '好吧，我輕輕搧。', hello: '我搬去水簾洞，幫大家搧涼風！', reunion: '兒子，媽媽來看你了。', catchme: '呼——風來了！' },
+    oops: '站穩！', surrender: '好吧，我輕輕搧。', hello: '我搬去水簾洞，幫大家搧涼風！', reunion: '兒子，爸爸來看你了。', catchme: '呼——風來了！' },
   intro: '這一關，你和悟空一起吹涼風。',
-  river: { kind: 'fan', n: 8, lbl: '🌬️ 吹涼風', end: '⛰️ 山頂', good: '好棒！涼風吹過一格！', arrive: '到山頂了！扇扇出來了！', oops: '站穩！', oopsWho: '悟空',
+  river: { kind: 'fan', n: 8, lbl: '🌬️ 吹涼風', end: '⛰️ 山頂', good: '好棒！涼風吹過一格！', arrive: '到山頂了！牛魔王出來了！', oops: '站穩！', oopsWho: '悟空',
     say: {2:'好涼喔！', 4:'路變涼了！', 6:'快到山頂了！', 8:'到山頂了！'} },
-  sentence: [['扇','ㄕㄢˋ'],['扇','ㄕㄢˋ'],['愛','ㄞˋ'],['搧','ㄕㄢ'],['涼','ㄌㄧㄤˊ'],['風','ㄈㄥ'],['，',''],
+  sentence: [['牛','ㄋㄧㄡˊ'],['魔','ㄇㄛˊ'],['王','ㄨㄤˊ'],['愛','ㄞˋ'],['搧','ㄕㄢ'],['涼','ㄌㄧㄤˊ'],['風','ㄈㄥ'],['，',''],
              ['糖','ㄊㄤˊ'],['果','ㄍㄨㄛˇ'],['和','ㄏㄜˊ'],['大','ㄉㄚˋ'],['門','ㄇㄣˊ'],['來','ㄌㄞˊ'],['看','ㄎㄢˋ'],['。','']],
-  sentenceText: '扇扇愛搧涼風，糖果和大門來看。',
-  sceneItems: [{e:'🌬️',w:'扇扇'},{e:'🍬',w:'糖果'},{e:'🚪',w:'大門'}],
+  sentenceText: '牛魔王愛搧涼風，糖果和大門來看。',
+  sceneItems: [{e:'🌬️',w:'牛魔王'},{e:'🍬',w:'糖果'},{e:'🚪',w:'大門'}],
   words: [{w:'糖果',e:'🍬',ch:'糖'},{w:'大門',e:'🚪',ch:'門'}],
   memo: { 'ㄢ':{e:'⛑️',w:'安全帽',say:'安全帽'}, 'ㄣ':{e:'🚪',w:'門',say:'門'},
           'ㄤ':{e:'🍬',w:'糖果',say:'糖果'}, 'ㄥ':{e:'💡',w:'燈',say:'燈'} },

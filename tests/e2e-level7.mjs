@@ -157,7 +157,7 @@ for(let k = 0; k < 10; k++){
   check(await caught() === want, `第 ${k + 1} 題已掉 ${want} 件裝扮`);
   check((await page.getAttribute('#rwk', 'data-pos')) === String(k < 8 ? k : 9), `第 ${k + 1} 題 #rwk data-pos`);
   check(await page.$$eval('.ds-item', n=>n.length) === 8, '變變身上 8 件裝扮');
-  check((await page.textContent('.count')).includes(k < 8 ? '拆裝扮' : '棉球'), '計數文字：' + (await page.textContent('.count')).replace(/\s+/g, ''));
+  check((await page.textContent('.count')).includes(k < 8 ? '拆裝扮' : '白老虎'), '計數文字：' + (await page.textContent('.count')).replace(/\s+/g, ''));
   check(await page.$eval('#mon', n=>n.getBoundingClientRect().height > 20), '變變可見');
   if(k === 6) check((await page.textContent('#say')).includes('雨傘'), 'T5 題幹是雨傘的 ㄩ');
   if(k === 0) await shot(page, 'l7-battle.png');
@@ -174,7 +174,7 @@ for(let k = 0; k < 10; k++){
   if(k === 5){ await page.waitForTimeout(900); await shot(page, 'level7-flow.png'); await shot(page, 'level7-r14.png'); }
   if(k === 8){ await page.waitForTimeout(500); await shot(page, 'l7-under-tree.png');
     await answer(page, true); await page.waitForTimeout(150);
-    check(await page.$eval('#cthrow', n=>n.classList.contains('on')), '後 2 題：悟空棒戳棉球（#cthrow.on）');
+    check(await page.$eval('#cthrow', n=>n.classList.contains('on')), '後 2 題：悟空棒戳白老虎（#cthrow.on）');
     await page.waitForFunction(n=>document.querySelector('#cnt')?.textContent === String(n + 1), k, { timeout: 20000 });
     await page.waitForFunction(n=>document.body.dataset.qi === String(n + 1) && document.body.dataset.phase === 'battle-q', k, { timeout: 25000 }); continue; }
   await answer(page, true);
@@ -199,7 +199,7 @@ check(await page.$$eval('.station.open', n=>n.length) === 9, '[測試版全解�
 check(await page.$$eval('.party .pm', n=>n.length) === 4, '隊伍維持 4 張精靈（變變不加入隊伍）');
 // 6) 水簾洞：變變小圖出現，點一下出 ㄙㄩㄜㄝ 小複習
 await page.click('#cavego'); await phase(page, 'cave');
-check((await page.$$eval('.cmon b', n=>n.map(x=>x.textContent))).includes('變變'), '水簾洞裡有變變');
+check((await page.$$eval('.cmon b', n=>n.map(x=>x.textContent))).includes('白老虎'), '水簾洞裡有變變');
 await page.click('.cmon[data-m="bian"]'); await phase(page, 'mq');
 check(await page.evaluate(()=>['ㄙ', 'ㄩ', 'ㄜ', 'ㄝ'].includes(window.__mq.ans)), '變變小複習只出 ㄙㄩㄜㄝ');
 await browser.close(); server.close();

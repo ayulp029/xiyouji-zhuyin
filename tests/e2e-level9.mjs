@@ -1,4 +1,4 @@
-// 第 9 關（火焰山）E2E：第 9 站解鎖（正式版規則＋測試版全解鎖）→ 開場旁白 → 教學 6 步（找詞、找字已拿掉） → 搧風降溫（8 格熱地變涼，答錯不倒退）＋山頂 2 題風變小＋念經挑戰 → 扇扇結局（見到火火）→ 地圖 → 水簾洞有扇扇
+// 第 9 關（火焰山）E2E：第 9 站解鎖（正式版規則＋測試版全解鎖）→ 開場旁白 → 教學 6 步（找詞、找字已拿掉） → 搧風降溫（8 格熱地變涼，答錯不倒退）＋山頂 2 題風變小＋念經挑戰 → 牛魔王結局（見到火火）→ 地圖 → 水簾洞有牛魔王
 // 只測第 9 關。用法：SHOT_DIR=… node tests/e2e-level9.mjs   （本機 port 自動挑沒被占用的）
 //   需要 playwright：專案外安裝即可，例如  npm i -g playwright  或  PLAYWRIGHT_MODULE=/某處/node_modules/playwright node tests/e2e-level9.mjs
 // 產出：SHOT_DIR（預設 screenshots/）下的 l9-*.png、level9-flow.png（搧風降溫中）、screenshot-level9.png（過關）
@@ -151,7 +151,7 @@ await phase(page, 'rest');
 check((await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).levels[9].learned, SAVE)) === true, '第9關 learned 存檔');
 await page.click('#fight'); await phase(page, 'battle-intro');
 const say0 = await page.textContent('.say');
-check(say0.includes('風來了') && say0.includes('請你輕輕搧'), '對戰開場台詞（扇扇＋悟空）');
+check(say0.includes('風來了') && say0.includes('請你輕輕搧'), '對戰開場台詞（牛魔王＋悟空）');
 await page.waitForTimeout(300); await page.click('#go'); await phase(page, 'battle-q');
 
 // 3) 搧風降溫：8 格熱地（答對一陣涼風、一格變涼；答錯風大一點、已涼的不變熱）→ 山頂 2 題風變小 → 念經
@@ -164,7 +164,7 @@ for(let k = 0; k < 10; k++){
   check((await page.getAttribute('#rwk', 'data-pos')) === String(k < 8 ? k : 9), `第 ${k + 1} 題 #rwk data-pos`);
   check(await page.$$eval('.fn-tile', n=>n.length) === 8, '山路 8 格熱地');
   check((await page.textContent('.count')).includes(k < 8 ? '吹涼風' : '山頂'), '計數文字：' + (await page.textContent('.count')).replace(/\s+/g, ''));
-  check(await page.$eval('#mon', n=>n.getBoundingClientRect().height > 20), '扇扇可見');
+  check(await page.$eval('#mon', n=>n.getBoundingClientRect().height > 20), '牛魔王可見');
   if(k >= 8) check((await page.getAttribute('#fanwind', 'data-wind')) === String(10 - k), `風剩 ${10 - k}`);
   if(k === 6) check((await page.textContent('#say')).includes('燈'), 'T5 題幹是燈的 ㄥ');
   if(k === 0) await shot(page, 'l9-battle.png');
@@ -193,10 +193,10 @@ for(let k = 0; k < 10; k++){
 await phase(page, 'monk-q', 25000);
 check((await page.textContent('.count')).includes('念經挑戰') && (await page.textContent('#cnt')) === '10', '念經挑戰是第 11 題（已答對 10）');
 for(const sym of await page.evaluate(()=>window.__seq)){ await page.click(`.choice[data-o="${sym}"]`); await page.waitForTimeout(250); }
-// 4) 結局：扇扇認輸 → 火火來了「兒子，媽媽來看你了。」→ 搬進水簾洞 → 過關
+// 4) 結局：牛魔王認輸 → 火火來了「兒子，爸爸來看你了。」→ 搬進水簾洞 → 過關
 await phase(page, 'shan', 70000); await page.waitForTimeout(600); await shot(page, 'l9-shan-1.png');
 check((await page.textContent('#say')).includes('輕輕搧'), '結局：好吧，我輕輕搧。');
-await page.waitForFunction(()=>document.querySelector('#say')?.textContent.includes('媽媽來看你了'), null, { timeout: 20000 });
+await page.waitForFunction(()=>document.querySelector('#say')?.textContent.includes('爸爸來看你了'), null, { timeout: 20000 });
 check(await page.$eval('#sds', n=>n.classList.contains('meet')), '結局：火火出現（.meet）');
 await page.waitForTimeout(900); await shot(page, 'l9-shan-2.png');
 await page.waitForFunction(()=>document.querySelector('#say')?.textContent.includes('水簾洞'), null, { timeout: 20000 });
@@ -206,16 +206,16 @@ check((await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).levels[9].clea
 const stk = await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).stickers, SAVE);
 check(stk.includes('小涼風') && stk.includes('芭蕉扇'), '貼紙「小涼風」「芭蕉扇」存檔');
 check(await page.$$eval('#end img.stamp', n=>n.length === 3 && n.every(x=>x.complete && x.naturalWidth > 0)), '過關畫面：印章＋小涼風＋芭蕉扇 3 張圖載入');
-// 5) 回地圖：第 10 站仍鎖（9 站開）；隊伍不新增人（扇扇進水簾洞）
+// 5) 回地圖：第 10 站仍鎖（9 站開）；隊伍不新增人（牛魔王進水簾洞）
 await page.click('#map'); await phase(page, 'map');
 check(await page.$$eval('.station.open', n=>n.length) === 9, '第 10 站（雷音寺）仍鎖住（9 站開）');
-check(await page.$$eval('.party .pm', n=>n.length) === 4, '隊伍維持 4 張精靈（扇扇不加入隊伍）');
+check(await page.$$eval('.party .pm', n=>n.length) === 4, '隊伍維持 4 張精靈（牛魔王不加入隊伍）');
 await page.evaluate(()=>document.querySelector('.station[data-i="8"]').scrollIntoView({block:'center'})); await page.waitForTimeout(300); await shot(page, 'l9-map-station.png');
-// 6) 水簾洞：扇扇小圖出現，點一下出 ㄢㄣㄤㄥ 小複習
+// 6) 水簾洞：牛魔王小圖出現，點一下出 ㄢㄣㄤㄥ 小複習
 await page.click('#cavego'); await phase(page, 'cave');
-check((await page.$$eval('.cmon b', n=>n.map(x=>x.textContent))).includes('扇扇'), '水簾洞裡有扇扇');
+check((await page.$$eval('.cmon b', n=>n.map(x=>x.textContent))).includes('牛魔王'), '水簾洞裡有牛魔王');
 await page.click('.cmon[data-m="shan"]'); await phase(page, 'mq');
-check(await page.evaluate(()=>['ㄢ', 'ㄣ', 'ㄤ', 'ㄥ'].includes(window.__mq.ans)), '扇扇小複習只出 ㄢㄣㄤㄥ');
+check(await page.evaluate(()=>['ㄢ', 'ㄣ', 'ㄤ', 'ㄥ'].includes(window.__mq.ans)), '牛魔王小複習只出 ㄢㄣㄤㄥ');
 await browser.close(); server.close();
 if(errors.length){ console.log('\n❌', errors.length, '個問題'); errors.forEach(e=>console.log(' -', e)); process.exit(1); }
 console.log('\n✅ 第9關測試通過');

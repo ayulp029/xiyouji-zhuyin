@@ -568,7 +568,7 @@ body.map-bg .cave-mouth span{font-size:.85rem}body.map-bg .cave-mouth small{font
 
 /* ===== 第 9 關：搧風降溫（.climb.river.dress.fan；熱地＝紅橘光暈＋熱氣波紋，涼地＝藍色；不畫真火；座標 % 相對 .climb）===== */
 body.fan-bg{background-color:#f4d9b8}
-.fan .rv-mon.ds-mon{left:50%;top:17%;transform:translate(-50%,-50%) scale(.72);z-index:2;transition:none}
+.fan .rv-mon.ds-mon{left:50%;top:14.5%;transform:translate(-50%,-50%) scale(.72);z-index:2;transition:none}
 .fn-haze,.fn-cool{position:absolute;inset:0;border-radius:18px;pointer-events:none;transition:opacity .9s}
 .fn-haze{background:radial-gradient(ellipse at 50% 85%,rgba(255,86,40,.5),rgba(255,140,70,.2) 55%,rgba(255,170,90,0) 80%);opacity:calc(1 - .85*var(--k));z-index:1}
 .fn-cool{background:radial-gradient(ellipse at 50% 60%,rgba(140,210,255,.5),rgba(140,210,255,0) 75%);opacity:var(--k);z-index:1}
