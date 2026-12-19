@@ -10,7 +10,10 @@ function addSticker(name){ const d=loadSave(); if(!d.stickers.includes(name)) d.
 function setPeaches(id, n){ const cur=levelState(id).peaches||0; setLevel(id,{peaches:Math.max(cur, n)}); return Math.max(cur, n); }
 // 測試版專用蟠桃補助：cave.testBonus 只在 app-version 以 -test 結尾時才計入；正式版完全忽略
 const IS_TEST_BUILD = /-test$/.test((document.querySelector('meta[name="app-version"]')||{}).content||'');
-function peachWallet(){ const d=loadSave(); const total=Object.values(d.levels).reduce((a,l)=>a+((l&&l.peaches)|0),0); const bonus=IS_TEST_BUILD?((d.cave&&d.cave.testBonus)|0):0; return Math.max(0, total-((d.cave&&d.cave.spent)|0)+bonus); }
+function peachWallet(){ const d=loadSave(); const total=Object.values(d.levels).reduce((a,l)=>a+((l&&l.peaches)|0),0); const bonus=IS_TEST_BUILD?((d.cave&&d.cave.testBonus)|0):0; const rev=(d.cave&&d.cave.reviewPeaches)|0; return Math.max(0, total-((d.cave&&d.cave.spent)|0)+rev+bonus); }
+// 洞裡朋友複習：每答對 3 題賺 1 顆蟠桃（正式版、測試版都算）。cave.reviewHits＝目前進度 0–2、cave.reviewPeaches＝累計賺到的蟠桃；舊存檔沒有就是 0
+function reviewHits(){ const d=loadSave(); return Math.min(2,Math.max(0,(d.cave&&d.cave.reviewHits)|0)); }
+function addReviewHit(){ const d=loadSave(); d.cave=Object.assign({heard:{}, spent:0, owned:[], allHeard:false}, d.cave); let h=((d.cave.reviewHits)|0)+1, gained=false; if(h>=3){ h=0; gained=true; d.cave.reviewPeaches=((d.cave.reviewPeaches)|0)+1; } d.cave.reviewHits=h; saveData(d); return {hits:h, gained}; }
 // 測試版載入時把錢包補到 99（只增加 testBonus，不動各關 peaches）；正式版不做任何事
 function topUpTestPeaches(){ if(!IS_TEST_BUILD) return; const w=peachWallet(); if(w<99){ const d=loadSave(); d.cave=Object.assign({heard:{}, spent:0, owned:[], allHeard:false}, d.cave); d.cave.testBonus=((d.cave.testBonus)|0)+(99-w); saveData(d); } }
 topUpTestPeaches();

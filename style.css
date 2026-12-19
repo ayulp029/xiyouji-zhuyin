@@ -678,3 +678,12 @@ body.fan-bg{background-color:#f4d9b8}
 .wk.petjump .og.pet{animation:petJump .75s ease-out}
 .wk-m .og.pet{animation:petFloat 2.6s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){ .og.pet,.wk.petjump .og.pet{animation:none!important} }
+
+/* v1.4.57 洞裡朋友複習：答對 3 題賺 1 顆蟠桃（3 格桃子，只用圖示） */
+.rpips{display:flex;justify-content:center;align-items:center;gap:8px;min-height:30px;margin-bottom:4px;position:relative}
+.rpips .rp{font-style:normal;font-size:24px;filter:grayscale(1);opacity:.28;transition:opacity .25s,filter .25s;line-height:1}
+.rpips .rp.on{filter:none;opacity:1;animation:rpPop .45s ease-out}
+.rpips .rplus{position:absolute;left:50%;top:-6px;transform:translateX(-50%);font-size:26px;color:#e8590c;background:#fff8e1;border:3px solid #ffd43b;border-radius:16px;padding:0 10px;animation:rpPlus 1.8s ease-out forwards;pointer-events:none;white-space:nowrap}
+@keyframes rpPop{0%{transform:scale(.4)}70%{transform:scale(1.35)}100%{transform:scale(1)}}
+@keyframes rpPlus{0%{opacity:0;transform:translate(-50%,10px) scale(.6)}20%{opacity:1;transform:translate(-50%,0) scale(1.15)}80%{opacity:1;transform:translate(-50%,-6px) scale(1)}100%{opacity:0;transform:translate(-50%,-12px) scale(1)}}
+@media (prefers-reduced-motion:reduce){.rpips .rp.on{animation:none}.rpips .rplus{animation:none;opacity:1}}

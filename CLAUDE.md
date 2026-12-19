@@ -252,3 +252,9 @@
 - 寵物動作：`.og.pet` 一直 `petFloat`（2.6 秒，小金龍 3 秒、錯開）；`wkAnim(...,'jump')`（答對 wkCorrect／wkCheer）會在 `.wk` 加 `petjump` 0.75 秒 `petJump` 跳一下。動畫用獨立 `translate` 屬性，不蓋掉定位用的 transform；`prefers-reduced-motion` 全關。
 - **修正 v1.4.55 的 bug**：地圖悟空標記穿著筋斗雲時原本加 class `fly`，與全域 `.fly`（飛出的 emoji：position:fixed、animation:fly、結尾 opacity 0）撞名，標記整個隱形；改用 `wkcloud`（`.ride` 也是別的場景，別用）。e2e-wardrobe 現在檢查標記 opacity=1 且大小正常。
 - 測試：`tests/e2e-wardrobe.mjs` 新增 G（10 張圖載入、五件同穿、換小猴寶寶／小金葫蘆、卸下再穿、地圖小圖、寵物飄浮／跳躍、6 姿勢疊圖數量），商店／衣櫃分頁數改成 7／6。
+
+## 水簾洞複習賺蟠桃（v1.4.57-test）
+- 點洞裡的妖怪朋友（`.cmon` → `monsterQuiz`）答對的題，每 3 題賺 1 顆蟠桃；**正式版、測試版都算**。只算答對、答錯不扣；同一題答錯後再答對只算一次（`done` 旗標，答對才呼叫 `addReviewHit`）。
+- 存檔：`cave.reviewHits`（進度 0–2）、`cave.reviewPeaches`（累計賺到）；舊存檔沒有就視為 0。`save.js peachWallet()` ＝ 各關 peaches − spent ＋ reviewPeaches ＋（只有測試版才加）testBonus；`reviewHits()`／`addReviewHit()` 在 save.js。測試版補到 99 照舊（補的是 testBonus，錢包含 reviewPeaches）。
+- 畫面：`#mq` 題目最上方 3 個小桃子槽（`.rpips`，沒亮＝灰、答對亮＋彈一下）；滿 3 格出現「＋1 🍑」徽章（`.rplus`）＋ `burst` 🍑，同時更新洞裡錢包數字，約 1.9 秒後進度歸零。全圖示、沒有新音檔；`prefers-reduced-motion` 關動畫。
+- 驗證（tmp 腳本，非 repo 內）：測試版與模擬正式版（route 改 app-version）皆答對 3 題 → reviewHits 0、reviewPeaches +1、錢包 +1，重新載入仍在；正式版無 testBonus。

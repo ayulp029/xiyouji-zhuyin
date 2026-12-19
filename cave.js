@@ -154,7 +154,8 @@ function monsterQuiz(key){
   const opts=shuffle([ans,...shuffle(pool.filter(s=>s!==ans)).slice(0,2)]);
   const m=document.createElement('div'); m.className='modal'; m.id='mq'; let done=false;
   const ask=kind==='hear'?['哪一個是',ans]:['這是哪一個聲音？'];
-  m.innerHTML=`<div class="modal-box"><img class="mq-mon" src="${mo.face()}" alt="${mo.name}" draggable="false">
+  const pipsHTML=h=>[0,1,2].map(i=>`<i class="rp ${i<h?'on':''}">🍑</i>`).join('');
+  m.innerHTML=`<div class="modal-box"><div class="rpips" id="rpips" data-n="${reviewHits()}" aria-hidden="true">${pipsHTML(reviewHits())}</div><img class="mq-mon" src="${mo.face()}" alt="${mo.name}" draggable="false">
     <div class="say" id="mqs">${mo.name}：${kind==='hear'?'哪一個是？':'這個符號，哪一個聲音對？'}</div>
     ${kind==='hear'?'<button class="btn blue" id="mqrep">再聽一次 🔊</button>':`<div class="sym">${ans}</div>`}
     <div class="row choices">${opts.map(o=>kind==='hear'?`<button class="choice" data-o="${o}">${o}</button>`:`<button class="choice" data-o="${o}">🔊</button>`).join('')}</div></div>`;
@@ -162,7 +163,9 @@ function monsterQuiz(key){
   if(kind==='hear'){ saySyms(ask); m.querySelector('#mqrep').onclick=()=>saySyms(ask); } else saySyms(ask);
   m.querySelectorAll('.choice').forEach(b=>b.onclick=async()=>{ if(done) return; const o=b.dataset.o;
     if(kind==='see') saySyms(o);
-    if(o===ans){ done=true; sfx.ding(); burst(b); b.classList.add('glow'); m.querySelector('#mqs').textContent=mo.name+'：答對了！你好厲害！';
+    if(o===ans){ done=true; const rv=addReviewHit(); const pp=m.querySelector('#rpips'); pp.dataset.n=rv.gained?3:rv.hits; pp.innerHTML=pipsHTML(rv.gained?3:rv.hits);
+      if(rv.gained){ pp.classList.add('full'); pp.insertAdjacentHTML('beforeend','<b class="rplus">＋1 🍑</b>'); burst(pp,'🍑',8); const w=$('#wallet'); if(w) w.textContent=peachWallet(); const cw=$('.cave-mouth small'); if(cw) cw.textContent='🍑 '+peachWallet(); setTimeout(()=>{ pp.dataset.n=0; pp.innerHTML=pipsHTML(0); pp.classList.remove('full'); },D(1900)); }
+      sfx.ding(); burst(b); b.classList.add('glow'); m.querySelector('#mqs').textContent=mo.name+'：答對了！你好厲害！';
       if(kind==='hear') say('答對了！'); else setTimeout(()=>say('答對了！'),1400);
       await wait(D(2200)); m.remove(); setPhase('cave'); }
     else { sfx.boop(); b.classList.add('shake'); setTimeout(()=>b.classList.remove('shake'),500);
