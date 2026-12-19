@@ -52,7 +52,8 @@ const MON_IN_CAVE={ stone:{name:'石頭頭', lv:1, face:()=>IMG.monster.tame, po
   ginseng:{name:'參參', lv:6, face:()=>IMG.sansan.tame, pool:()=>LEVEL6.syms},
   bian:{name:'白老虎', lv:7, face:()=>IMG.bian.tame, pool:()=>LEVEL7.syms},
   huo:{name:'紅孩兒', lv:8, face:()=>IMG.huo.tame, pool:()=>LEVEL8.syms},
-  shan:{name:'牛魔王', lv:9, face:()=>IMG.shan.tame, pool:()=>LEVEL9.syms} }; // 呼嚕嚕＝八戒本人，洞裡用八戒小圖
+  shan:{name:'牛魔王', lv:9, face:()=>IMG.shan.tame, pool:()=>LEVEL9.syms},
+  liuer:{name:'六耳獼猴', lv:10, face:()=>IMG.liuer.tame, pool:()=>['ㄦ',...LEVELS.flatMap(l=>l.syms)]} }; // 第 10 關過關後住進水簾洞；洞裡複習抽 37 音 // 呼嚕嚕＝八戒本人，洞裡用八戒小圖
 function caveScreen(){
   stopAll(); setBg(IMG.bg);
   const cs=caveState(), n=Object.keys(cs.heard).length, fr=friendsN(n), all=n>=CARDS.length, staff=hasStaff();

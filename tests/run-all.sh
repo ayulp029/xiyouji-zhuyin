@@ -4,7 +4,7 @@
 # 環境變數：SHOT_DIR（截圖目錄，預設 /tmp/xiyouji-tests）、PLAYWRIGHT_MODULE（playwright 路徑）
 cd "$(dirname "$0")/.."
 export SHOT_DIR="${SHOT_DIR:-/tmp/xiyouji-tests}"; mkdir -p "$SHOT_DIR"
-ALL="e level2 level3 level4 level5 level6 level7 level8 level9 cave map-v4"
+ALL="e level2 level3 level4 level5 level6 level7 level8 level9 level10 cave map-v4"
 NAMES="${*:-$ALL}"; pass=0; fail=0; rows=""
 for n in $NAMES; do
   f="tests/e2e-$n.mjs"; [ "$n" = e ] && f="tests/e2e.mjs"

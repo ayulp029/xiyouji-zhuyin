@@ -581,9 +581,14 @@ body.fan-bg{background-color:#f4d9b8}
 .fn-tile.cool::before,.fn-tile.cool::after{animation:none;opacity:0}
 .fn-tile.wob{animation:fnWob .7s}
 @keyframes fnWob{20%{transform:translate(-50%,-50%) rotate(-8deg) scale(1.1)}55%{transform:translate(-50%,-50%) rotate(8deg) scale(1.1)}100%{transform:translate(-50%,-50%)}}
-.fn-fan{position:absolute;left:67%;top:7%;width:17%;height:auto;transform-origin:20% 90%;z-index:3;pointer-events:none;animation:fnFan 1.4s ease-in-out infinite alternate}
-.fn-fan[data-wind="2"]{animation-duration:.7s}.fn-fan[data-wind="1"]{animation-duration:1.1s;transform:scale(.9)}.fn-fan[data-wind="0"]{animation:none;transform:rotate(-8deg) scale(.8)}
-@keyframes fnFan{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+/* v1.4.58：風力指示改成 3 條風紋（不再畫第二把大扇子——牛魔王自己手上已有芭蕉扇）。data-wind 2＝3 條快、1＝2 條慢、0＝只剩淡淡一條不動 */
+.fn-wind{position:absolute;left:62%;top:10%;width:26%;height:16%;z-index:3;pointer-events:none}
+.fn-wind i{position:absolute;left:0;width:78%;height:22%;border-top:4px solid rgba(255,255,255,.92);border-radius:50%;animation:fnWindLine 1.1s ease-in-out infinite alternate;transition:opacity .5s}
+.fn-wind i:nth-child(1){top:6%}.fn-wind i:nth-child(2){top:40%;left:14%;animation-delay:-.35s}.fn-wind i:nth-child(3){top:74%;left:4%;animation-delay:-.7s}
+.fn-wind[data-wind="2"] i{animation-duration:.7s}
+.fn-wind[data-wind="1"] i{animation-duration:1.2s}.fn-wind[data-wind="1"] i:nth-child(3){opacity:0}
+.fn-wind[data-wind="0"] i{animation:none;opacity:.35}.fn-wind[data-wind="0"] i:nth-child(2),.fn-wind[data-wind="0"] i:nth-child(3){opacity:0}
+@keyframes fnWindLine{from{transform:translateX(-12%)}to{transform:translateX(18%)}}
 .fn-gust{position:absolute;left:0;top:30%;width:100%;height:50%;z-index:4;pointer-events:none;opacity:0}
 .fn-gust i{position:absolute;left:10%;width:34%;height:7%;border-top:4px solid rgba(255,255,255,.95);border-radius:50%}
 .fn-gust i:nth-child(1){top:20%}.fn-gust i:nth-child(2){top:48%;left:30%}.fn-gust i:nth-child(3){top:76%;left:6%}
@@ -599,7 +604,7 @@ body.fan-bg{background-color:#f4d9b8}
 .sd-huo{position:absolute;left:-30%;bottom:0;height:56%;line-height:0;transition:left 1s ease-out;z-index:2}
 .sd-huo img{height:100%;width:auto;display:block}
 .sd-scene.meet .sd-huo{left:6%}
-@media (prefers-reduced-motion:reduce){ .fn-tile,.fn-tile.wob,.fn-fan,.fn-tile::before,.fn-tile::after,.sd-huo{transition:none;animation:none}.fn-gust.on{animation:none;opacity:1}.fan.gusty .fn-grp{animation:none} }
+@media (prefers-reduced-motion:reduce){ .fn-tile,.fn-tile.wob,.fn-wind i,.fn-tile::before,.fn-tile::after,.sd-huo{transition:none;animation:none}.fn-gust.on{animation:none;opacity:1}.fan.gusty .fn-grp{animation:none} }
 /* v1.4.48：山頂（pos 9）隊伍縮小一點、靠左，不壓到第 7 格與扇扇 */
 .fan .rv-wk[data-pos="9"] .wk{--wk-h:clamp(46px,8.2vh,68px)}
 .fan .rv-wk[data-pos="9"] .fn-tang{height:clamp(46px,8.2vh,68px)}
@@ -687,3 +692,24 @@ body.fan-bg{background-color:#f4d9b8}
 @keyframes rpPop{0%{transform:scale(.4)}70%{transform:scale(1.35)}100%{transform:scale(1)}}
 @keyframes rpPlus{0%{opacity:0;transform:translate(-50%,10px) scale(.6)}20%{opacity:1;transform:translate(-50%,0) scale(1.15)}80%{opacity:1;transform:translate(-50%,-6px) scale(1)}100%{opacity:0;transform:translate(-50%,-12px) scale(1)}}
 @media (prefers-reduced-motion:reduce){.rpips .rp.on{animation:none}.rpips .rplus{animation:none;opacity:1}}
+
+/* ===== 第 10 關：雷音寺辨真假（v1.4.58；沿用 .dress 版型，六耳獼猴站中央）===== */
+.rf-flaw{position:absolute;width:clamp(26px,5.6vh,38px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);z-index:4;pointer-events:none;
+ background:#fff6d6;border:3px solid #8a6a1f;display:flex;align-items:center;justify-content:center;font-style:normal;line-height:1;font-size:clamp(14px,3vh,20px);transition:background .5s,box-shadow .5s,transform .5s}
+.rf-flaw::before{content:"？";font-weight:900;color:#8a6a1f}
+.rf-flaw.lit{background:radial-gradient(circle,#fffbe0,#ffd84d);box-shadow:0 0 14px 5px rgba(255,214,77,.85);border-color:#e0a800}
+.rf-flaw.lit::before{content:"✨"}
+.rf-flaw.lit.ear::before{content:"👂"}
+.rf-flaw.wob{animation:dsWob .8s}
+.reveal.golden::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 38%,rgba(255,226,120,.55),rgba(255,226,120,0) 62%);pointer-events:none;z-index:1}
+.reveal.flash::after{animation:rfFlash .8s ease-out}
+@keyframes rfFlash{0%{opacity:.4}25%{opacity:1;filter:brightness(1.5)}100%{opacity:1}}
+.ld-scene .sd-sasa{left:27%}
+.ld-scroll{position:absolute;left:45%;bottom:0;height:38%;line-height:0;opacity:0;transform:translateY(30px) scale(.6);transition:opacity .8s,transform .8s;z-index:2}
+.ld-scroll img{height:100%;width:auto;display:block}
+.ld-scene.got .ld-scroll{opacity:1;transform:none}
+.ld-scene .sd-wk{right:0;z-index:3}
+.ld-photo{width:min(92vw,560px);line-height:0;animation:ldPop .8s ease-out}
+.ld-photo img{width:100%;height:auto;display:block;border-radius:14px;border:4px solid #fff;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+@keyframes ldPop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){ .rf-flaw,.rf-flaw.wob,.ld-scroll,.ld-photo,.reveal.flash::after{transition:none;animation:none} }

@@ -114,15 +114,15 @@ await page.goto(URL0); await phase(page, 'start');
 await page.evaluate(()=>localStorage.clear());
 await setSave({ levels: done(5), stickers: [] });
 await page.reload(); await phase(page, 'start'); await page.click('#go'); await phase(page, 'map');
-check(await page.$$eval('.station.open', n=>n.length) === 9, '[測試版全解鎖] 只過第5關：第 7 站也已開啟');
+check(await page.$$eval('.station.open', n=>n.length) === 10, '[測試版全解鎖] 只過第5關：第 7 站也已開啟');
 await setSave({ levels: done(6), stickers: [] });
 await page.reload(); await phase(page, 'start'); await page.click('#go'); await phase(page, 'map');
-check(await page.$$eval('.station.open', n=>n.length) === 9, '[測試版全解鎖] 只過第6關：第 8 站也已開啟（7 站開）');
+check(await page.$$eval('.station.open', n=>n.length) === 10, '[測試版全解鎖] 只過第6關：第 8 站也已開啟（7 站開）');
 check((await page.textContent('.station.target')).includes('白虎嶺'), '發亮的是白虎嶺');
 check((await page.$eval('.station.target .st-ico', n=>n.getAttribute('src'))).includes('station-7.png'), '地圖第 6 站用 station-7.png');
 await page.click('.station.target'); await phase(page, 'menu');
 check((await page.textContent('h1')).includes('白虎嶺'), '關卡標題白虎嶺');
-const INTRO = '這一關，你和悟空一起認出變變。';
+const INTRO = '這一關，你和悟空一起認出白老虎。';
 check((await page.textContent('#intro')) === INTRO, '選單出現開場旁白句（畫面）');
 check(await page.evaluate(t=>LEVEL7.intro === t, INTRO), '旁白句在 LEVEL7.intro');
 await page.click('#learn');
@@ -193,9 +193,9 @@ await phase(page, 'victory', 40000); await page.waitForTimeout(500); await shot(
 check((await page.textContent('#vt')) === '白虎嶺過關！', '結局標題');
 check((await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).levels[7].cleared, SAVE)) === true, '第7關 cleared 存檔');
 check((await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).stickers, SAVE)).includes('小花帽'), '貼紙「小花帽」存檔');
-// 5) 回地圖：第 8 站（號山）尚無資料仍鎖住；隊伍不新增人（變變進水簾洞）
+// 5) 回地圖：第 8 站（號山）尚無資料仍鎖住；隊伍不新增人（白老虎進水簾洞）
 await page.click('#map'); await phase(page, 'map');
-check(await page.$$eval('.station.open', n=>n.length) === 9, '[測試版全解鎖] 第 8 站（號山）已解鎖（8 站開）');
+check(await page.$$eval('.station.open', n=>n.length) === 10, '[測試版全解鎖] 第 8 站（號山）已解鎖（8 站開）');
 check(await page.$$eval('.party .pm', n=>n.length) === 4, '隊伍維持 4 張精靈（變變不加入隊伍）');
 // 6) 水簾洞：變變小圖出現，點一下出 ㄙㄩㄜㄝ 小複習
 await page.click('#cavego'); await phase(page, 'cave');

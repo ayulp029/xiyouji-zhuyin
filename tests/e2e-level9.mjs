@@ -123,7 +123,7 @@ check((await page.textContent('.station.target')).includes('火焰山'), '發亮
 check((await page.$eval('.station.target .st-ico', n=>n.getAttribute('src'))).includes('station-9.png'), '地圖第 9 站用 station-9.png');
 await page.unroute(/index\.html$/);
 await page.reload(); await phase(page, 'start'); await page.click('#go'); await phase(page, 'map');
-check(await page.$$eval('.station.open', n=>n.length) === 9, '測試版全解鎖：9 站開（第 10 站雷音寺仍鎖）');
+check(await page.$$eval('.station.open', n=>n.length) === 10, '測試版全解鎖：10 站全開（含雷音寺）');
 await shot(page, 'l9-map.png');
 await setSave({ levels: done(8), stickers: [] }); await page.reload(); await phase(page, 'start'); await page.click('#go'); await phase(page, 'map');
 await page.click('.station.target'); await phase(page, 'menu');
@@ -208,7 +208,7 @@ check(stk.includes('小涼風') && stk.includes('芭蕉扇'), '貼紙「小涼�
 check(await page.$$eval('#end img.stamp', n=>n.length === 3 && n.every(x=>x.complete && x.naturalWidth > 0)), '過關畫面：印章＋小涼風＋芭蕉扇 3 張圖載入');
 // 5) 回地圖：第 10 站仍鎖（9 站開）；隊伍不新增人（牛魔王進水簾洞）
 await page.click('#map'); await phase(page, 'map');
-check(await page.$$eval('.station.open', n=>n.length) === 9, '第 10 站（雷音寺）仍鎖住（9 站開）');
+check(await page.$$eval('.station.open', n=>n.length) === 10, '[測試版全解鎖] 第 10 站（雷音寺）已開（10 站開）');
 check(await page.$$eval('.party .pm', n=>n.length) === 4, '隊伍維持 4 張精靈（牛魔王不加入隊伍）');
 await page.evaluate(()=>document.querySelector('.station[data-i="8"]').scrollIntoView({block:'center'})); await page.waitForTimeout(300); await shot(page, 'l9-map-station.png');
 // 6) 水簾洞：牛魔王小圖出現，點一下出 ㄢㄣㄤㄥ 小複習

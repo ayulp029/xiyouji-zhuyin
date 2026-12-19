@@ -114,10 +114,10 @@ await page.goto(URL0); await phase(page, 'start');
 await page.evaluate(()=>localStorage.clear());
 await setSave({ levels: done(6), stickers: [] });
 await page.reload(); await phase(page, 'start'); await page.click('#go'); await phase(page, 'map');
-check(await page.$$eval('.station.open', n=>n.length) === 9, '[測試版全解鎖] 只過第6關：第 8 站也已開啟');
+check(await page.$$eval('.station.open', n=>n.length) === 10, '[測試版全解鎖] 只過第6關：第 8 站也已開啟');
 await setSave({ levels: done(7), stickers: [] });
 await page.reload(); await phase(page, 'start'); await page.click('#go'); await phase(page, 'map');
-check(await page.$$eval('.station.open', n=>n.length) === 9, '[測試版全解鎖] 過第8關：第 8 站解鎖（8 站開）');
+check(await page.$$eval('.station.open', n=>n.length) === 10, '[測試版全解鎖] 過第8關：第 8 站解鎖（8 站開）');
 check((await page.textContent('.station.target')).includes('號山'), '發亮的是號山');
 check((await page.$eval('.station.target .st-ico', n=>n.getAttribute('src'))).includes('station-8.png'), '地圖第 8 站用 station-8.png');
 await page.click('.station.target'); await phase(page, 'menu');
@@ -197,7 +197,7 @@ const stk = await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).stickers,
 check(stk.includes('小火花') && stk.includes('小水桶'), '貼紙「小火花」「小水桶」存檔');
 // 5) 回地圖：第 9 站尚無資料仍鎖住（8 站開）；隊伍不新增人（火火進水簾洞）
 await page.click('#map'); await phase(page, 'map');
-check(await page.$$eval('.station.open', n=>n.length) === 9, '[測試版全解鎖] 第 9 站（火焰山）已有關卡資料（測試版全解鎖：9 站開；第 10 站仍鎖）');
+check(await page.$$eval('.station.open', n=>n.length) === 10, '[測試版全解鎖] 第 9 站（火焰山）已有關卡資料（測試版全解鎖：9 站開；第 10 站仍鎖）');
 check(await page.$$eval('.party .pm', n=>n.length) === 4, '隊伍維持 4 張精靈（火火不加入隊伍）');
 // 6) 水簾洞：火火小圖出現，點一下出 ㄞㄟㄠㄡ 小複習
 await page.click('#cavego'); await phase(page, 'cave');

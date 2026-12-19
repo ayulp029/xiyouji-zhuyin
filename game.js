@@ -266,8 +266,8 @@ function stepContrast(){
     else { sfx.boop(); b.classList.add('shake'); later(()=>b.classList.remove('shake'),500); wkConfused($('#wkt')); say(C.retry); } });
 }
 function stepBlend(){
-  const todo=[L.blends[0],L.blends[1],L.blends[2]]; let k=0;
-  frame('拼一拼', `<div id="bz"></div>`, '拖一拖，或先點左邊、再點右邊！');
+  const todo=L.blendTitle?L.blends.slice():[L.blends[0],L.blends[1],L.blends[2]]; let k=0; // 第 10 關＝取經總複習拼讀（6 個）
+  frame(L.blendTitle||'拼一拼', `<div id="bz"></div>`, '拖一拖，或先點左邊、再點右邊！');
   const one=()=>{ const b=todo[k];
     $('#bz').innerHTML=`<div class="step">第 ${k+1} / ${todo.length} 個</div><div class="row" style="gap:60px">
       <div class="card drag" id="da"><span class="sym">${b.a}</span></div><div class="card" id="db"><span class="sym">${b.b}</span></div></div>
@@ -320,7 +320,7 @@ function restPoint(){
 let qi=0, clones=0, wrongs=0, cur=null, locked=false;
 let streak=0, firstOk=0, monkOk=false, battleStaff=false, monkOn=false, lastPeach=null; // 連擊／蟠桃計算（只在這場對戰內有效）
 function battleStart(){
-  qi=0; clones=0; streak=0; firstOk=0; monkOk=false; setBg(PATHSC()?null:(L.bgBattle||bgNow())); document.body.classList.toggle('climb-bg',!!PATHSC()); document.body.classList.toggle('river-bg',!!L.river); document.body.classList.toggle('garden-bg',!!L.chase); document.body.classList.toggle('bridge-bg',!!(L.river&&L.river.kind==='bridge')); document.body.classList.toggle('catch-bg',!!(L.river&&L.river.kind==='catch')); document.body.classList.toggle('dress-bg',!!(L.river&&L.river.kind==='dress')); document.body.classList.toggle('spark-bg',!!(L.river&&L.river.kind==='spark')); document.body.classList.toggle('fan-bg',!!(L.river&&L.river.kind==='fan'));
+  qi=0; clones=0; streak=0; firstOk=0; monkOk=false; setBg(PATHSC()?null:(L.bgBattle||bgNow())); document.body.classList.toggle('climb-bg',!!PATHSC()); document.body.classList.toggle('river-bg',!!L.river); document.body.classList.toggle('garden-bg',!!L.chase); document.body.classList.toggle('bridge-bg',!!(L.river&&L.river.kind==='bridge')); document.body.classList.toggle('catch-bg',!!(L.river&&L.river.kind==='catch')); document.body.classList.toggle('dress-bg',!!(L.river&&(L.river.kind==='dress'||L.river.kind==='reveal'))); document.body.classList.toggle('spark-bg',!!(L.river&&L.river.kind==='spark')); document.body.classList.toggle('fan-bg',!!(L.river&&L.river.kind==='fan'));
   battleStaff=hasStaff(); monkOn=L.id>=2; // 有棒才有連擊特效；第 2 關起對戰一律含唐僧念經（唐僧就在山上）
   el(`<div class="say">${L.monster.intro}${L.monster.intro2?`<br>悟空：${L.monster.intro2}`:''}</div>${monHTML('cheeky','solo pop')}<button class="btn red big" id="go">開始！</button>`);
   setPhase('battle-intro'); monIdle($('#mon'));
@@ -369,7 +369,7 @@ function promptFor(q){
   if(q.t==='T7'){ const b=L.blends.find(x=>x.ch===q.blend); return {text:`「${b.ch}」要怎麼拼？`, voice:[b.ch,'要怎麼拼？'], show:blPic(b.ch)+' '+b.ch}; }
 }
 function optionsFor(q){
-  if(q.t==='T3'){ const ex=L.examples.find(e=>e.w===q.ex); return {ans:ex.s, opts:shuffle([ex.s,...shuffle(L.syms.filter(s=>s!==ex.s)).slice(0,2)]), cls:''}; }
+  if(q.t==='T3'){ const ex=L.examples.find(e=>e.w===q.ex); return {ans:ex.s, opts:shuffle([ex.s,...shuffle((L.pool||L.syms).filter(s=>s!==ex.s)).slice(0,2)]), cls:''}; }
   if(q.t==='T6'){ const b=L.blends.find(x=>x.ch===q.blend); const others=shuffle(L.blends.filter(x=>x.ch!==b.ch)).slice(0,2);
     return {ans:b.ch, opts:shuffle([b,...others]).map(x=>x.ch), labels:Object.fromEntries(L.blends.map(x=>[x.ch,blPic(x.ch)+'<br>'+x.ch])), cls:'small'}; }
   if(q.t==='T7'){ const b=L.blends.find(x=>x.ch===q.blend); return {ans:b.a+b.b, opts:shuffle(q.opts), cls:'small'}; }
@@ -416,6 +416,7 @@ function riverHTML(pos){
   if(L.river.kind==='bridge') return bridgeHTML(pos);
   if(L.river.kind==='catch') return catchHTML(pos);
   if(L.river.kind==='dress') return dressHTML(pos);
+  if(L.river.kind==='reveal') return revealHTML(pos);
   if(L.river.kind==='spark') return sparkHTML(pos);
   if(L.river.kind==='fan') return fanHTML(pos);
   const [x,y]=RIVER_PATH[pos], k=Math.min(pos,L.river.n)/L.river.n;
@@ -430,6 +431,7 @@ function riverHTML(pos){
 async function riverHop(pos){
   if(L.river.kind==='catch') return catchDrop(pos);
   if(L.river.kind==='dress') return dressDrop(pos);
+  if(L.river.kind==='reveal') return revealDrop(pos);
   if(L.river.kind==='spark') return sparkDrop(pos);
   if(L.river.kind==='fan') return fanDrop(pos);
   const c=$('#climb'), w=$('#rwk'); if(!c||!w) return; const [x,y]=RIVER_PATH[pos];
@@ -507,6 +509,30 @@ async function dressPoke(){
   const t=$('#cthrow'); if(!t) return; t.classList.remove('on'); void t.offsetWidth; t.classList.add('on');
   await wait(D(600)); sfx.hit(); const m=$('#mon'); if(m) burst(m,'💥',3);
 }
+// ===== 第 10 關：雷音寺辨真假（.climb.river.dress.reveal 沿用拆裝扮版型；六耳獼猴站中央，周圍 8 個「？」破綻泡泡）=====
+// 答對：當前一個破綻亮起（.lit：偶數個露出小耳朵 👂、奇數個金光 ✨），六耳獼猴表情隨格數變；答錯：當前這個泡泡抖一下（.wob），悟空「再仔細聽一聽。」，已亮的不會熄、不倒退。
+// 8 個都亮（pos 9）後 2 題真假對決：答對金光照他（#cthrow，同拆裝扮的棒戳），整個畫面閃一下金光（.golden）。
+const FLAW_POS=[[-6,12],[106,10],[-12,46],[112,44],[-4,80],[104,78],[26,-10],[76,-10]]; // 相對 .ds-mon（六耳獼猴那一格）的 %
+function revealHTML(pos){
+  const n=L.river.n, k=Math.min(pos,n)/n;
+  return `<div class="climb river dress reveal${pos>n?' golden':''}" id="climb" data-pos="${pos}" style="--k:${k};background-image:url(${L.bgBattle})">
+    <div class="rv-mon ds-mon">${monHTML('normal','cl-mon').replace(/(<\/div>)(<\/div><\/div>)$/,'$1'+FLAW_POS.map(([x,y],j)=>{ const i=j+1; return `<i class="rf-flaw rv-p${i<=pos?' lit':''}${i%2===0?' ear':''}" data-i="${i}" style="left:${x}%;top:${y}%"></i>`; }).join('')+'$2')}<i class="rv-spray br-whisper ct-say" id="taunt">${L.monster.catchme}</i></div>
+    <i class="cf-throw ds-poke" id="cthrow"><b></b></i>
+    <div class="rv-wk ct-wk" id="rwk" data-pos="${pos}">${wkHTML('stand','cl','wkq')}<i class="rv-spray br-whisper ct-say" id="spray">${L.river.oops}</i></div></div>`;
+}
+async function revealDrop(pos){
+  const c=$('#climb'), w=$('#rwk'); if(!c||!w) return; const n=L.river.n;
+  c.dataset.pos=pos; w.dataset.pos=pos; document.body.dataset.climb=pos; c.style.setProperty('--k', Math.min(pos,n)/n);
+  const f=$(`.rf-flaw[data-i="${pos}"]`); if(f){ f.classList.add('lit'); burst(f,'✨',3); }
+  if(pos>=n) c.classList.add('golden');
+  sfx.whoosh(); wkAnim($('#wkq'),'jump',750); monFace($('#mon'), sceneFace(pos));
+  await wait(D(850));
+}
+async function revealPoke(){
+  const c=$('#climb'), t=$('#cthrow'); if(!t) return; t.classList.remove('on'); void t.offsetWidth; t.classList.add('on');
+  await wait(D(600)); sfx.hit(); const m=$('#mon'); if(m) burst(m,'✨',4);
+  if(c){ c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash'); }
+}
 // ===== 第 8 關：熄火花（.climb.river.dress.spark 沿用拆裝扮版型；火花是閃亮亮的假火，不燙、只會劈啪響；座標 % 相對 .climb）=====
 // 山路 8 顆小火花（.sp-spark），火火站上方、手拿仙女棒（#sparkler）。答對：沙僧潑一桶水（#cthrow），當前這顆熄掉（.out，不會再點亮），山路變亮（--k）。
 // 答錯：當前這顆「劈啪」變大一點又縮回（.wob）、悟空說「再潑一次。」；已熄的不重新點燃。8 顆熄完（pos 9）後 2 題＋念經：潑水讓仙女棒越變越小（#sparkler[data-left] 2→1→0）
@@ -545,7 +571,7 @@ function fanHTML(pos){
   return `<div class="climb river dress fan" id="climb" data-pos="${pos}" style="--k:${k};--bg:url(${L.bgBattle})">
     <i class="fn-haze"></i><i class="fn-cool"></i>
     <div class="rv-mon ds-mon">${monHTML('normal','cl-mon')}<i class="rv-spray br-whisper ct-say" id="taunt">${L.monster.catchme}</i></div>
-    <img class="fn-fan" id="fanwind" data-wind="${wind}" src="${IMG.fan}" alt="大扇子" draggable="false">
+    <div class="fn-wind" id="fanwind" data-wind="${wind}" aria-hidden="true"><i></i><i></i><i></i></div>
     ${FAN_POS.slice(1,9).map(([x,y],j)=>{ const i=j+1; return `<i class="fn-tile rv-p${i<=pos?' cool':''}" data-i="${i}" style="left:${x}%;top:${y}%"></i>`; }).join('')}
     <div class="fn-gust" id="gust"><i></i><i></i><i></i></div>
     <div class="rv-wk ct-wk fn-grp" id="rwk" data-pos="${pos}" style="left:${gx}%;top:${gy}%">${wkHTML('stand','cl','wkq')}<img class="fn-tang" src="${IMG.tangseng.climb}" alt="唐僧" draggable="false"><i class="rv-spray br-whisper ct-say" id="spray">${L.river.oops}</i></div></div>`;
@@ -621,7 +647,7 @@ async function pick(b){
     setPhase('correct-anim');
     const bump=()=>{ const n=$('#cnt'); if(n){ n.textContent=clones; n.parentNode.classList.remove('pop'); void n.offsetWidth; n.parentNode.classList.add('pop'); } };
     if(sc){ // 爬山：前 8 題唐僧往上一格（悟空在山腳加油）；過河：悟空跳到新浮上來的荷葉；之後 2 題只打妖怪，位置不動
-      if(qi<sc.n) await (L.chase?gardenRun(qi+1):L.river?riverHop(qi+1):Promise.all([climbTo(qi+1), wkCheer(wkN)])); else { if(L.river&&L.river.kind==='bridge') sandShrink(); if(L.river&&L.river.kind==='catch') await catchBlock(); if(L.river&&L.river.kind==='dress') await dressPoke(); if(L.river&&L.river.kind==='spark') await sparkPoke(); if(L.river&&L.river.kind==='fan') await fanPoke(); await wkCorrect(wkN, mon); }
+      if(qi<sc.n) await (L.chase?gardenRun(qi+1):L.river?riverHop(qi+1):Promise.all([climbTo(qi+1), wkCheer(wkN)])); else { if(L.river&&L.river.kind==='bridge') sandShrink(); if(L.river&&L.river.kind==='catch') await catchBlock(); if(L.river&&L.river.kind==='dress') await dressPoke(); if(L.river&&L.river.kind==='reveal') await revealPoke(); if(L.river&&L.river.kind==='spark') await sparkPoke(); if(L.river&&L.river.kind==='fan') await fanPoke(); await wkCorrect(wkN, mon); }
       if(!alive(sid)) return; bump();
     } else {
       await wkCorrect(wkN, mon); if(!alive(sid)) return;
@@ -643,7 +669,7 @@ async function pick(b){
     monMock(mon, wrongs===1?'laugh':'cheeky'); wkConfused(wkN);
     if(PATHSC()){ // 站穩不倒退：爬山＝腳下石階晃一下；過河＝腳下荷葉晃一下、水水噴點水；表情之後回到這一格該有的樣子
       if(L.chase){ const cr=$('#carrot'); if(cr){ cr.classList.remove('on'); void cr.offsetWidth; cr.classList.add('on'); } } // 悟空腳邊絆到小蘿蔔
-      const st=L.chase?null:$(L.river?(L.river.kind==='catch'?`.cf-fruit[data-i="${clones+1}"]`:L.river.kind==='dress'?`.ds-item[data-i="${clones+1}"]`:L.river.kind==='spark'?`.sp-spark:not(.out)[data-i="${clones+1}"]`:L.river.kind==='fan'?`.fn-tile:not(.cool)[data-i="${clones+1}"]`:`.rv-p[data-i="${climbPos()}"]`):`.cl-step[data-i="${climbPos()}"]`); if(st){ st.classList.remove('wob'); void st.offsetWidth; st.classList.add('wob'); }
+      const st=L.chase?null:$(L.river?(L.river.kind==='catch'?`.cf-fruit[data-i="${clones+1}"]`:L.river.kind==='dress'?`.ds-item[data-i="${clones+1}"]`:L.river.kind==='reveal'?`.rf-flaw:not(.lit)[data-i="${clones+1}"]`:L.river.kind==='spark'?`.sp-spark:not(.out)[data-i="${clones+1}"]`:L.river.kind==='fan'?`.fn-tile:not(.cool)[data-i="${clones+1}"]`:`.rv-p[data-i="${climbPos()}"]`):`.cl-step[data-i="${climbPos()}"]`); if(st){ st.classList.remove('wob'); void st.offsetWidth; st.classList.add('wob'); }
       if(L.river&&L.river.kind==='fan') fanGust();
       const sp=$('#spray'); if(sp){ sp.classList.remove('on'); void sp.offsetWidth; sp.classList.add('on'); }
       later(()=>{ if(mon&&!mon.dataset.busy) monFace(mon, sceneFace(climbPos())); }, 1900); }
@@ -666,6 +692,7 @@ async function victory(){
   // 2) 妖怪投降
   monFace(mon,'laugh'); monAnim(mon,'mock',900); $('#say').textContent=L.monster.name+'：'+L.monster.surrender;
   await Promise.all([sayUpTo(say(L.monster.surrender), D(6000)), wait(D(2800))]); if(!alive(sid)) return;
+  if(L.ending==='scripture') return scriptureEnding(sid); // 第 10 關：六耳獼猴認輸 → 取到真經、取經大合影
   if(L.ending==='shan') return shanEnding(sid); // 第 9 關：牛魔王認輸「好吧，我輕輕搧。」見到火火，搬進水簾洞
   if(L.ending==='huo') return huoEnding(sid); // 第 8 關：火火認輸「好啦，我不玩火花了。」搬進水簾洞
   if(L.ending==='bian') return bianEnding(sid); // 第 7 關：變變認輸「好啦，我不騙人了。」變回棉球滾進水簾洞
@@ -845,6 +872,29 @@ async function bianEnding(sid){
   $('#end').innerHTML=`${L.stamp?`<img class="stamp mini" src="${L.stamp}" alt="印章">`:'<div class="stamp mini">🏮⛰️</div>'}${L.sticker?`<img class="stamp mini" src="${L.sticker}" alt="貼紙">`:'<div class="stamp mini">🌸</div>'}${peachRowHTML()}<button class="btn red" id="again">🔁 再玩一次</button><button class="btn blue" id="map">🗺️ 地圖</button>`;
   $('#again').onclick=battleStart; $('#map').onclick=mapScreen;
   setPhase('victory'); await sayUpTo(sayFile('白老虎要滾進水簾洞了！蓋上印章，得到小花帽貼紙！'), D(8000)); if(!alive(s2)) return; say('白虎嶺過關！');
+}
+// ===== 第 10 關大結局：六耳獼猴認輸 → 唐僧取到真經「我們取到經了！謝謝大家。」→ 取經大合影 → 印章＋「取經成功」貼紙，六耳獼猴搬進水簾洞 =====
+async function scriptureEnding(sid){
+  const mon=$('#mon'); addSticker(L.clearSticker||L.name+'過關了');
+  monFace(mon,'tame'); monAnim(mon,'tamein',700); $('#arena').classList.remove('spin'); sfx.win(); burst($('#arena'),'⭐',10);
+  await wait(D(900)); if(!alive(sid)) return;
+  const TS='我們取到經了！謝謝大家。';
+  el(`<h1 id="vt">雷音寺</h1><div class="sd-scene ld-scene" id="sds"><div class="sd-wk">${wkHTML('happy','sm','wkr')}</div>
+    <div class="sd-sasa" id="sdsasa">${pic(IMG.liuer.tame,'六耳獼猴','')}</div>
+    <div class="ld-scroll" id="scroll">${pic(IMG.scripture,'真經卷軸','')}</div></div>
+    <div class="say" id="say">六耳獼猴：${L.monster.hello}</div><div class="row" id="end"></div>`);
+  setPhase('scripture'); const s2=sceneId; wkAnim($('#wkr'),'jump',800); burst($('#sds'),'⭐',8);
+  await Promise.all([sayUpTo(say(L.monster.hello), D(5000)), wait(D(2200))]); if(!alive(s2)) return;
+  $('#sds').classList.add('got'); sfx.ding(); burst($('#scroll'),'🌟',8); $('#say').textContent='唐僧：'+TS;
+  await Promise.all([sayUpTo(say(TS), D(5000)), wait(D(2600))]); if(!alive(s2)) return;
+  // 取經大合影
+  const NARR='取經成功！六耳獼猴要搬進水簾洞了！蓋上印章，得到取經成功貼紙！';
+  $('#vt').textContent='雷音寺過關！'; sfx.win();
+  $('#sds').outerHTML=`<div class="ld-photo" id="photo">${pic(IMG.endingAll,'取經大合影','')}</div>`; $('#say').textContent=NARR;
+  burst($('#photo'),'🎉',10);
+  $('#end').innerHTML=`${L.stamp?`<img class="stamp mini" src="${L.stamp}" alt="印章">`:'<div class="stamp mini">🏮🙏</div>'}${L.sticker?`<img class="stamp mini" src="${L.sticker}" alt="貼紙">`:'<div class="stamp mini">📜</div>'}${peachRowHTML()}<button class="btn red" id="again">🔁 再玩一次</button><button class="btn blue" id="map">🗺️ 地圖</button>`;
+  $('#again').onclick=battleStart; $('#map').onclick=mapScreen;
+  setPhase('victory'); await sayUpTo(sayFile(NARR), D(8000)); if(!alive(s2)) return; say('雷音寺過關！');
 }
 // 蟠桃：只看對戰場第一輪答對題數（有唐僧念經挑戰就是 11 題）；寫入該關 peaches，只升不降
 function awardPeaches(){ const total=L.battle.length+(monkOn?1:0), first=firstOk+(monkOk?1:0), n=peachTier(first,total);

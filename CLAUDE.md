@@ -1,6 +1,6 @@
 # 西遊記注音大冒險
 
-給 5 歲、沒學過注音的孩子在 iPad Safari 用手指玩的注音遊戲。目前有第 1 關（花果山，ㄧㄨㄅㄇ）、第 2 關（五指山，ㄚㄛㄆㄈ，複習ㄅㄇㄨ，妖怪岩岩）、第 3 關（鷹愁澗，ㄉㄊㄋㄌ，妖怪水水）第 4 關（高老莊，ㄍㄎㄏㄐ，妖怪呼嚕嚕＝八戒）與第 5 關（流沙河，ㄑㄒㄓㄔ，妖怪沙沙→沙悟淨）與第 6 關（五莊觀，ㄕㄖㄗㄘ，妖怪參參→水簾洞）與第 7 關（白虎嶺，ㄙㄩㄜㄝ，妖怪變變→水簾洞）與第 8 關（號山，妖怪火火）與第 9 關（火焰山，ㄢㄣㄤㄥ，妖怪扇扇→水簾洞）。孩子不太會讀字，重要的話一定要唸出來。企劃：/workspace/zhuyin-game/design/plan-v3.md
+給 5 歲、沒學過注音的孩子在 iPad Safari 用手指玩的注音遊戲。目前有第 1 關（花果山，ㄧㄨㄅㄇ）、第 2 關（五指山，ㄚㄛㄆㄈ，複習ㄅㄇㄨ，妖怪岩岩）、第 3 關（鷹愁澗，ㄉㄊㄋㄌ，妖怪水水）第 4 關（高老莊，ㄍㄎㄏㄐ，妖怪呼嚕嚕＝八戒）與第 5 關（流沙河，ㄑㄒㄓㄔ，妖怪沙沙→沙悟淨）與第 6 關（五莊觀，ㄕㄖㄗㄘ，妖怪參參→水簾洞）與第 7 關（白虎嶺，ㄙㄩㄜㄝ，妖怪變變→水簾洞）與第 8 關（號山，妖怪火火）與第 9 關（火焰山，ㄢㄣㄤㄥ，妖怪牛魔王→水簾洞）與第 10 關（雷音寺，ㄦ＋36 音總複習，六耳獼猴辨真假，大結局）。孩子不太會讀字，重要的話一定要唸出來。企劃：/workspace/zhuyin-game/design/plan-v3.md
 
 ## 檔案地圖
 - `index.html`：進入點，`data-version`、`app-version`、所有 `?v=` 要一起改（避免 iPad 快取）；音檔 URL 也要帶同樣的 `?v=`（由 `audio.js` 的 `audioUrl` 自動讀 `data-version` 加上）
@@ -258,3 +258,15 @@
 - 存檔：`cave.reviewHits`（進度 0–2）、`cave.reviewPeaches`（累計賺到）；舊存檔沒有就視為 0。`save.js peachWallet()` ＝ 各關 peaches − spent ＋ reviewPeaches ＋（只有測試版才加）testBonus；`reviewHits()`／`addReviewHit()` 在 save.js。測試版補到 99 照舊（補的是 testBonus，錢包含 reviewPeaches）。
 - 畫面：`#mq` 題目最上方 3 個小桃子槽（`.rpips`，沒亮＝灰、答對亮＋彈一下）；滿 3 格出現「＋1 🍑」徽章（`.rplus`）＋ `burst` 🍑，同時更新洞裡錢包數字，約 1.9 秒後進度歸零。全圖示、沒有新音檔；`prefers-reduced-motion` 關動畫。
 - 驗證（tmp 腳本，非 repo 內）：測試版與模擬正式版（route 改 app-version）皆答對 3 題 → reviewHits 0、reviewPeaches +1、錢包 +1，重新載入仍在；正式版無 testBonus。
+
+## 第 7–9 關收尾＋第 10 關雷音寺大結局（v1.4.58-test）
+- **改名統一**：第 7 關畫面與台詞的「變變」全改成「白老虎」、第 8 關「火火」改成「紅孩兒」（`data.js` 的 sentence ruby、sentenceText、pictureAsk、intro、monster.intro、sceneItems 的 `w`、`river.arrive`）。例：『白老虎愛變裝，雨傘和椰子來看。』『紅孩兒愛玩小火花，杯子和桃子來看。』（「變裝」「火花」不動）。
+- **舊「變變／火火」mp3 不會誤播**：`audio.js` 以「句子原文」當檔名（`audio/<句子>.mp3`），沒有 id 對照表；改名後的新句子找不到檔 → 標 missing → 退回裝置語音。8 個舊檔（變變.mp3、火火.mp3、你看，變變在做什麼呀？等）仍留在 `audio/`，不刪，只是遊戲不再叫它們。`AUDIO_FILES` 預載清單也已拿掉舊名字的 key。Freddy 用新名字重錄後，放進 `audio/<新句子>.mp3` 就自動播。
+- **record-lines.json**：8 條原本 done／ok 的舊名字條目改成 `status:'need'`、`verdict:'RENAME'`、`rename:true`（id 沿用：r214、r215、r216、r223、W39＝第 7 關；L8-04、L8-05、L8-06＝第 8 關），`key/read/target` 換新名字，`ai` 留舊檔當「聽舊版錄音（只供對照，遊戲不會播）」；record.html 顯示「改名重錄」紅標。第 10 關 L10-01～L10-23 全 status need。現況：need 75（原待錄 44＋改名重錄 8＋第 10 關 23）、done 159、ok 13、共 247。
+- **第 9 關風力指示**：拿掉重複的大扇子 `<img class="fn-fan">`（牛魔王自己手上有芭蕉扇）。`#fanwind[data-wind]`（2→1→0，測試鉤子不變）改成 3 條 CSS 白色風紋（`.fn-wind`，2＝3 條快、1＝2 條慢、0＝一條淡淡不動）。`IMG.fan`（img/fan.png）不再用於對戰畫面，仍給 `fanSticker` 以外保留。
+- **第 10 關資料**（`data.js LEVEL10`，加進 `LEVELS`、`MON_IN_CAVE.liuer`）：syms 只有 ['ㄦ']；`pool`＝37 音（T3 干擾選項用 `L.pool||L.syms`）；例詞＝耳朵、兒童＋前九關全部例詞（T3 抽考）；句子「六耳獼猴愛學悟空，耳朵和兒童來看。」；比一比 ㄦ vs ㄜ（只用聽）；`blendTitle:'取經總複習拼讀'`＋ `blends` 6 個（木爬大雞西糖，各關一個；`stepBlend` 有 blendTitle 就用全部 6 個）；兒歌 4 句（ㄦㄦㄦ，小耳朵仔細聽／花果山出發，一路學注音／妖怪變朋友，大家一起走／來到雷音寺，取經成功了）。對戰 10 題＋念經＝11 題：ㄦ 3 題（T1、T3 耳朵、T5）＋ 7 題總複習（T2 ㄆ ㄍ ㄕ ㄞ、T3 大象 西瓜、T7 雞）；念經挑戰從 37 音抽（`cave.js` 本來就用 id≤L.id 的 syms）。
+- **辨真假玩法**：`L.river.kind==='reveal'`（`revealHTML`/`revealDrop`/`revealPoke`，沿用 `.climb.river.dress` 版型）。六耳獼猴站中央，身邊 8 個「？」泡泡（`.rf-flaw`，座標 `FLAW_POS` 相對 `.ds-mon`）；答對一個亮起（`.lit`，偶數個露出小耳朵👂、奇數個金光✨），表情隨格數變；答錯當前泡泡抖（`.wob`）、悟空「再仔細聽一聽。」，不倒退。8 個亮完＝`#climb.golden`（金光漸層），後 2 題真假對決：金光（`#cthrow`）照他＋整個畫面閃金光（`.flash`）；再念經。`#rwk[data-pos]`＝已亮數、`.rf-flaw.lit` 數量、`#cnt`＝已答對題數（9＝掉完）。
+- **大結局** `scriptureEnding()`（phase `scripture`，之後 `victory`）：六耳獼猴認輸「我想搬去水簾洞，和大家當朋友！」→ 真經卷軸 `scripture.png` 浮出（`#sds.got`）唐僧「我們取到經了！謝謝大家。」→ 換成取經大合影 `ending-all.png`（`.ld-photo`）＋印章＋「取經成功」貼紙＋蟠桃（沿用 `awardPeaches`，11 題）；旁白用 `sayFile`（沒有 mp3 只留字幕），最後 `say('雷音寺過關！')`。六耳獼猴進水簾洞（`MON_IN_CAVE.liuer`，洞裡複習 37 音隨機），隊伍不新增人。
+- **美術**：毛毛正式圖 12 張已複製到 `img/`（liuer 四表情、bg-leiyin、bg-leiyin-battle、ending-all、scripture、memory-er、stamp-level10、sticker-level10；來源 `img/incoming/level10/`，原檔不動、preview.png／raw 沒複製）。URL 帶 `?v=1.4.58-test`（`IMG.liuer`、`endingAll`、`scripture`、`IMG.memo['ㄦ']`）；之後同名覆蓋時要一起改版本。地圖第 10 站沒有專屬圖示（顯示站號「10」），例詞 耳朵／兒童 沒有圖（用 emoji 👂🧒）。
+- **語音**：第 10 關 23 條全待 Freddy 錄（L10-01～L10-23，清單在 `record-lines.json`），缺檔退回裝置語音；不產生 AI 語音。
+- **測試**：`SHOT_DIR=… node tests/e2e-level10.mjs`（正式版解鎖規則模擬、教學 6 步、對戰 11 題＋答錯不倒退、大結局、水簾洞六耳獼猴；截圖 level10-battle-390x844.png、level10-ending-390x844.png）；已加進 `tests/run-all.sh`（ALL 清單含 level10）。測試版（-test）10 站全開，正式版過完第 9 關才開雷音寺。
