@@ -71,8 +71,8 @@ function wkRide(node, kind, ms){ if(!node||!node.classList.contains('mnt-cloud')
   f.classList.remove('dash','lift'); void f.offsetWidth; f.classList.add(kind); wkFx(node, '<i class="cloud-puff"></i><i class="cloud-puff p2"></i><i class="cloud-puff p3"></i>', ms);
   return wait(D(ms)).then(()=>f.classList.remove(kind)); }
 function wkAnim(node, act, ms){ if(!node) return Promise.resolve(); const a=node.querySelector('.wk-act');
-  a.classList.remove(...WK_ACTS); void a.offsetWidth; a.classList.add(act); node.classList.add('busy');
-  return wait(D(ms)).then(()=>{ a.classList.remove(act); node.classList.remove('busy'); }); }
+  a.classList.remove(...WK_ACTS); void a.offsetWidth; a.classList.add(act); node.classList.add('busy'); if(act==='jump'){ node.classList.remove('petjump'); void node.offsetWidth; node.classList.add('petjump'); } // 小寵物答對時也開心跳一下
+  return wait(D(ms)).then(()=>{ a.classList.remove(act); node.classList.remove('busy'); node.classList.remove('petjump'); }); }
 function wkFx(node, html, ms){ if(!node) return; node.insertAdjacentHTML('beforeend', html); const f=node.lastElementChild; setTimeout(()=>f.remove(), ms); return f; }
 // 答對：跳起來揮金箍棒（spin 圖 + 弧形棒影 + 星星），中途打到妖怪
 const wkTake=node=>(node._act=(node._act||0)+1); // 新動作開始：舊動作結束時不要再改姿勢

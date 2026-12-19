@@ -24,8 +24,8 @@ const peachesHTML=n=>[0,1,2].map(k=>`<i class="pc ${k<n?'on':''}">🍑</i>`).joi
 function mapExtras(){ // 地圖上悟空標記：悟空（拿棒）＋ 後面跟著的隊伍（唐僧、八戒、沙悟淨），一起沿路走
   const staff=hasStaff(), monk=hasMonk();
   const e=equipState(), dressed=e.outfit!=='default'||EQUIP_SLOTS.some(k=>e[k]); // 有穿戴任何東西：改用 stand 基本姿勢（疊圖位置已知）；全是預設才用拿棒的地圖專用圖
-  const gear=u=>GEAR_SLOTS.map(sl=>wkOverlay(sl,e[sl],'stand',u)).join('');
-  const wk=`<div class="pm wk-m gwk${dressed?' dressed':''}${dressed&&e.mount==='cloud'?' fly':''}">${dressed?`<span class="wk-mu">${gear(true)}</span>`:''}<img src="${(staff&&!dressed)?MAPIMG.wukongStaff:wkSrc('stand')}" data-fb="${IMG.wukong.stand}" alt="悟空" draggable="false">${dressed?`<span class="wk-mo">${gear(false)}</span>`:''}</div>`;
+  const gear=u=>GEAR_SLOTS.map(sl=>wkOverlay(sl,e[sl],sl==='pet'?'map':'stand',u)).join('');
+  const wk=`<div class="pm wk-m gwk${dressed?' dressed':''}${dressed&&e.mount==='cloud'?' wkcloud':''}">${dressed?`<span class="wk-mu">${gear(true)}</span>`:''}<img src="${(staff&&!dressed)?MAPIMG.wukongStaff:wkSrc('stand')}" data-fb="${IMG.wukong.stand}" alt="悟空" draggable="false">${dressed?`<span class="wk-mo">${gear(false)}</span>`:''}</div>`;
   if(!staff) return wk;
   return `<div class="party" id="party">${wk}`+
     (monk?`<div class="pm tang${hasHorse()?' horse':''}"><img src="${hasHorse()?MAPIMG.tangBaima:MAPIMG.tangFollow}" data-fb="${IMG.tangseng.rest}" alt="${hasHorse()?'唐僧騎白龍馬':'唐僧'}" draggable="false"></div>`:'')+

@@ -87,12 +87,14 @@ try{
     await page.click('#cavego'); await waitPhase(page, 'cave'); await page.waitForTimeout(500);
     ok(await cnt(page, '#wardbtn') === 1, '水簾洞有衣櫃鈕');
     await page.click('#shopbtn'); await waitPhase(page, 'shop');
-    ok(await cnt(page, '#stabs .stab') === 6, '商店 6 個圖示分頁（衣服／頭飾／手持／座騎／配飾／裝飾；pet 沒商品→隱藏）');
-    ok(await cnt(page, '#stabs .stab[data-t="pet"]') === 0, 'pet 分頁沒商品時不顯示（不會點到空白頁）');
-    ok(await cnt(page, '.shop-item') === 1, '衣服頁 1 項');
+    ok(await cnt(page, '#stabs .stab') === 7, '商店 7 個圖示分頁（衣服／頭飾／手持／座騎／配飾／寵物／裝飾）');
+    ok(await cnt(page, '#stabs .stab[data-t="pet"]') === 1, 'pet 分頁有商品後自動出現');
+    ok(await cnt(page, '.shop-item') === 2, '衣服頁 2 項（戰袍／美猴王金甲）');
+    await page.click('.stab[data-t="hat"]'); ok(await cnt(page, '.shop-item') === 2, '頭飾頁 2 項（帽子／鳳翅紫金冠）');
+    await page.click('.stab[data-t="pet"]'); ok(await cnt(page, '.shop-item') === 2, '寵物頁 2 項（小猴寶寶／小金龍）');
     await page.click('.stab[data-t="hand"]'); ok(await cnt(page, '.shop-item') === 2, '手持頁 2 項（閃亮金箍棒／小蒲扇）');
     await page.click('.stab[data-t="mount"]'); ok(await cnt(page, '.shop-item') === 1, '座騎頁 1 項（筋斗雲）');
-    await page.click('.stab[data-t="acc"]'); ok(await cnt(page, '.shop-item') === 1, '配飾頁 1 項（金鈴）');
+    await page.click('.stab[data-t="acc"]'); ok(await cnt(page, '.shop-item') === 2, '配飾頁 2 項（金鈴／小金葫蘆）');
     const costs = await page.evaluate(()=>CAVE_SHOP.filter(x=>['hand','mount','acc'].includes(x.slot)).map(x=>x.cost));
     ok(costs.every(c=>c>=3&&c<=5), '手持／座騎／配飾價 3–5：' + costs.join(','));
     await page.click('.stab[data-t="deco"]'); ok(await cnt(page, '.shop-item') === 2, '裝飾頁 2 項（燈籠、花叢）');
@@ -117,7 +119,7 @@ try{
     await page.click('#wardbtn'); await waitPhase(page, 'ward');
     ok(await cnt(page, '#ward .ward-pv .wk') === 1, '衣櫃有悟空大圖');
     ok(/outfit-robe-stand/.test(await wkSrc(page, '#wardpv')) && await cnt(page, '#wardpv .og.hat') === 1 && await cnt(page, '#wardpv .og.bell') === 1 && await cnt(page, '#wardpv .og.cloud') === 1 && await cnt(page, '#wardpv .og.glow') === 1, '預覽＝目前穿戴（戰袍＋帽子＋筋斗雲＋閃亮金箍棒＋金鈴）');
-    ok(await cnt(page, '#wtabs .stab') === 5, '衣櫃 5 個圖示分頁（衣服／頭飾／手持／座騎／配飾）');
+    ok(await cnt(page, '#wtabs .stab') === 6, '衣櫃 6 個圖示分頁（衣服／頭飾／手持／座騎／配飾／寵物）');
     ok(await cnt(page, '#ward .ward-item') === 2 && await cnt(page, '#ward .ward-item.worn') === 1, '衣服頁：原本的樣子＋戰袍，已穿 1 件（有 ✔ 標記）');
     await page.click('.stab[data-t="hand"]');
     ok(await cnt(page, '#ward .ward-item') === 3 && await cnt(page, '#ward .ward-item.worn') === 1, '手持頁：脫掉＋2 件，已穿 1 件');
@@ -150,7 +152,8 @@ try{
     await page.reload(); await waitPhase(page, 'start');
     ok(/outfit-robe/.test(await wkSrc(page, '#wks')) && await cnt(page, '#wks .og.hat') === 1, '重新載入：開始畫面的悟空仍穿戴（存檔）');
     await page.click('#go'); await page.waitForSelector('.party'); await page.waitForTimeout(600);
-    ok(await cnt(page, '.wk-m.dressed') === 1 && await cnt(page, '.wk-m .og.hat') === 1 && await cnt(page, '.wk-m .wk-mu .og.cloud') === 1 && await cnt(page, '.wk-m.fly') === 1, '地圖悟空標記：戰袍＋帽子＋雲（全套）');
+    ok(await cnt(page, '.wk-m.dressed') === 1 && await cnt(page, '.wk-m .og.hat') === 1 && await cnt(page, '.wk-m .wk-mu .og.cloud') === 1 && await cnt(page, '.wk-m.wkcloud') === 1, '地圖悟空標記：戰袍＋帽子＋雲（全套）');
+    ok(await page.evaluate(()=>{ const e=document.querySelector('.wk-m'), r=e.getBoundingClientRect(); return getComputedStyle(e).opacity==='1' && r.width<80 && r.height<80; }), '地圖悟空標記看得見且大小正常（class 不與全域 .fly／.ride 撞名；v1.4.55 的 .fly 曾讓它隱形）');
     ok(/outfit-robe/.test(await page.evaluate(()=>document.querySelector('.wk-m>img').getAttribute('src'))), '地圖悟空用戰袍圖');
     await page.evaluate(()=>document.querySelector('.wk-m').scrollIntoView({block:'center'})); await page.waitForTimeout(300); await shot(page, 'wardrobe-map-390x844.png');
     await page.click('.station.target'); await waitPhase(page, 'menu'); await page.click('#learn'); await waitPhase(page, 'teach-1');
@@ -198,6 +201,44 @@ try{
     await page.waitForTimeout(300); await page.screenshot({ path: path.join(OUT, 'multi-equip-390x844.png') });
     await page.emulateMedia({ reducedMotion:'reduce' }); await page.waitForTimeout(100);
     ok(await page.evaluate(()=>getComputedStyle(document.querySelector('#wks .wk-fly')).animationName) === 'none', 'prefers-reduced-motion：不飄');
+    await ctx.close(); }
+
+  console.log('G. v1.4.56 新裝備：金甲＋鳳翅紫金冠＋筋斗雲＋閃亮金箍棒＋小金龍，再換小猴寶寶、小金葫蘆');
+  { const { ctx, page } = await newPage(browser, { levels, stickers:[] }); await stubSay(page);
+    for(const u of ['wardrobe/outfit-armor-stand','wardrobe/outfit-armor-point','wardrobe/outfit-armor-happy','wardrobe/outfit-armor-cast','wardrobe/outfit-armor-spin','wardrobe/outfit-armor-trapped','wardrobe/pet-monkey','wardrobe/pet-dragon','wardrobe/crown','wardrobe/gourd']){
+      const r = await page.evaluate(async u=>{ const res=await fetch('img/'+u+'.png'); const im=new Image(); im.src='img/'+u+'.png'; await im.decode(); return [res.status, im.naturalWidth]; }, u);
+      ok(r[0]===200 && r[1]>0, `圖載入 ${u}（HTTP ${r[0]}, 寬 ${r[1]}）`); }
+    await page.click('#go'); await page.waitForSelector('.party'); await page.click('#cavego'); await waitPhase(page, 'cave');
+    for(const [t,id] of [['outfit','armor'],['hat','crown'],['mount','cloud'],['hand','glow'],['pet','pdragon']]) await buy(page, t, id);
+    let sv = await readSave(page);
+    ok(JSON.stringify(sv.cave.equip) === JSON.stringify({outfit:'armor',hat:'crown',hand:'glow',mount:'cloud',acc:null,pet:'pdragon'}), '五件同時穿上：' + JSON.stringify(sv.cave.equip));
+    await page.click('#wardbtn'); await waitPhase(page, 'ward'); await page.waitForTimeout(500);
+    ok(/outfit-armor-stand/.test(await wkSrc(page, '#wardpv')) && await cnt(page, '#wardpv .og.crown') === 1 && await cnt(page, '#wardpv .og.pdragon') === 1 && await cnt(page, '#wardpv .og.cloud') === 1 && await cnt(page, '#wardpv .og.glow') === 1, '衣櫃預覽：金甲＋冠＋雲＋棒＋小金龍');
+    await shot(page, 'armor-wardrobe-390x844.png');
+    await page.click('#wardx'); await waitPhase(page, 'cave'); await buy(page, 'pet', 'pmonkey');
+    await page.click('#wardbtn'); await waitPhase(page, 'ward'); await page.waitForTimeout(300);
+    ok(await cnt(page, '#wardpv .og.pmonkey') === 1 && await cnt(page, '#wardpv .og.pdragon') === 0 && await cnt(page, '#wardpv .og.crown') === 1, '買小猴寶寶自動穿上：只替換寵物，冠還在');
+    await page.click('#wardx'); await waitPhase(page, 'cave'); await buy(page, 'acc', 'gourd');
+    sv = await readSave(page);
+    ok(sv.cave.equip.acc === 'gourd' && sv.cave.equip.pet === 'pmonkey' && sv.cave.equip.outfit === 'armor', '買小金葫蘆自動穿上（配飾部位）：' + JSON.stringify(sv.cave.equip));
+    await page.click('#wardbtn'); await waitPhase(page, 'ward'); await page.click('.stab[data-t="acc"]'); await page.click('#ward .ward-item[data-id="gourd"]');
+    ok(await cnt(page, '#wardpv .og.gourd') === 0, '點已穿的小金葫蘆＝卸下');
+    await page.click('#ward .ward-item[data-id="gourd"]'); ok(await cnt(page, '#wardpv .og.gourd') === 1, '再點＝穿上');
+    await page.click('.stab[data-t="pet"]'); await page.click('#ward .ward-item[data-id="pdragon"]'); await page.click('#wardx'); await waitPhase(page, 'cave');
+    await page.evaluate(()=>{ window.__errs=[]; });
+    // 地圖小圖與答對跳躍
+    await page.click('#back'); await waitPhase(page, 'map'); await page.waitForTimeout(600);
+    ok(await cnt(page, '.wk-m .og.pdragon') === 1 && await cnt(page, '.wk-m .og.armor, .wk-m .og.crown') >= 1, '地圖悟空小圖有小金龍與冠');
+    await shot(page, 'armor-map-390x844.png');
+    const jump = await page.evaluate(async()=>{ const d=document.createElement('div'); d.id='tw'; d.style.cssText='position:fixed;left:60px;top:200px'; d.innerHTML=wkHTML('stand','lg'); document.body.appendChild(d); const w=d.querySelector('.wk'); const idle=getComputedStyle(w.querySelector('.og.pet')).animationName; const pr=wkCorrect(w,null); await new Promise(r=>setTimeout(r,200)); const j=getComputedStyle(w.querySelector('.og.pet')).animationName; await pr; d.remove(); return [idle,j]; });
+    ok(jump[0]==='petFloat' && jump[1]==='petJump', '小寵物平常飄浮、答對跳躍 '+jump.join('→'));
+    await ctx.close(); }
+  { const { ctx, page } = await newPage(browser, { levels:{1:lv(3)}, stickers:[], cave:{ heard:{}, spent:0, owned:['armor','crown','glow','cloud','pdragon','gourd'], allHeard:false, equip:{outfit:'armor',hat:'crown',hand:'glow',mount:'cloud',acc:'gourd',pet:'pdragon'} } });
+    await page.waitForSelector('#wks .wk-img'); await page.waitForTimeout(800);
+    ok(/outfit-armor-stand/.test(await wkSrc(page, '#wks')) && await cnt(page, '#wks .og') === 5, '開始畫面悟空穿全套（5 疊圖）');
+    await page.screenshot({ path: path.join(OUT, 'armor-set-390x844.png') });
+    const r = await page.evaluate(()=>{ const out={}; for(const p of ['stand','point','happy','cast','spin','trapped']){ const d=document.createElement('div'); d.id='tw'; d.innerHTML=wkHTML(p,'lg'); document.body.appendChild(d); out[p]=[...d.querySelectorAll('.og')].map(i=>i.className.replace('og ','')).length+':'+d.querySelector('.wk-img').getAttribute('src').split('/').pop(); d.remove(); } return out; });
+    ok(r.stand.startsWith('5:') && r.trapped.startsWith('2:') && Object.values(r).every((v,i)=>v.includes('armor')), '6 姿勢都是金甲圖；trapped 只畫冠與葫蘆（不畫雲／棒／寵物） '+JSON.stringify(r));
     await ctx.close(); }
 
   console.log('E. 兒歌逐句截圖');

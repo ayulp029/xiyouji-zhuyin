@@ -245,3 +245,10 @@
 - **pet 預留**：`WARDROBE.pet={}`（空）；渲染已通（`wkOverlay('pet',…)`，在 `GEAR_SLOTS` 內，存檔有 `equip.pet`）。毛毛交寵物圖後：圖放 `img/wardrobe/`；在 `WARDROBE.pet` 加 `id:{src, at:{x,y,w}, pose:{stand:{…},…}, under?, skip?}`（%、相對悟空圖，格式同其他疊圖）；在 `CAVE_SHOP` 加 `{id, slot:'pet', name, cost, e, img}` → 🐒 分頁自動出現。新衣服（美猴王金甲披風）：照戰袍加 6 姿勢圖到 `WARDROBE.outfit.<id>.img`＋CAVE_SHOP `slot:'outfit'`；鳳翅紫金冠加進 `WARDROBE.hat`＋`slot:'hat'`；小金葫蘆加進 `WARDROBE.acc`＋`slot:'acc'`（不與筋斗雲、手持衝突）。
 - **`img/incoming/wardrobe-v2/`（v1.4.55 檢查）**：頂層只有 `raw/`（中間檔、對位腳本），沒有成品（金甲披風 6 姿勢、小猴寶寶、小龍寶寶、鳳翅紫金冠、小金葫蘆都還沒交付），所以這版沒接新裝備；incoming 內檔案未動。
 - 測試：`tests/e2e-wardrobe.mjs` 已改成多部位規則（含舊存檔遷移 D2、全套同時穿戴與筋斗雲動畫 F，截圖 `multi-equip-390x844.png`）；`e2e-cave.mjs` 買帽子前先點頭飾分頁（商店預設分頁改成衣服）。
+
+## 毛毛新裝備（v1.4.56-test）
+- 10 張正式圖（`img/incoming/wardrobe-v2/` 只讀複製到 `img/wardrobe/`）已接入 `data.js`：`CAVE_SHOP` 新增 美猴王金甲 `armor`（outfit 5）、鳳翅紫金冠 `crown`（hat 4）、小金葫蘆 `gourd`（acc 4，與金鈴同部位替換）、小猴寶寶 `pmonkey`／小金龍 `pdragon`（pet 各 5）；pet 分頁有商品後自動出現（`tabsFor`）。購買確認沿用裝置語音，沒有任何新音檔。
+- 疊圖位置（`WARDROBE`，%，依姿勢可覆蓋）：金甲 6 姿勢整張換圖（同戰袍）。**冠以「冠底」為錨**（`style.css .og.crown{transform:translate(-50%,-100%)}`，y＝冠底落在髮際／頭帶上方，w＝冠寬約為頭寬的 1.75 倍，兩根翎羽在頭兩側往外彎；stand y18.7 w95、happy 20.9/72、point 20.7/72、cast 22.6/64.5、spin 24.2/64.5、trapped 33.2/76）。葫蘆掛腰帶旁（stand x86 y68 w18）。寵物站在悟空**左側**（stand x-23，w41，小金龍 y66、小猴 y74；其他姿勢 w 依圖寬換算成同樣大小），不與右側的金鈴／葫蘆／小蒲扇重疊，筋斗雲在腳下、星光環在後面；`trapped` 不畫寵物（也不畫雲／棒）。地圖小圖用 `pose:'map'`（寵物改到悟空右側、縮小，`cave.js mapExtras` 對 pet 傳 'map'）。
+- 寵物動作：`.og.pet` 一直 `petFloat`（2.6 秒，小金龍 3 秒、錯開）；`wkAnim(...,'jump')`（答對 wkCorrect／wkCheer）會在 `.wk` 加 `petjump` 0.75 秒 `petJump` 跳一下。動畫用獨立 `translate` 屬性，不蓋掉定位用的 transform；`prefers-reduced-motion` 全關。
+- **修正 v1.4.55 的 bug**：地圖悟空標記穿著筋斗雲時原本加 class `fly`，與全域 `.fly`（飛出的 emoji：position:fixed、animation:fly、結尾 opacity 0）撞名，標記整個隱形；改用 `wkcloud`（`.ride` 也是別的場景，別用）。e2e-wardrobe 現在檢查標記 opacity=1 且大小正常。
+- 測試：`tests/e2e-wardrobe.mjs` 新增 G（10 張圖載入、五件同穿、換小猴寶寶／小金葫蘆、卸下再穿、地圖小圖、寵物飄浮／跳躍、6 姿勢疊圖數量），商店／衣櫃分頁數改成 7／6。

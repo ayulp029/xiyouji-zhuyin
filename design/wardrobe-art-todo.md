@@ -57,3 +57,10 @@
 
 ## 交付狀態（v1.4.52-test）
 毛毛已交付並接入：戰袍 6 姿勢、hat、glow、cloud、fan、bell、lantern、flowers（共 13 張），及第 9 關 blend-山。**暫代圖已全部取代**。可選的小瑕疵（戰袍金邊放大鋸齒、蒲扇像長柄棕櫚葉、雲頂不平、星光稀疏、燈籠偏細）手機尺寸下都不明顯，不必重畫（見 /tmp/xiyouji-level3/STATUS-n3-claude.md）。
+
+## 交付狀態（v1.4.56-test）— wardrobe-v2 已交付並接入
+毛毛交付 10 張（來源 `img/incoming/wardrobe-v2/`，原檔不動，已複製到 `img/wardrobe/`）：
+- 美猴王金甲 6 姿勢 `outfit-armor-{stand,point,happy,cast,spin,trapped}.png`（CAVE_SHOP id `armor`，outfit，5 顆）
+- 鳳翅紫金冠 `crown.png`（id `crown`，hat，4 顆）；小金葫蘆 `gourd.png`（id `gourd`，acc，4 顆，與金鈴同部位二選一）
+- 小猴寶寶 `pet-monkey.png`（id `pmonkey`）、小金龍 `pet-dragon.png`（id `pdragon`），pet，各 5 顆
+全部已接入，pet 分頁因有商品自動出現。仍未做：小猴／小龍的其他表情、金甲以外的新衣服。
