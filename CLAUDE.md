@@ -234,3 +234,14 @@
 - **第 9 關整個改成牛魔王**（沒有 mp3）：`LEVEL9.sentence`＝牛ㄋㄧㄡˊ 魔ㄇㄛˊ 王ㄨㄤˊ 愛搧涼風，糖果和大門來看。`reunion`＝「兒子，爸爸來看你了。」（`record-lines.json` L9-25 的 key／target 同步，其他 L9 含扇扇的項目也改，統計不變）。沒有 mp3 的結局旁白「白老虎要滾進水簾洞了！…」「紅孩兒要搬進水簾洞了！…」「牛魔王要搬進水簾洞了！…」key 也跟著改名（record-lines N 項同步）。
 - 版面：第 7 關手套 `DRESS_POS` 改 x27,y68（新老虎的手在身體前方）；第 9 關 `.fan .rv-mon.ds-mon` top 17%→14.5%（牛魔王腳不壓第一格）。第 9 關大扇子 `.fn-fan`（風力指示）仍在，牛魔王自己手上也拿一把葉扇，兩把並存，Freddy 看過再決定。
 - 測試更新：e2e-level7/8/9、_collect8/9 的水簾洞名字、牛魔王台詞、白老虎計數文字。
+
+## 多部位換裝＋筋斗雲動作（v1.4.55-test；取代 v1.4.51/52 的「武器只能穿一件」「商店 slot:'weapon'」）
+- **部位**（`data.js CAVE_SHOP[].slot`、`WARDROBE`、存檔 `cave.equip`）：outfit 衣服（預設／戰袍）、hat 頭飾（帽子）、hand 手持（閃亮金箍棒、小蒲扇；同部位互相替換）、mount 座騎（筋斗雲）、acc 配飾（金鈴）、pet 小寵物、deco 洞內裝飾（燈籠、花叢，不在 equip）。**不同部位可同時穿戴**，同部位換一件＝替換。`equip={outfit,hat,hand,mount,acc,pet}`。
+- **分頁**（`SHOP_TABS`／`WARD_TABS`）：👘衣服 🎩頭飾 🪄手持 ☁️座騎 🔔配飾 🐒寵物 🏮裝飾（衣櫃沒有裝飾）。**沒有商品的部位整個分頁隱藏**（`cave.js tabsFor`：CAVE_SHOP 沒有該 slot 就不顯示），所以 pet 目前看不到，小孩不會點進空白頁。分頁允許換行、手機縮小，7 個也排得下。
+- **操作**：衣櫃點沒穿的＝穿上（同部位替換、不影響其他部位）；點已穿的＝卸下（衣服回原本樣子）；第一格 🐵／🚫 也能脫。已穿的項目有綠框＋✔。商店買了自動穿上該部位，不脫其他部位。
+- **舊存檔遷移**（`save.js equipState`＋載入時 `migrateEquip` 寫回）：`equip.weapon` cloud→mount、bell→acc、glow／fan→hand（新欄位已有值以新欄位為準），移除 weapon 欄位；`cave.owned` 不動；沒買（不在 owned）的 id 不會被穿上；舊存檔完全沒有 equip 時，已擁有的帽子／戰袍視為穿著。
+- **渲染**：`game.js GEAR_SLOTS=['mount','hat','hand','acc','pet']`，`wkGear`、`mapExtras`（地圖悟空）、衣櫃預覽都同時畫全部；疊圖位置沿用原本各姿勢設定（只是從 weapon 搬到 hand／mount／acc），trapped 不畫筋斗雲與閃亮金箍棒。疊圖 class＝`og <部位> <id>`（舊的 `.og.weapon` 已不存在）。
+- **筋斗雲動作**：`wkHTML` 多一層最外層 `.wk-fly`（包住 sway/act/body 與所有疊圖，所以雲與悟空一起動）；`mount==='cloud'` 時 `.wk` 加 `mnt-cloud`。平常 `wkFloat`（3.4 秒上下約 4% 身高，柔和）；答對 `wkCorrect`／`wkCheer` 加 `dash`（`wkDash` 衝刺＋小翻 0.9 秒，另有 3 朵雲朵尾跡 `.cloud-puff`）；拔毫毛施法 `wkPluck` 加 `lift`（`wkLift` 乘雲升起 1 秒）。函式 `wkRide(node,kind,ms)`，與原動作並行、不改原本時間。trapped 姿勢不飄。地圖悟空標記全套時 `.wk-m.fly` 也輕飄。`prefers-reduced-motion`：飄浮、衝刺全關、尾跡隱藏。沒有任何音檔。
+- **pet 預留**：`WARDROBE.pet={}`（空）；渲染已通（`wkOverlay('pet',…)`，在 `GEAR_SLOTS` 內，存檔有 `equip.pet`）。毛毛交寵物圖後：圖放 `img/wardrobe/`；在 `WARDROBE.pet` 加 `id:{src, at:{x,y,w}, pose:{stand:{…},…}, under?, skip?}`（%、相對悟空圖，格式同其他疊圖）；在 `CAVE_SHOP` 加 `{id, slot:'pet', name, cost, e, img}` → 🐒 分頁自動出現。新衣服（美猴王金甲披風）：照戰袍加 6 姿勢圖到 `WARDROBE.outfit.<id>.img`＋CAVE_SHOP `slot:'outfit'`；鳳翅紫金冠加進 `WARDROBE.hat`＋`slot:'hat'`；小金葫蘆加進 `WARDROBE.acc`＋`slot:'acc'`（不與筋斗雲、手持衝突）。
+- **`img/incoming/wardrobe-v2/`（v1.4.55 檢查）**：頂層只有 `raw/`（中間檔、對位腳本），沒有成品（金甲披風 6 姿勢、小猴寶寶、小龍寶寶、鳳翅紫金冠、小金葫蘆都還沒交付），所以這版沒接新裝備；incoming 內檔案未動。
+- 測試：`tests/e2e-wardrobe.mjs` 已改成多部位規則（含舊存檔遷移 D2、全套同時穿戴與筋斗雲動畫 F，截圖 `multi-equip-390x844.png`）；`e2e-cave.mjs` 買帽子前先點頭飾分頁（商店預設分頁改成衣服）。

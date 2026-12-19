@@ -23,9 +23,9 @@ const peachesHTML=n=>[0,1,2].map(k=>`<i class="pc ${k<n?'on':''}">🍑</i>`).joi
 // ===== 大地圖：隊伍（悟空拿棒、唐僧跟在後面）＋ 水簾洞入口 =====
 function mapExtras(){ // 地圖上悟空標記：悟空（拿棒）＋ 後面跟著的隊伍（唐僧、八戒、沙悟淨），一起沿路走
   const staff=hasStaff(), monk=hasMonk();
-  const e=equipState(), dressed=e.outfit!=='default'||e.hat||e.weapon; // 有穿戴任何東西：改用 stand 基本姿勢（疊圖位置已知）；全是預設才用拿棒的地圖專用圖
-  const gear=u=>['hat','weapon'].map(sl=>wkOverlay(sl,e[sl],'stand',u)).join('');
-  const wk=`<div class="pm wk-m gwk${dressed?' dressed':''}">${dressed?`<span class="wk-mu">${gear(true)}</span>`:''}<img src="${(staff&&!dressed)?MAPIMG.wukongStaff:wkSrc('stand')}" data-fb="${IMG.wukong.stand}" alt="悟空" draggable="false">${dressed?`<span class="wk-mo">${gear(false)}</span>`:''}</div>`;
+  const e=equipState(), dressed=e.outfit!=='default'||EQUIP_SLOTS.some(k=>e[k]); // 有穿戴任何東西：改用 stand 基本姿勢（疊圖位置已知）；全是預設才用拿棒的地圖專用圖
+  const gear=u=>GEAR_SLOTS.map(sl=>wkOverlay(sl,e[sl],'stand',u)).join('');
+  const wk=`<div class="pm wk-m gwk${dressed?' dressed':''}${dressed&&e.mount==='cloud'?' fly':''}">${dressed?`<span class="wk-mu">${gear(true)}</span>`:''}<img src="${(staff&&!dressed)?MAPIMG.wukongStaff:wkSrc('stand')}" data-fb="${IMG.wukong.stand}" alt="悟空" draggable="false">${dressed?`<span class="wk-mo">${gear(false)}</span>`:''}</div>`;
   if(!staff) return wk;
   return `<div class="party" id="party">${wk}`+
     (monk?`<div class="pm tang${hasHorse()?' horse':''}"><img src="${hasHorse()?MAPIMG.tangBaima:MAPIMG.tangFollow}" data-fb="${IMG.tangseng.rest}" alt="${hasHorse()?'唐僧騎白龍馬':'唐僧'}" draggable="false"></div>`:'')+
@@ -102,12 +102,14 @@ function hearSym(s, btn){
 function splashAt(node){ const L2=$('#splash'); if(!L2) return; const r=node.getBoundingClientRect(), s=L2.getBoundingClientRect();
   const d=document.createElement('i'); d.className='splash'; d.textContent='💧'; d.style.left=(r.left+r.width/2-s.left)+'px'; L2.appendChild(d); setTimeout(()=>d.remove(),900); }
 
-// ---- 兌換（分頁：🎩帽子 👘衣服 ⚔️武器 🏮裝飾，只用圖示）----
-function shopOpen(tab='hat'){
+// 沒有商品的部位（例如 pet 還沒上架）不顯示分頁，免得小孩點進空白頁
+const tabsFor=tabs=>tabs.filter(t=>CAVE_SHOP.some(it=>it.slot===t.id));
+// ---- 兌換（分頁：👘衣服 🎩頭飾 🪄手持 ☁️座騎 🔔配飾 🏮裝飾，只用圖示；不同部位可同時穿戴）----
+function shopOpen(tab='outfit'){
   const cs=caveState(), wallet=peachWallet(); let sel=null;
   const m=document.createElement('div'); m.className='modal'; m.id='shop';
   m.innerHTML=`<div class="modal-box"><h2>🍑 蟠桃兌換　你有 <b>${wallet}</b> 顆</h2>
-    <div class="stabs" id="stabs">${SHOP_TABS.map(t=>`<button class="stab ${t.id===tab?'on':''}" data-t="${t.id}" aria-label="${t.id}">${t.icon}</button>`).join('')}</div>
+    <div class="stabs" id="stabs">${tabsFor(SHOP_TABS).map(t=>`<button class="stab ${t.id===tab?'on':''}" data-t="${t.id}" aria-label="${t.id}">${t.icon}</button>`).join('')}</div>
     <div class="shop-grid">${CAVE_SHOP.filter(it=>it.slot===tab).map(it=>{ const own=cs.owned.includes(it.id);
     return `<button class="shop-item ${own?'own':''} ${!own&&wallet<it.cost?'poor':''}" data-id="${it.id}"><span class="si"><img src="${it.img}" data-emo="${it.e}" alt="${it.name}" draggable="false"></span><b>${it.name}</b><em>${own?'✔ 已擁有':'🍑 × '+it.cost}</em></button>`; }).join('')}</div>
     <div class="shop-ask" id="ask"></div><button class="btn gray" id="shopx">關起來</button></div>`;
@@ -128,22 +130,22 @@ function shopOpen(tab='hat'){
   });
 }
 
-// ---- 衣櫃：看悟空現在的樣子，點一件就換上；每類只能穿一件，點「原本」脫掉回預設 ----
+// ---- 衣櫃：看悟空現在的樣子；各部位各穿一件、可同時穿：點沒穿的＝換上（同部位會替換）、點已穿的＝脫掉，第一格「原本／脫掉」也能脫 ----
 function wardOpen(tab='outfit'){
   const cs=caveState(), eq=equipState();
   const m=document.createElement('div'); m.className='modal'; m.id='ward';
   const items=CAVE_SHOP.filter(it=>it.slot===tab&&cs.owned.includes(it.id));
   const none=tab==='outfit'?{id:'default',icon:'🐵'}:{id:'',icon:'🚫'}; // 原本的樣子／脫掉
   m.innerHTML=`<div class="modal-box"><div class="ward-pv" id="wardpv">${wkHTML('stand','lg','wkw')}</div>
-    <div class="stabs" id="wtabs">${WARD_TABS.map(t=>`<button class="stab ${t.id===tab?'on':''}" data-t="${t.id}" aria-label="${t.id}">${t.icon}</button>`).join('')}</div>
+    <div class="stabs" id="wtabs">${tabsFor(WARD_TABS).map(t=>`<button class="stab ${t.id===tab?'on':''}" data-t="${t.id}" aria-label="${t.id}">${t.icon}</button>`).join('')}</div>
     <div class="shop-grid ward-grid">
-      <button class="shop-item ward-item ${(eq[tab]||'')===none.id||(!eq[tab]&&!none.id)?'worn':''}" data-id="${none.id}"><span class="si"><span class="emo-fb">${none.icon}</span></span></button>
+      <button class="shop-item ward-item ${tab==='outfit'&&eq.outfit==='default'?'worn':''}" data-id="${none.id}"><span class="si"><span class="emo-fb">${none.icon}</span></span></button>
       ${items.map(it=>`<button class="shop-item ward-item ${eq[tab]===it.id?'worn':''}" data-id="${it.id}"><span class="si"><img src="${it.img}" data-emo="${it.e}" alt="${it.name}" draggable="false"></span><b>${it.name}</b></button>`).join('')}</div>
     <button class="btn gray" id="wardx">回水簾洞</button></div>`;
   document.body.appendChild(m); wireImgFb(m); setPhase('ward'); m.dataset.tab=tab;
   m.querySelector('#wardx').onclick=()=>{ m.remove(); caveScreen(); };
   m.querySelectorAll('.stab').forEach(b=>b.onclick=()=>{ if(b.dataset.t!==tab){ m.remove(); wardOpen(b.dataset.t); } });
-  m.querySelectorAll('.ward-item').forEach(b=>b.onclick=()=>{ setEquip(tab, b.dataset.id===''?null:b.dataset.id); sfx.ding(); m.remove(); wardOpen(tab); burst($('#ward .ward-pv'),'✨',6); });
+  m.querySelectorAll('.ward-item').forEach(b=>b.onclick=()=>{ const off=tab==='outfit'?'default':null, id=b.dataset.id||null, cur=equipState()[tab]; setEquip(tab, (!id||id==='default'||cur===id)?off:id); sfx.ding(); m.remove(); wardOpen(tab); burst($('#ward .ward-pv'),'✨',6); });
 }
 
 // ---- 洞裡的妖怪：點一下出 1 題複習（只從牠那一關的符號）；答完留在洞裡 ----

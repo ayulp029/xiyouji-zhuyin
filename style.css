@@ -650,3 +650,21 @@ body.fan-bg{background-color:#f4d9b8}
 @media (min-width:901px){.shop-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.ward-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 #wardbtn{min-width:0;padding:8px 14px;font-size:1.5rem}
 @media (max-width:520px){ .cave-top{flex-wrap:wrap;justify-content:center;gap:8px} .cave-top h1{white-space:nowrap;font-size:1.5rem;order:-1;width:100%;text-align:center;margin:0} .cave-top .btn{min-width:0} }
+/* v1.4.55 多部位換裝：分頁變多（最多 7 個）要排得下；已穿戴有 ✔ 標記 */
+.stabs{flex-wrap:wrap;gap:6px}
+@media (max-width:520px){ .stab{font-size:1.6rem;padding:8px 6px;min-width:46px;min-height:52px;border-width:3px;border-radius:16px} }
+.shop-item.worn{position:relative}
+.shop-item.worn::after{content:"✔";position:absolute;top:4px;right:6px;width:26px;height:26px;border-radius:50%;background:#27ae60;color:#fff;font-size:1rem;line-height:26px;font-weight:700;text-align:center}
+/* 筋斗雲：整個悟空（含全部疊圖）輕輕飄浮；答對衝刺小翻 dash、施法乘雲升起 lift；被壓住（trapped）不飄 */
+.wk-fly{transform-origin:50% 100%}
+@keyframes wkFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(calc(var(--wk-h,150px)*-.04))}}
+.wk.mnt-cloud:not([data-pose="trapped"]) .wk-fly{animation:wkFloat 3.4s ease-in-out infinite}
+@keyframes wkDash{0%{transform:translate(0,0) rotate(0)}30%{transform:translate(-6%,2%) rotate(6deg)}65%{transform:translate(8%,-16%) rotate(-200deg)}100%{transform:translate(0,0) rotate(-360deg)}}
+@keyframes wkLift{0%,100%{transform:translateY(0)}45%{transform:translateY(calc(var(--wk-h,150px)*-.14)) scale(1.04)}}
+.wk.wk.mnt-cloud .wk-fly.dash{animation:wkDash .9s cubic-bezier(.3,.6,.4,1)}
+.wk.wk.mnt-cloud .wk-fly.lift{animation:wkLift 1s ease-in-out}
+.cloud-puff{position:absolute;left:30%;bottom:2%;width:calc(var(--wk-h,150px)*.2);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,#dff1ff 70%);opacity:0;pointer-events:none;z-index:1;animation:cloudPuff .9s ease-out both}
+.cloud-puff.p2{left:12%;animation-delay:.15s}.cloud-puff.p3{left:-4%;animation-delay:.3s}
+@keyframes cloudPuff{0%{opacity:.9;transform:translate(0,0) scale(.5)}100%{opacity:0;transform:translate(-40%,-30%) scale(1.3)}}
+.pm.wk-m.fly>*{animation:wkFloat 3.4s ease-in-out infinite;--wk-h:70px}
+@media (prefers-reduced-motion:reduce){ .wk-fly,.pm.wk-m.fly>*{animation:none!important} .cloud-puff{display:none} }

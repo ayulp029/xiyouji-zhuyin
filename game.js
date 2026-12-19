@@ -55,15 +55,21 @@ function lidsHTML(pose){ const e=WK_EYES[pose]; if(!e) return ''; const cyc=(4+M
 function wkSrc(pose){ const e=equipState(), o=WARDROBE.outfit[e.outfit]; return (o&&o.img&&o.img[pose])||IMG.wukong[pose]||IMG.wukong.stand; }
 function wkOverlay(slot, id, pose, under){ const w=id&&WARDROBE[slot]&&WARDROBE[slot][id]; if(!w||(w.skip||[]).includes(pose)||!!w.under!==!!under) return '';
   const a=(w.pose&&w.pose[pose])||w.at; return `<img class="og ${slot} ${id}" src="${w.src}" alt="" draggable="false" style="left:${a.x}%;top:${a.y}%;width:${a.w}%${a.k||a.rot?`;transform:translate(-50%,-50%) rotate(${a.rot||0}deg) scale(1,${a.k||1})`:''}">`; }
-function wkGear(pose, under){ const e=equipState(); return wkOverlay('hat',e.hat,pose,under)+wkOverlay('weapon',e.weapon,pose,under); }
+const GEAR_SLOTS=['mount','hat','hand','acc','pet']; // 疊圖部位（互不衝突，全部同時畫；座騎先畫）
+function wkGear(pose, under){ const e=equipState(); return GEAR_SLOTS.map(sl=>wkOverlay(sl,e[sl],pose,under)).join(''); }
+const wkRides=()=>equipState().mount==='cloud'; // 乘筋斗雲：整個悟空輕輕飄浮，答對／施法有專屬動作
 function wkHTML(pose='stand', cls='', id=''){
-  return `<div class="wk ${cls}"${id?` id="${id}"`:''} data-pose="${pose}"><div class="wk-sway"><div class="wk-act"><div class="wk-body"><div class="wk-under">${wkGear(pose,true)}</div>
-    <img class="wk-img" src="${wkSrc(pose)}" alt="悟空" draggable="false">${lidsHTML(pose)}<div class="wk-gear">${wkGear(pose,false)}</div></div></div></div></div>`;
+  return `<div class="wk ${cls}${wkRides()?' mnt-cloud':''}"${id?` id="${id}"`:''} data-pose="${pose}"><div class="wk-fly"><div class="wk-sway"><div class="wk-act"><div class="wk-body"><div class="wk-under">${wkGear(pose,true)}</div>
+    <img class="wk-img" src="${wkSrc(pose)}" alt="悟空" draggable="false">${lidsHTML(pose)}<div class="wk-gear">${wkGear(pose,false)}</div></div></div></div></div></div>`;
 }
 function wkPose(node, pose){ if(!node) return; const img=node.querySelector('.wk-img'); if(node.dataset.pose===pose) return;
   node.dataset.pose=pose; img.src=wkSrc(pose); node.querySelectorAll('.lid').forEach(x=>x.remove()); img.insertAdjacentHTML('afterend', lidsHTML(pose));
   const u=node.querySelector('.wk-under'), g=node.querySelector('.wk-gear'); if(u) u.innerHTML=wkGear(pose,true); if(g) g.innerHTML=wkGear(pose,false); }
 const WK_ACTS=['jump','confused','pluck','blow'];
+// 筋斗雲專屬動作：在最外層 .wk-fly 上加 dash（答對：衝刺滑行＋小翻）／lift（施法：乘雲升起），雲朵尾跡 .cloud-puff；沒裝筋斗雲不做事
+function wkRide(node, kind, ms){ if(!node||!node.classList.contains('mnt-cloud')||node.dataset.pose==='trapped') return Promise.resolve(); const f=node.querySelector('.wk-fly'); if(!f) return Promise.resolve();
+  f.classList.remove('dash','lift'); void f.offsetWidth; f.classList.add(kind); wkFx(node, '<i class="cloud-puff"></i><i class="cloud-puff p2"></i><i class="cloud-puff p3"></i>', ms);
+  return wait(D(ms)).then(()=>f.classList.remove(kind)); }
 function wkAnim(node, act, ms){ if(!node) return Promise.resolve(); const a=node.querySelector('.wk-act');
   a.classList.remove(...WK_ACTS); void a.offsetWidth; a.classList.add(act); node.classList.add('busy');
   return wait(D(ms)).then(()=>{ a.classList.remove(act); node.classList.remove('busy'); }); }
@@ -74,12 +80,12 @@ const wkBase=node=>node.dataset.base||(node.dataset.base=node.dataset.pose);
 async function wkCorrect(node, mon){
   if(!node) return; const back=wkBase(node), tk=wkTake(node); wkPose(node,'spin'); sfx.whoosh();
   wkFx(node, '<i class="swoosh"></i><i class="swoosh s2"></i>', 800);
-  const p=wkAnim(node,'jump',800);
+  const p=Promise.all([wkAnim(node,'jump',800), wkRide(node,'dash',900)]);
   await wait(D(300)); burst(node,'⭐',6); if(mon) monHit(mon);
   await p; if(node._act!==tk) return; wkPose(node,'happy'); await wait(D(350)); if(node._act===tk) wkPose(node, back);
 }
 // 山腳被壓住的悟空：爬山途中答對只跳一下加油（維持被壓住的樣子，不揮棒）
-async function wkCheer(node){ if(!node) return; const tk=wkTake(node); burst(node,'⭐',4); await wkAnim(node,'jump',700); if(node._act===tk) wkPose(node, wkBase(node)); }
+async function wkCheer(node){ if(!node) return; const tk=wkTake(node); burst(node,'⭐',4); await Promise.all([wkAnim(node,'jump',700), wkRide(node,'dash',800)]); if(node._act===tk) wkPose(node, wkBase(node)); }
 // 答錯：歪頭抓頭、冒出小問號（不處罰）
 async function wkConfused(node){
   if(!node) return; const back=wkBase(node), tk=wkTake(node); wkPose(node,'stand');
@@ -91,7 +97,7 @@ async function wkPluck(node, targets, onArrive, gap=160){
   if(!node) return; const back=wkBase(node), tk=wkTake(node); wkPose(node,'stand');
   wkFx(node, '<i class="wk-hair"></i>', 700);
   await wkAnim(node,'pluck',550);
-  wkPose(node,'cast'); wkFx(node, '<i class="wind"></i><i class="wind w2"></i>', 900); sfx.whoosh();
+  wkPose(node,'cast'); wkFx(node, '<i class="wind"></i><i class="wind w2"></i>', 900); sfx.whoosh(); wkRide(node,'lift',1000);
   const blow=wkAnim(node,'blow',650);
   const img=node.querySelector('.wk-img').getBoundingClientRect(), m=WK_MOUTH.cast||[55,35];
   const from={x:img.left+img.width*m[0]/100, y:img.top+img.height*m[1]/100};

@@ -410,17 +410,18 @@ const LEVELS = [LEVEL1, LEVEL2, LEVEL3, LEVEL4, LEVEL5, LEVEL6, LEVEL7, LEVEL8, 
 // ===== 水簾洞：37 音卡片（[注音, 卡片詞, 缺圖時的 emoji]；詞見 design/cards-37.md，圖 img/cards/<注音>.png，缺圖自動退回 emoji）=====
 const CARDS = [['ㄅ','爸爸','👨'],['ㄆ','葡萄','🍇'],['ㄇ','媽媽','👩'],['ㄈ','飛機','✈️'],['ㄉ','大象','🐘'],['ㄊ','兔子','🐰'],['ㄋ','牛奶','🥛'],['ㄌ','老虎','🐯'],['ㄍ','狗狗','🐶'],['ㄎ','恐龍','🦖'],['ㄏ','蝴蝶','🦋'],['ㄐ','雞蛋','🥚'],['ㄑ','氣球','🎈'],['ㄒ','西瓜','🍉'],['ㄓ','蜘蛛','🕷️'],['ㄔ','車子','🚗'],['ㄕ','獅子','🦁'],['ㄖ','熱狗','🌭'],['ㄗ','嘴巴','👄'],['ㄘ','草莓','🍓'],['ㄙ','傘','🌂'],['ㄧ','衣服','👕'],['ㄨ','烏龜','🐢'],['ㄩ','雨傘','☂️'],['ㄚ','阿公','👴'],['ㄛ','蘑菇','🍄'],['ㄜ','鵝','🦢'],['ㄝ','椰子','🥥'],['ㄞ','愛心','❤️'],['ㄟ','杯子','🥤'],['ㄠ','桃子','🍑'],['ㄡ','玩偶','🧸'],['ㄢ','安全帽','⛑️'],['ㄣ','門','🚪'],['ㄤ','糖果','🍬'],['ㄥ','燈','💡'],['ㄦ','耳朵','👂']].map(([s,w,e])=>({s,w,e}));
 const CAVE_GROUPS = [{id:'initial',name:'聲母',list:CARDS.slice(0,21).map(c=>c.s)},{id:'medial',name:'介音',list:['ㄧ','ㄨ','ㄩ']},{id:'final',name:'韻母',list:CARDS.slice(24).map(c=>c.s)}];
-const CAVE_SHOP = [ // 兌換：slot＝分頁（hat 帽子／outfit 衣服／weapon 武器／deco 裝飾）；價格 cost 只改這裡（蟠桃每關最多 3 顆；武器 3–5、和戰袍同級）。圖先用 emoji／暫代 PNG，img 有檔就換成圖
+const CAVE_SHOP = [ // 兌換：slot＝部位／分頁（outfit 衣服／hat 頭飾／hand 手持／mount 座騎／acc 配飾／pet 小寵物／deco 裝飾；不同部位可同時穿戴）；價格 cost 只改這裡（蟠桃每關最多 3 顆；武器 3–5、和戰袍同級）。圖先用 emoji／暫代 PNG，img 有檔就換成圖
   {id:'hat', slot:'hat', name:'悟空的帽子', cost:2, e:'🎩', img:'img/wardrobe/hat.png'},
   {id:'robe', slot:'outfit', name:'悟空的戰袍', cost:3, e:'🥋', img:'img/wardrobe/outfit-robe-stand.png'},
   {id:'lantern', slot:'deco', name:'洞口燈籠', cost:2, e:'🏮', img:'img/shop/lantern.png'},
   {id:'flowers', slot:'deco', name:'水邊花叢', cost:3, e:'🌸', img:'img/shop/flowers.png'},
-  {id:'glow', slot:'weapon', name:'閃亮金箍棒', cost:3, e:'✨', img:'img/wardrobe/glow.png'},
-  {id:'cloud', slot:'weapon', name:'筋斗雲', cost:5, e:'☁️', img:'img/wardrobe/cloud.png'},
-  {id:'fan', slot:'weapon', name:'小蒲扇', cost:3, e:'🪭', img:'img/wardrobe/fan.png'},
-  {id:'bell', slot:'weapon', name:'金鈴', cost:4, e:'🔔', img:'img/wardrobe/bell.png'}];
+  {id:'glow', slot:'hand', name:'閃亮金箍棒', cost:3, e:'✨', img:'img/wardrobe/glow.png'},
+  {id:'cloud', slot:'mount', name:'筋斗雲', cost:5, e:'☁️', img:'img/wardrobe/cloud.png'},
+  {id:'fan', slot:'hand', name:'小蒲扇', cost:3, e:'🪭', img:'img/wardrobe/fan.png'},
+  {id:'bell', slot:'acc', name:'金鈴', cost:4, e:'🔔', img:'img/wardrobe/bell.png'}];
 // 商店／衣櫃分頁（只用圖示，小孩不用識字）
-const SHOP_TABS = [{id:'hat',icon:'🎩'},{id:'outfit',icon:'👘'},{id:'weapon',icon:'⚔️'},{id:'deco',icon:'🏮'}];
+// pet 分頁：CAVE_SHOP 裡還沒有 slot:'pet' 的商品時整個分頁隱藏（cave.js 的 tabsFor），避免小孩看到空白頁
+const SHOP_TABS = [{id:'outfit',icon:'👘'},{id:'hat',icon:'🎩'},{id:'hand',icon:'🪄'},{id:'mount',icon:'☁️'},{id:'acc',icon:'🔔'},{id:'pet',icon:'🐒'},{id:'deco',icon:'🏮'}];
 const WARD_TABS = SHOP_TABS.filter(t=>t.id!=='deco');
 // 換裝設定（位置全是百分比：相對悟空那張圖的寬高；x,y＝疊圖「中心」，w＝疊圖寬度占悟空圖寬的 %）
 // 設計：悟空的基本款（wukong-*.png）本來就拿著金箍棒，所以「原本的樣子」＝預設衣服＋預設金箍棒；
@@ -432,11 +433,17 @@ const WARDROBE = {
   outfit:{ robe:{ img:Object.fromEntries(['stand','happy','point','cast','spin','trapped'].map(p=>[p,'img/wardrobe/outfit-robe-'+p+'.png'])) } },
   hat:{ hat:{ src:'img/wardrobe/hat.png', at:{x:57,y:3,w:50}, pose:{stand:{x:57,y:3,w:50}, happy:{x:53,y:4,w:38}, point:{x:42,y:3,w:38}, cast:{x:44,y:3,w:34}, spin:{x:47,y:4,w:34}, trapped:{x:51,y:5,w:40}} } },
   // 武器疊圖大小依姿勢圖寬度換算（各姿勢圖寬不同：stand 276、point 406、happy 387、cast 496、spin 512、trapped 596，高都 512），讓實際大小在各姿勢一致
-  weapon:{
+  hand:{ // 手持（不取代原本的金箍棒，是加上去的）
     glow:{ src:'img/wardrobe/glow.png', under:true, at:{x:17,y:59,w:90,k:1.5,rot:-6.6}, skip:['trapped'], pose:{stand:{x:17,y:59,w:90,k:1.5,rot:-6.6}, point:{x:10,y:59,w:59,k:1.5,rot:-6.6}, happy:{x:12,y:35,w:57,k:1.5,rot:13}, cast:{x:21,y:57,w:48,k:1.5,rot:-23}, spin:{x:50,y:45,w:66}} }, // 星光環畫在悟空後面（不擋臉），壓扁拉長成細橢圓（k＝縱向放大、rot＝轉角度）圈住他手上那根金箍棒（量過各姿勢棒子的中心、長度、傾斜）
-    cloud:{ src:'img/wardrobe/cloud.png', at:{x:50,y:97,w:105}, under:true, skip:['trapped'], pose:{stand:{x:50,y:97,w:105}, point:{x:50,y:97,w:72}, happy:{x:50,y:97,w:76}, cast:{x:50,y:97,w:60}, spin:{x:50,y:97,w:58}} },
     fan:{ src:'img/wardrobe/fan.png', at:{x:122,y:66,w:32}, pose:{stand:{x:122,y:66,w:32}, point:{x:92,y:68,w:28}, happy:{x:88,y:70,w:30}, cast:{x:84,y:68,w:23}, spin:{x:88,y:72,w:22}, trapped:{x:88,y:76,w:19}} },
-    bell:{ src:'img/wardrobe/bell.png', at:{x:93,y:58,w:26}, pose:{stand:{x:93,y:58,w:26}, point:{x:80,y:62,w:18}, happy:{x:93,y:24,w:19}, cast:{x:84,y:60,w:15}, spin:{x:86,y:70,w:14}, trapped:{x:92,y:52,w:12}} } } };
+  },
+  mount:{ // 座騎：畫在悟空後面；裝上筋斗雲時悟空整個（含疊圖）會輕輕飄浮，答對／施法有專屬動作（game.js wkRide）
+    cloud:{ src:'img/wardrobe/cloud.png', at:{x:50,y:97,w:105}, under:true, skip:['trapped'], pose:{stand:{x:50,y:97,w:105}, point:{x:50,y:97,w:72}, happy:{x:50,y:97,w:76}, cast:{x:50,y:97,w:60}, spin:{x:50,y:97,w:58}} },
+  },
+  acc:{ // 配飾（和座騎、手持互不衝突）
+    bell:{ src:'img/wardrobe/bell.png', at:{x:93,y:58,w:26}, pose:{stand:{x:93,y:58,w:26}, point:{x:80,y:62,w:18}, happy:{x:93,y:24,w:19}, cast:{x:84,y:60,w:15}, spin:{x:86,y:70,w:14}, trapped:{x:92,y:52,w:12}} } },
+  // 小寵物（預留，目前沒商品）：毛毛交圖後在這裡加 id:{src, at:{x,y,w}, pose:{stand:{…},…}, under?:true, skip?:[…]}，再到 CAVE_SHOP 加 {slot:'pet'}；位置規則同其他疊圖（%，相對悟空圖）
+  pet:{} };
 // 大地圖隊伍圖（有檔就用；沒檔：悟空用 wukong-stand 加金色棒，唐僧用 tangseng-rest）
 const MAPIMG = {wukongStaff:'img/map/wukong-staff.png', tangFollow:'img/map/tangseng-follow.png', tangBaima:'img/map/tangseng-baima.png', bajie:'img/bajie.png', wujing:'img/wujing.png'}; // 悟空拿棒、唐僧跟著走、第 3 關過關後唐僧騎白龍馬（占位 SVG→PNG）
 // 蟠桃門檻：total 題（10 或 11）、first 第一輪答對題數 → 1～3 顆

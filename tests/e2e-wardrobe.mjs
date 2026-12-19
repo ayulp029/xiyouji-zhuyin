@@ -87,62 +87,74 @@ try{
     await page.click('#cavego'); await waitPhase(page, 'cave'); await page.waitForTimeout(500);
     ok(await cnt(page, '#wardbtn') === 1, '水簾洞有衣櫃鈕');
     await page.click('#shopbtn'); await waitPhase(page, 'shop');
-    ok(await cnt(page, '#stabs .stab') === 4, '商店 4 個圖示分頁（帽子／衣服／武器／裝飾）');
-    ok(await cnt(page, '.shop-item') === 1, '帽子頁 1 項');
-    await page.click('.stab[data-t="weapon"]');
-    ok(await cnt(page, '.shop-item') === 4, '武器頁 4 項（閃亮金箍棒／筋斗雲／小蒲扇／金鈴）');
-    const costs = await page.evaluate(()=>CAVE_SHOP.filter(x=>x.slot==='weapon').map(x=>x.cost));
-    ok(costs.every(c=>c>=3&&c<=5), '武器價 3–5：' + costs.join(','));
+    ok(await cnt(page, '#stabs .stab') === 6, '商店 6 個圖示分頁（衣服／頭飾／手持／座騎／配飾／裝飾；pet 沒商品→隱藏）');
+    ok(await cnt(page, '#stabs .stab[data-t="pet"]') === 0, 'pet 分頁沒商品時不顯示（不會點到空白頁）');
+    ok(await cnt(page, '.shop-item') === 1, '衣服頁 1 項');
+    await page.click('.stab[data-t="hand"]'); ok(await cnt(page, '.shop-item') === 2, '手持頁 2 項（閃亮金箍棒／小蒲扇）');
+    await page.click('.stab[data-t="mount"]'); ok(await cnt(page, '.shop-item') === 1, '座騎頁 1 項（筋斗雲）');
+    await page.click('.stab[data-t="acc"]'); ok(await cnt(page, '.shop-item') === 1, '配飾頁 1 項（金鈴）');
+    const costs = await page.evaluate(()=>CAVE_SHOP.filter(x=>['hand','mount','acc'].includes(x.slot)).map(x=>x.cost));
+    ok(costs.every(c=>c>=3&&c<=5), '手持／座騎／配飾價 3–5：' + costs.join(','));
     await page.click('.stab[data-t="deco"]'); ok(await cnt(page, '.shop-item') === 2, '裝飾頁 2 項（燈籠、花叢）');
-    await page.click('.stab[data-t="weapon"]'); await page.waitForTimeout(300); await shot(page, 'shop-390x844.png');
+    await page.click('.stab[data-t="mount"]'); await page.waitForTimeout(300); await shot(page, 'shop-390x844.png');
     await page.click('#shopx'); await waitPhase(page, 'cave');
+    ok(await cnt(page, '#cavewk .wk.mnt-cloud') === 0 && await page.evaluate(()=>getComputedStyle(document.querySelector('#cavewk .wk-fly')).animationName) === 'none', '沒裝筋斗雲：沒有飄浮動畫');
     await buy(page, 'hat', 'hat'); ok(await cnt(page, '#cavewk .og.hat') === 1, '買帽子→洞裡悟空戴帽（疊圖）');
     const before = await wkSrc(page, '#cavewk');
     await buy(page, 'outfit', 'robe'); const after = await wkSrc(page, '#cavewk');
     ok(before !== after && /outfit-robe-stand/.test(after), '買戰袍→悟空整張圖換成戰袍：' + after);
-    await buy(page, 'weapon', 'cloud'); ok(await cnt(page, '#cavewk .wk-under .og.cloud') === 1, '買筋斗雲→腳下有雲（畫在悟空後面）');
-    await buy(page, 'weapon', 'glow'); ok(await cnt(page, '#cavewk .og.glow') === 1 && await cnt(page, '#cavewk .og.cloud') === 0, '武器只能穿一件：換成閃亮金箍棒、雲拿掉');
-    await buy(page, 'weapon', 'fan'); await buy(page, 'weapon', 'bell');
+    await buy(page, 'mount', 'cloud'); ok(await cnt(page, '#cavewk .wk-under .og.mount.cloud') === 1, '買筋斗雲→腳下有雲（畫在悟空後面）');
+    await buy(page, 'hand', 'fan'); ok(await cnt(page, '#cavewk .og.fan') === 1 && await cnt(page, '#cavewk .og.cloud') === 1, '買小蒲扇→手持有扇、筋斗雲還在（不同部位不衝突）');
+    await buy(page, 'hand', 'glow'); ok(await cnt(page, '#cavewk .og.glow') === 1 && await cnt(page, '#cavewk .og.fan') === 0 && await cnt(page, '#cavewk .og.cloud') === 1, '同部位（手持）換成閃亮金箍棒、扇子拿掉、雲還在');
+    await buy(page, 'acc', 'bell'); ok(await cnt(page, '#cavewk .og.bell') === 1 && await cnt(page, '#cavewk .og.cloud') === 1 && await cnt(page, '#cavewk .og.glow') === 1, '金鈴與筋斗雲、閃亮金箍棒同時裝備');
     let sv = await readSave(page);
     ok(sv.cave.spent === 20 && sv.cave.owned.length === 6, '花了 20 顆（2+3+5+3+3+4）、擁有 6 件：' + sv.cave.owned);
-    ok(sv.cave.equip && sv.cave.equip.outfit === 'robe' && sv.cave.equip.hat === 'hat' && sv.cave.equip.weapon === 'bell', '存檔 equip：' + JSON.stringify(sv.cave.equip));
+    ok(sv.cave.equip && JSON.stringify(sv.cave.equip) === JSON.stringify({outfit:'robe',hat:'hat',hand:'glow',mount:'cloud',acc:'bell',pet:null}), '存檔 equip：' + JSON.stringify(sv.cave.equip));
     ok(sv.levels[1].peaches === 3, '各關蟠桃紀錄不變');
+    ok(await cnt(page, '#cavewk .wk.mnt-cloud') === 1 && await page.evaluate(()=>getComputedStyle(document.querySelector('#cavewk .wk-fly')).animationName) === 'wkFloat', '裝上筋斗雲：悟空套用飄浮動畫 wkFloat');
 
-    console.log('B. 衣櫃換裝');
+    console.log('B. 衣櫃換裝（多部位同時穿）');
     await page.click('#wardbtn'); await waitPhase(page, 'ward');
     ok(await cnt(page, '#ward .ward-pv .wk') === 1, '衣櫃有悟空大圖');
-    ok(/outfit-robe-stand/.test(await wkSrc(page, '#wardpv')) && await cnt(page, '#wardpv .og.hat') === 1 && await cnt(page, '#wardpv .og.bell') === 1, '預覽＝目前穿戴（戰袍＋帽子＋金鈴）');
-    ok(await cnt(page, '#wtabs .stab') === 3, '衣櫃 3 個圖示分頁（衣服／帽子／武器）');
-    ok(await cnt(page, '#ward .ward-item') === 2 && await cnt(page, '#ward .ward-item.worn') === 1, '衣服頁：原本的樣子＋戰袍，已穿 1 件');
-    await page.click('.stab[data-t="weapon"]');
-    ok(await cnt(page, '#ward .ward-item') === 5, '武器頁：脫掉＋4 件');
+    ok(/outfit-robe-stand/.test(await wkSrc(page, '#wardpv')) && await cnt(page, '#wardpv .og.hat') === 1 && await cnt(page, '#wardpv .og.bell') === 1 && await cnt(page, '#wardpv .og.cloud') === 1 && await cnt(page, '#wardpv .og.glow') === 1, '預覽＝目前穿戴（戰袍＋帽子＋筋斗雲＋閃亮金箍棒＋金鈴）');
+    ok(await cnt(page, '#wtabs .stab') === 5, '衣櫃 5 個圖示分頁（衣服／頭飾／手持／座騎／配飾）');
+    ok(await cnt(page, '#ward .ward-item') === 2 && await cnt(page, '#ward .ward-item.worn') === 1, '衣服頁：原本的樣子＋戰袍，已穿 1 件（有 ✔ 標記）');
+    await page.click('.stab[data-t="hand"]');
+    ok(await cnt(page, '#ward .ward-item') === 3 && await cnt(page, '#ward .ward-item.worn') === 1, '手持頁：脫掉＋2 件，已穿 1 件');
     await page.waitForTimeout(300); await shot(page, 'wardrobe-390x844.png');
     await page.click('#ward .ward-item[data-id="fan"]'); await waitPhase(page, 'ward');
-    ok(await cnt(page, '#wardpv .og.fan') === 1 && await cnt(page, '#wardpv .og.bell') === 0, '點小蒲扇→換上、金鈴脫下');
-    await page.click('#ward .ward-item[data-id=""]');
-    ok(await cnt(page, '#wardpv .og.weapon') === 0, '點「脫掉」→沒有武器（回到原本拿金箍棒）');
+    ok(await cnt(page, '#wardpv .og.fan') === 1 && await cnt(page, '#wardpv .og.glow') === 0 && await cnt(page, '#wardpv .og.bell') === 1 && await cnt(page, '#wardpv .og.cloud') === 1, '點小蒲扇→換掉閃亮金箍棒；金鈴、筋斗雲不受影響');
+    await page.click('#ward .ward-item[data-id="fan"]');
+    ok(await cnt(page, '#wardpv .og.hand') === 0 && await cnt(page, '#wardpv .og.cloud') === 1, '再點一次已穿的小蒲扇→卸下');
+    await page.click('.stab[data-t="acc"]'); await page.click('#ward .ward-item[data-id=""]');
+    ok(await cnt(page, '#wardpv .og.acc') === 0 && await cnt(page, '#wardpv .og.cloud') === 1, '配飾點「脫掉」→金鈴脫下、筋斗雲還在');
     await page.click('.stab[data-t="hat"]'); await page.click('#ward .ward-item[data-id=""]');
     ok(await cnt(page, '#wardpv .og.hat') === 0, '帽子脫掉');
     await page.click('.stab[data-t="outfit"]'); await page.click('#ward .ward-item[data-id="default"]');
     ok(await wkSrc(page, '#wardpv') === 'img/wukong-stand.png', '衣服換回原本的樣子（預設圖）');
     await page.click('#ward .ward-item[data-id="robe"]'); ok(/outfit-robe/.test(await wkSrc(page, '#wardpv')), '舊衣服留在衣櫃，可再換上');
-    await page.click('.stab[data-t="weapon"]'); await page.click('#ward .ward-item[data-id="cloud"]');
+    await page.click('#ward .ward-item[data-id="robe"]'); ok(await wkSrc(page, '#wardpv') === 'img/wukong-stand.png', '再點已穿的戰袍→脫回原本');
+    await page.click('#ward .ward-item[data-id="robe"]');
+    await page.click('.stab[data-t="mount"]'); await page.click('#ward .ward-item[data-id="cloud"]'); await page.click('#ward .ward-item[data-id="cloud"]');
+    ok(await cnt(page, '#wardpv .og.cloud') === 1, '座騎點兩次（脫→穿）筋斗雲在');
     await page.click('.stab[data-t="hat"]'); await page.click('#ward .ward-item[data-id="hat"]');
+    await page.click('.stab[data-t="acc"]'); await page.click('#ward .ward-item[data-id="bell"]');
+    await page.click('.stab[data-t="hand"]'); await page.click('#ward .ward-item[data-id="glow"]');
     await page.click('#wardx'); await waitPhase(page, 'cave');
-    ok(await cnt(page, '#cavewk .og.hat') === 1 && await cnt(page, '#cavewk .og.cloud') === 1 && /outfit-robe/.test(await wkSrc(page, '#cavewk')), '回水簾洞：悟空＝戰袍＋帽子＋筋斗雲');
+    ok(await cnt(page, '#cavewk .og.hat') === 1 && await cnt(page, '#cavewk .og.cloud') === 1 && await cnt(page, '#cavewk .og.bell') === 1 && await cnt(page, '#cavewk .og.glow') === 1 && /outfit-robe/.test(await wkSrc(page, '#cavewk')), '回水簾洞：悟空＝戰袍＋帽子＋筋斗雲＋金鈴＋閃亮金箍棒');
     await page.waitForTimeout(400); await shot(page, 'wardrobe-cave-390x844.png');
     sv = await readSave(page);
-    ok(JSON.stringify(sv.cave.equip) === JSON.stringify({outfit:'robe',hat:'hat',weapon:'cloud'}), '存檔 equip 更新：' + JSON.stringify(sv.cave.equip));
+    ok(JSON.stringify(sv.cave.equip) === JSON.stringify({outfit:'robe',hat:'hat',hand:'glow',mount:'cloud',acc:'bell',pet:null}), '存檔 equip 更新：' + JSON.stringify(sv.cave.equip));
 
     console.log('C. 重新載入＋地圖＋其他畫面');
     await page.reload(); await waitPhase(page, 'start');
     ok(/outfit-robe/.test(await wkSrc(page, '#wks')) && await cnt(page, '#wks .og.hat') === 1, '重新載入：開始畫面的悟空仍穿戴（存檔）');
     await page.click('#go'); await page.waitForSelector('.party'); await page.waitForTimeout(600);
-    ok(await cnt(page, '.wk-m.dressed') === 1 && await cnt(page, '.wk-m .og.hat') === 1 && await cnt(page, '.wk-m .wk-mu .og.cloud') === 1, '地圖悟空標記：戰袍＋帽子＋雲');
+    ok(await cnt(page, '.wk-m.dressed') === 1 && await cnt(page, '.wk-m .og.hat') === 1 && await cnt(page, '.wk-m .wk-mu .og.cloud') === 1 && await cnt(page, '.wk-m.fly') === 1, '地圖悟空標記：戰袍＋帽子＋雲（全套）');
     ok(/outfit-robe/.test(await page.evaluate(()=>document.querySelector('.wk-m>img').getAttribute('src'))), '地圖悟空用戰袍圖');
     await page.evaluate(()=>document.querySelector('.wk-m').scrollIntoView({block:'center'})); await page.waitForTimeout(300); await shot(page, 'wardrobe-map-390x844.png');
     await page.click('.station.target'); await waitPhase(page, 'menu'); await page.click('#learn'); await waitPhase(page, 'teach-1');
-    ok(await cnt(page, '#wkt .og.hat') === 1 && /outfit-robe-point/.test(await wkSrc(page, '#wkt')), '教學畫面（point 姿勢）：戰袍 point 圖，帽子／筋斗雲疊上去');
+    ok(await cnt(page, '#wkt .og.hat') === 1 && /outfit-robe-point/.test(await wkSrc(page, '#wkt')), '教學畫面（point 姿勢）：戰袍 point 圖，帽子／筋斗雲／金鈴／金箍棒疊上去');
     // 戰袍 6 姿勢都有圖且載得到、不退回預設
     const poses = await page.evaluate(async()=>{ const out={}; for(const p of ['stand','happy','point','cast','spin','trapped']){ const src=wkSrc(p); const ok=await new Promise(r=>{ const i=new Image(); i.onload=()=>r(i.naturalWidth>0); i.onerror=()=>r(false); i.src=src; }); out[p]=[src,ok]; } return out; });
     for(const [p,[src,loaded]] of Object.entries(poses)) ok(new RegExp('outfit-robe-'+p+'\\.png').test(src) && loaded, '戰袍姿勢 '+p+' 有圖且載入：'+src);
@@ -154,6 +166,38 @@ try{
     await page.click('#go'); await page.waitForSelector('.party'); await page.click('#cavego'); await waitPhase(page, 'cave'); await page.click('#wardbtn'); await waitPhase(page, 'ward');
     await page.click('#ward .ward-item[data-id="default"]'); await page.click('#wardx'); await waitPhase(page, 'cave');
     const sv = await readSave(page); ok(sv.cave.owned.join() === 'hat,robe' && sv.cave.spent === 5 && sv.levels[1].peaches === 3, '換裝不動 owned／spent／關卡進度');
+    await ctx.close(); }
+
+  console.log('D2. 舊存檔 equip.weapon 遷移（cloud→mount、bell→acc、glow／fan→hand）');
+  for(const [w, slot] of [['cloud','mount'],['bell','acc'],['glow','hand'],['fan','hand']]){
+    const { ctx, page } = await newPage(browser, { levels:{1:lv(3),2:lv(3)}, stickers:[], cave:{ heard:{}, spent:5, owned:['hat','robe',w], allHeard:false, equip:{outfit:'robe',hat:'hat',weapon:w} } });
+    const sv = await readSave(page);
+    ok(sv.cave.equip[slot] === w && !('weapon' in sv.cave.equip) && sv.cave.owned.join() === 'hat,robe,'+w, `weapon:'${w}' → ${slot}:'${w}'，owned 不動：` + JSON.stringify(sv.cave.equip));
+    ok(await cnt(page, `#wks .og.${w}`) === 1, `開始畫面悟空穿著 ${w}`);
+    await ctx.close(); }
+  { const { ctx, page } = await newPage(browser, { levels:{1:lv(3)}, stickers:[], cave:{ heard:{}, spent:0, owned:[], allHeard:false, equip:{outfit:'robe',hat:'hat',weapon:'cloud'} } });
+    ok(await cnt(page, '#wks .og') === 0 && (await readSave(page)).cave.equip.mount === null, '沒買的東西不能被穿上（weapon:cloud 但 owned 空）'); await ctx.close(); }
+
+  console.log('F. 全套同時穿戴＋筋斗雲專屬動作');
+  { const { ctx, page } = await newPage(browser, { levels:{1:lv(3),2:lv(3)}, stickers:[], cave:{ heard:{}, spent:17, owned:['hat','robe','glow','cloud','bell'], allHeard:false, equip:{outfit:'robe',hat:'hat',hand:'glow',mount:'cloud',acc:'bell',pet:null} } });
+    for(const pose of ['stand','point','happy','cast','spin','trapped']){
+      const r = await page.evaluate(p=>{ const d=document.createElement('div'); d.id='tw'; d.style.cssText='position:fixed;left:20px;top:20px'; d.innerHTML=wkHTML(p,'lg'); document.body.appendChild(d); return [...d.querySelectorAll('.og')].map(i=>i.className.replace('og ','')); }, pose);
+      ok(r.includes('hat hat') && r.includes('acc bell') && (pose==='trapped' ? !r.includes('mount cloud') && !r.includes('hand glow') && r.length===2 : r.includes('mount cloud') && r.includes('hand glow') && r.length===4), `姿勢 ${pose}：疊圖＝${r.join(' | ')}`);
+      await page.evaluate(()=>document.getElementById('tw').remove()); }
+    await page.evaluate(()=>{ window.__errs=[]; });
+    const anim = await page.evaluate(async()=>{ const d=document.createElement('div'); d.id='tw'; d.style.cssText='position:fixed;left:20px;top:20px'; d.innerHTML=wkHTML('stand','lg'); document.body.appendChild(d);
+      const w=d.querySelector('.wk'), f=w.querySelector('.wk-fly'); const idle=getComputedStyle(f).animationName; const pr=wkCorrect(w,null); await new Promise(r=>setTimeout(r,200)); const dash=getComputedStyle(f).animationName; const puffs=w.querySelectorAll('.cloud-puff').length; await pr;
+      wkPluck(w,[],()=>{}); await new Promise(r=>setTimeout(r,800)); const lift=getComputedStyle(f).animationName;
+      d.remove(); const d2=document.createElement('div'); d2.id='tw'; d2.style.cssText='position:fixed;left:20px;top:20px'; d2.innerHTML=wkHTML('trapped','lg'); document.body.appendChild(d2); const trapped=getComputedStyle(d2.querySelector('.wk-fly')).animationName; return {idle,dash,puffs,lift,trapped}; });
+    ok(anim.idle==='wkFloat', '站著：飄浮 '+anim.idle);
+    ok(anim.dash==='wkDash' && anim.puffs===3, '答對 wkCorrect：衝刺小翻＋雲朵尾跡 '+anim.dash+' puffs='+anim.puffs);
+    ok(anim.lift==='wkLift', '施法 wkPluck：乘雲升起 '+anim.lift);
+    ok(anim.trapped==='none', 'trapped 姿勢不飄 '+anim.trapped);
+    await page.evaluate(()=>{ document.getElementById('tw')?.remove(); });
+    await page.evaluate(()=>{ document.getElementById('tw')?.remove(); }); console.log('  phase=', await page.evaluate(()=>document.body.dataset.phase));
+    await page.waitForTimeout(300); await page.screenshot({ path: path.join(OUT, 'multi-equip-390x844.png') });
+    await page.emulateMedia({ reducedMotion:'reduce' }); await page.waitForTimeout(100);
+    ok(await page.evaluate(()=>getComputedStyle(document.querySelector('#wks .wk-fly')).animationName) === 'none', 'prefers-reduced-motion：不飄');
     await ctx.close(); }
 
   console.log('E. 兒歌逐句截圖');

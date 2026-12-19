@@ -147,7 +147,7 @@ try{
     ok(await page.locator('.cmon').count() === 2 && await page.locator('.staff-bar').count() === 1, '洞裡有石頭頭、岩岩，悟空拿棒');
     await page.click('#shopbtn'); await waitPhase(page, 'shop');
     ok((await page.locator('#shop .modal-box h2 b').textContent()) === '5', '錢包 5 顆');
-    await page.click('.shop-item[data-id="hat"]'); await page.click('#buy'); await waitPhase(page, 'cave');
+    await page.click('.stab[data-t="hat"]'); await page.click('.shop-item[data-id="hat"]'); await page.click('#buy'); await waitPhase(page, 'cave');
     let sv = await readSave(page);
     ok(sv.cave.owned.includes('hat') && sv.cave.spent === 2, '買帽子：owned、spent=2');
     ok(await page.locator('#cavewk .og.hat').count() === 1, '洞裡悟空戴上帽子（衣櫃疊圖）');

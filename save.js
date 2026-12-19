@@ -17,9 +17,15 @@ topUpTestPeaches();
 // ---- 水簾洞：heard 每個注音聽過幾次、spent 已花蟠桃、owned 已換到的東西、allHeard 是否已慶祝過 ----
 function caveState(){ const d=loadSave(); return Object.assign({heard:{}, spent:0, owned:[], allHeard:false}, d.cave); }
 function setCave(patch){ const d=loadSave(); d.cave=Object.assign(caveState(), patch); saveData(d); }
-// ---- 換裝：cave.equip={outfit:'default'|id, hat:null|id, weapon:null|id}。舊存檔沒有 equip 時，已擁有的帽子／戰袍視為穿著（和以前一樣）；只存 id，不動其他進度 ----
+// ---- 換裝：cave.equip={outfit:'default'|id, hat, hand, mount, acc, pet:null|id}（各部位互不衝突、可同時穿戴；deco 洞內裝飾不在 equip）。
+// 舊存檔：沒有 equip 時，已擁有的帽子／戰袍視為穿著；舊的 equip.weapon 依 id 遷移（cloud→mount、bell→acc、glow／fan→hand），以新欄位為準；只存 id，不動 owned ----
+const EQUIP_SLOTS = ['hat','hand','mount','acc','pet'], WEAPON_TO_SLOT = {cloud:'mount', bell:'acc', glow:'hand', fan:'hand'};
 function equipState(){ const c=caveState(), o=c.owned||[]; let e=c.equip;
-  if(!e||typeof e!=='object') e={outfit:o.includes('robe')?'robe':'default', hat:o.includes('hat')?'hat':null, weapon:null};
-  e=Object.assign({outfit:'default',hat:null,weapon:null}, e);
-  if(e.outfit!=='default'&&!o.includes(e.outfit)) e.outfit='default'; if(e.hat&&!o.includes(e.hat)) e.hat=null; if(e.weapon&&!o.includes(e.weapon)) e.weapon=null; return e; }
+  if(!e||typeof e!=='object') e={outfit:o.includes('robe')?'robe':'default', hat:o.includes('hat')?'hat':null};
+  e=Object.assign({outfit:'default'}, e);
+  const w=e.weapon, ws=WEAPON_TO_SLOT[w]; if(ws&&!e[ws]) e[ws]=w; delete e.weapon;
+  EQUIP_SLOTS.forEach(k=>{ if(!e[k]||!o.includes(e[k])) e[k]=null; });
+  if(e.outfit!=='default'&&!o.includes(e.outfit)) e.outfit='default'; return e; }
 function setEquip(slot, id){ const e=equipState(); e[slot]=id; setCave({equip:e}); }
+// 載入時把舊的 weapon 欄位遷移並寫回（每次載入結果一致；owned 不動）
+(function migrateEquip(){ const d=loadSave(); if(d.cave&&d.cave.equip&&typeof d.cave.equip==='object'&&'weapon' in d.cave.equip) setCave({equip:equipState()}); })();
